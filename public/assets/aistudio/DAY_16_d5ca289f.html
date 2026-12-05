@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Day 26 (VOL 5 TEST 7)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#222}
+#hdr{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1.5px solid #d0d0d0;background:#fff;flex-shrink:0}
+#hdr-left{display:flex;align-items:center;gap:14px}
+.ielts-badge{background:#c41230;color:#fff;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:19px;padding:3px 10px 4px;letter-spacing:0.5px;border-radius:2px;user-select:none;line-height:1.3}
+#tg-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222;font-size:13px;font-weight:600;font-family:Arial,sans-serif;background:#fff;border:1.5px solid #d0d0d0;border-radius:22px;padding:5px 14px 5px 6px;transition:border-color .15s,box-shadow .15s}
+#tg-link:hover{border-color:#0088cc;box-shadow:0 0 0 2px rgba(0,136,204,.12);color:#0088cc}
+#tg-link .tg-circle{width:28px;height:28px;border-radius:50%;background:linear-gradient(to bottom,#2aabee,#229ed9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tg-link .tg-circle svg{width:16px;height:16px}
+#hdr-right{display:flex;align-items:center;gap:14px}
+#menu-wrap{position:relative}
+#menu-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:4px;border-radius:4px}
+#menu-btn:hover{background:#f0f0f0}
+#menu-btn span{display:block;width:20px;height:2px;background:#444;border-radius:2px}
+#menu-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #d0d0d0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:12px 16px;min-width:180px;z-index:1000;display:none}
+#menu-dropdown.open{display:block}
+#menu-dropdown .md-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;font-family:Arial,sans-serif}
+#menu-dropdown .md-row{display:flex;align-items:center;gap:8px}
+#menu-dropdown .md-lbl{font-size:13px;font-family:Arial,sans-serif;color:#333;min-width:60px}
+.fsz-btn{width:30px;height:30px;border:1px solid #ccc;background:#f8f8f8;border-radius:4px;cursor:pointer;font-size:14px;font-weight:700;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;color:#333;flex-shrink:0}
+.fsz-btn:hover{background:#eee;border-color:#999}
+#pbar{background:#f5f5f5;border-bottom:1px solid #d5d5d5;padding:7px 18px;font-size:13px;flex-shrink:0;color:#222;line-height:1.4}
+#pbar-title{font-weight:700}
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+#ppane{width:50%;overflow-y:auto;padding:22px 26px;background:#fff;user-select:text;flex-shrink:0}
+#ppane::-webkit-scrollbar{width:6px}
+#ppane::-webkit-scrollbar-track{background:#f2f2f2}
+#ppane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+#divider{width:10px;background:#e8e8e8;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
+#div-btn{width:26px;height:26px;background:#888;border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:absolute;line-height:1}
+#div-btn:hover{background:#666}
+#qpane{flex:1;overflow-y:auto;padding:16px 20px;background:#fff;min-width:0;user-select:text}
+#qpane::-webkit-scrollbar{width:6px}
+#qpane::-webkit-scrollbar-track{background:#f2f2f2}
+#qpane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+.pass-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:3px;font-family:Arial,sans-serif}
+.pass-sub{font-size:12.5px;text-align:left;margin-bottom:14px;color:#333;font-family:Arial,sans-serif}
+.pass-body p{font-size:14px;line-height:1.65;margin-bottom:13px;font-family:Arial,sans-serif;color:#111;text-align:left}
+.para-letter{font-weight:700;margin-right:6px;color:#111}
+.hl{background:#FFE066;border-radius:1px}
+#hl-tip{position:fixed;display:none;background:#111;color:#fff;padding:5px 13px;border-radius:18px;font-size:12px;font-family:Arial,sans-serif;cursor:pointer;z-index:9999;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#hl-tip:hover{background:#333}
+.qs{font-size:13px;color:#222;margin-bottom:16px}
+.qs-instr{margin-bottom:10px;line-height:1.55;font-size:13px}
+.qs-instr strong{font-weight:700}
+.qs-instr em{font-style:italic}
+.qitem{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #efefef}
+.qitem:last-child{border-bottom:none}
+.qrow{display:flex;gap:6px;font-size:13px;line-height:1.5;margin-bottom:6px}
+.qno{font-weight:700;min-width:20px;flex-shrink:0}
+.tfn-opts{display:flex;flex-direction:column;gap:5px;padding-left:26px}
+.tfn-opt{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#222}
+.tfn-opt input[type=radio]{cursor:pointer;width:15px;height:15px;flex-shrink:0}
+.notes-wrap{border:1px solid #bbb;background:#fafafa;padding:12px 14px;margin-top:4px}
+.notes-head{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.notes-sec-title{font-weight:700;font-size:13px;margin:8px 0 5px}
+.notes-li{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:13px;line-height:1.7;margin-bottom:5px;padding-left:10px}
+.notes-li::before{content:"•";margin-right:5px;flex-shrink:0}
+.fill-field{display:inline-flex;align-items:center;border:1px solid #888;border-radius:2px;padding:1px 5px;background:#fff;vertical-align:middle}
+.fill-field .fqn{font-size:11px;font-weight:700;color:#555;margin-right:3px;flex-shrink:0}
+.fill-field input{border:none;outline:none;font-size:13px;font-family:Arial,sans-serif;width:110px;background:transparent;color:#111}
+.hbox{border:1px solid #aaa;margin-bottom:12px}
+.hbox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.hbox-body{padding:8px 12px}
+.hrow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.hrn{font-weight:700;min-width:24px;flex-shrink:0}
+.abox{border:1px solid #aaa;margin-bottom:12px}
+.abox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.abox-body{padding:8px 12px}
+.arow{display:flex;gap:8px;font-size:13px;margin-bottom:3px}
+.arl{font-weight:700;min-width:20px}
+.ph-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:13px}
+.ph-no{font-weight:700;min-width:24px;flex-shrink:0}
+.qsel{border:1px solid #888;border-radius:2px;padding:3px 6px;font-size:12.5px;font-family:Arial,sans-serif;background:#fff;cursor:pointer;outline:none;color:#111}
+.qsel:focus{border-color:#444}
+.sum-body{padding:6px 0}
+.sum-title{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.sum-text{font-size:13px;line-height:2.3}
+.mcq-opts{display:flex;flex-direction:column;gap:5px;padding-left:10px}
+.mcq-opt{display:flex;align-items:flex-start;gap:7px;font-size:13px;cursor:default;user-select:none}
+.mcq-opt input{cursor:pointer;width:17px;height:17px;flex-shrink:0;margin-top:1px}
+.mcq-opt .mcq-let{pointer-events:none}
+.mcq-opt span:last-child{pointer-events:none}
+.mcq-let{font-weight:700;flex-shrink:0;min-width:16px}
+#bnav{background:#f0f0f0;border-top:1px solid #ccc;flex-shrink:0;padding:0;min-height:44px;display:flex;align-items:stretch}
+#bnav-inner{display:flex;align-items:center;width:100%;padding:0 10px;gap:0;min-height:44px}
+#bnav-p1{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bnav-plabel{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#222;white-space:nowrap;cursor:pointer}
+.bnav-plabel:hover{text-decoration:underline}
+#bnav-pills{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}
+.qpill{min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:Arial,sans-serif;color:#444;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none;background:transparent}
+.qpill:hover{border-color:#999;background:#e6e6e6}
+.qpill.ans{color:#222;font-weight:600}
+.bnav-sep{width:1px;background:#ccc;height:24px;margin:0 12px;flex-shrink:0}
+.bnav-pother{display:flex;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;padding:0 4px}
+.bnav-pother:hover .bnav-plabel2{text-decoration:underline}
+.bnav-plabel2{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#666}
+.bnav-pother.active .bnav-plabel2{color:#222}
+.bnav-pscore{font-size:12px;color:#666;font-family:Arial,sans-serif}
+#bnav-spacer{flex:1}
+#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
+#sub-btn:hover{background:#d0d0d0;color:#111}
+#res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
+#res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#res-modal::-webkit-scrollbar{width:6px}
+#res-modal::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.rm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rm-title{font-size:18px;font-weight:700}
+.rm-close{background:none;border:none;font-size:24px;cursor:pointer;color:#666;line-height:1;padding:0}
+.rm-close:hover{color:#000}
+.rm-part{margin-bottom:20px;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.rm-ph{background:#f2f2f2;padding:8px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.rm-badge{font-size:12px;color:#fff;padding:2px 11px;border-radius:10px;font-weight:700}
+.rm-badge.good{background:#2e7d32}.rm-badge.ok{background:#e65100}.rm-badge.bad{background:#c41230}
+.rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rm-tbl th{background:#f8f8f8;padding:5px 10px;text-align:left;font-weight:700;border-bottom:1px solid #ddd;color:#333}
+.rm-tbl td{padding:5px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.rm-tbl tr:last-child td{border-bottom:none}
+tr.rr-ok{background:#f1fff4}
+tr.rr-no{background:#fff5f5}
+.mc{color:#2e7d32;font-weight:700}
+.mw{color:#c41230;font-weight:700}
+.total-strip{margin-top:16px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.ts-lbl{font-size:15px;font-weight:700}
+.ts-num{font-size:26px;font-weight:900;color:#c41230;text-align:right;line-height:1.1}
+.ts-band{font-size:12px;color:#666;margin-top:2px}
+.wb-box{border:1px solid #aaa;margin-bottom:12px}
+.wb-box-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.wb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 12px;font-size:13px}
+.wb-item{display:flex;gap:4px}<span class="wb-let" style="font-weight:700"></span>
+</style>
+</head>
+<body>
+<div id="hl-tip">✏ Highlight</div>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <div class="ielts-badge">IELTS</div>
+    <a id="tg-link" href="https://t.me/alisher_abduvohobov" target="_blank">
+      <span class="tg-circle">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M54 117.9c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.2-16.3 44.7-16.4 1 0 3.2.2 4.6 1.5 1.2 1 1.5 2.5 1.7 3.5.2 1 .4 3.2.2 4.9-1.9 19.9-10 68.2-14.1 90.5-1.7 9.4-5.1 12.6-8.4 12.9-7.1.7-12.5-4.7-19.4-9.2-10.8-7.1-16.9-11.5-27.4-18.4-12.1-8-4.3-12.4 2.6-19.6 1.8-1.9 33.2-30.4 33.8-33 .1-.3.1-.6-.2-.9-.3-.2-.7-.1-1.1 0-.5.1-7.9 5-22.4 14.9-21.2 14.3-28.6 14.6-37 11.1-3.1-1.3-8.8-3.7-8.8-3.7s-3.2-2 2.2-4.9z" fill="#fff"/>
+        </svg>
+      </span>
+      Alisher's IELTS | 9.0
+    </a>
+  </div>
+  <div id="hdr-right">
+    <div id="menu-wrap">
+      <button id="menu-btn" onclick="toggleMenu()" title="Settings">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="menu-dropdown">
+        <div class="md-title">Text Size</div>
+        <div class="md-row">
+          <span class="md-lbl">Passage</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',-1)">A−</button>
+          <span id="fsz-pass-val">14px</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',1)">A+</button>
+        </div>
+        <div class="md-row" style="margin-top:8px">
+          <span class="md-lbl">Questions</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',-1)">A−</button>
+          <span id="fsz-q-val">13px</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',1)">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pbar">
+  <span id="pbar-title">Passage 1</span><span id="pbar-desc">&nbsp;&nbsp;Read the text and answer questions 1–13.</span>
+</div>
+
+<div id="main">
+  <div id="ppane"></div>
+  <div id="divider"><div id="div-btn">↔</div></div>
+  <div id="qpane"></div>
+</div>
+
+<div id="bnav">
+  <div id="bnav-inner">
+    <div id="bnav-p1">
+      <span class="bnav-plabel" onclick="goPart(1)" id="bnav-lbl1">Passage 1</span>
+      <div id="bnav-pills"></div>
+    </div>
+    <div class="bnav-sep" id="bnav-sep1"></div>
+    <div class="bnav-pother" id="bnav-po2" onclick="goPart(2)">
+      <span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span>
+      <span class="bnav-pscore" id="pts2">0 of 13</span>
+    </div>
+    <div class="bnav-sep" id="bnav-sep2"></div>
+    <div class="bnav-pother" id="bnav-po3" onclick="goPart(3)">
+      <span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span>
+      <span class="bnav-pscore" id="pts3">0 of 14</span>
+    </div>
+    <div id="bnav-spacer"></div>
+    <button id="sub-btn" onclick="showResults()" title="Submit">✓</button>
+  </div>
+</div>
+
+<div id="res-overlay">
+  <div id="res-modal">
+    <div class="rm-hdr">
+      <div class="rm-title">Test Results – VOL 5 TEST 7</div>
+      <button class="rm-close" onclick="closeResults()">✕</button>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {
+1:`<div class="pass-title">Computer games</div>
+<div class="pass-sub">The early days of the video game business</div>
+<div class="pass-body">
+<p>It's not whether you win or lose, but how you play the game. In the age of computers, that statement takes on new meanings: video game cannot ever really be defeated because, no matter how high the score, it is always the human who tires first or makes the fatal error. But millions of people continue to play, because microelectronic technology has enabled game designers to conveniently and inexpensively transform plain screens into playfields of extraordinary capability. At the same time, a multi-billion dollar industry has grown from very humble beginnings in just a few decades.</p>
+<p>The technological roots of video game can be traced back to 1962, when an MIT (Massachusetts Institute of Technology) graduate student demonstrated Spacewar, a science-fiction fantasy game played on a mainframe computer and a large screen. That game immediately attracted a wide cult following among computer buffs. The next important step came in 1968, when a console was developed that could be used to play game on ordinary televisions. But it was not until the early 1970s that a young University of Utah engineer reached the point that adaptation of Spacewar from a large computer into coin-operated form, for use in video game arcades, was becoming economically feasible. Bushnell and his associates began working on such a machine in a converted bedroom workshop, but were unsuccessful. What they ultimately developed instead was a simple tennis-like game that they named Pong.</p>
+<p>Pong took the industry by storm and quickly became the first coin-operated video-game hit. And soon thereafter commercial Pong-style home video games also appeared. Yet despite early enthusiasm, consumer interest in this area proved less sustained than had been anticipated and, as prices started to drop and losses mounted, most of the early manufacturers withdrew from the field. Profits proved to be just as elusive at Bushnell's company, Atari, where a rapidly growing market presence in coin-operated machine and home video required greater injections of capital and more professional management than the company was able to provide. In 1976, the founders of Atari sold their share of the company for a sum that was only equivalent to their sales in that year.</p>
+<p>At that point, coin-operated video games seemed just another passing fad. But the introduction of Space Invaders — an arcade model produced by Japanese manufacturer Taito — proved otherwise. With its vibrant graphics it was so different from the previous black and white games that Space Invaders immediately captured public interest. There soon followed a rush of popular video games that employed the same or better hardware and even more imaginative software. Of these, Pac-Man (in 1980) was especially significant, because now females began to take an interest.</p>
+<p>By this time, the same software improvements and technological advances (faster microprocessors and larger memories) that permitted designers to produce spectacular audio and visual effects for coin-operated machines were also being applied to home video units. It was thus only a short while before the programmable consoles that had been unpopular for lack of software suddenly began to sell in large numbers: consumers had discovered that they could finally play a reasonable version of their favorite arcade games in the comfort of their own home. The impact on Atari was astounding. Unprofitable for the first three years, Atari had by the end of 1979 become a success. By either self-designing or licensing the most popular arcade concepts for cartridge format for use at home, the company had captured some 80 percent of the worldwide market for home video games.</p>
+<p>All of this, however, was too good to last. By late 1982, the public's fascination with arcade games had begun to slow down, and fewer potential best-sellers were becoming available for conversion to cartridges that could be used on an Atari machine. At the same time, the market was flooded with illegal software of all types. It was thus not until the late 1980s that the unstructured nature of the industry, at least on the software side, had stabilized and become restructured in a manner similar, in many respects, to the book publishing business.</p>
+<p>Until 1986, when Japan-based Nintendo introduced a more technologically sophisticated and user-friendly game console, the hardware side was also in disarray. But with tight control of software development and marketing, Nintendo was able to revive and then capture up to 80 percent of a once-again booming market in which no significant competition appeared until the early 1990s. By that point, the annual operating profits of Nintendo had already grown to over $1 billion — an amount exceeding the 1991 profits of all the major Hollywood film studios combined. In 1999, sales of game hardware and software, led by Playstation, were equal in size (around $7 billion) to US domestic box-office revenues.</p>
+<p>With change the only constant, the game industry has moved on to become what it is today. However, no matter what the technology or the format, the essence of a successful game will always be the same: it is simple to understand and to play on an elementary level, but it is compulsive and maddeningly difficult — in fact, forever impossible to master fully.</p>
+</div>`,
+
+2:`<div class="pass-title">Art and engineering</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>Work of engineering and technology are sometimes viewed as having nothing to do with art and humanity. Think of the connotation of assembly lines, robots and computers. The positive values associated with these creations can be overwhelmed by the negative associations of repetitive, stressful work and threatened jobs. Critics of technology protest against what they see as dehumanisation. At the same time, megastructures such as the Brooklyn and Golden Gate Bridges in the US are hailed as majestic human achievements, as well as great engineering monuments that have come to embody the spirit of their respective cities. The relationship between art and engineering has seldom been easy or consistent.</p>
+<p><span class="para-letter">B</span>Arguably, the assembly line process associated with Henry Ford made workers tools of the system. The human worker may have appeared to be only a cog in the wheel of industry, yet photographers such as Lewis Hine revealed the beauty of line and composition in his study of a worker using a wrench to turn a bolt. Hine focused on the individuals engaged in the work. In the period around World War I, he visited New York and was given the opportunity to record the construction of the famous Empire State Building, the tallest building of its time. This resulted in a series of striking photographs which have become familiar images of daring. Hine put his own life at risk to photograph workers suspended on cables hundreds of feet in the air, or sitting on a high girder eating lunch.</p>
+<p><span class="para-letter">C</span>When Ford's enormous River Rouge plant opened in 1927, the painter/photographer Charles Sheeler was chosen to photograph it. The world's largest car plant captured the imagination of Sheeler, who described it as the most thrilling subject he had ever had to work with.</p>
+<p><span class="para-letter">D</span>Long before Hine and Sheeler, other photographers and painters had seen the art and humanity in works of engineering and technology. This is perhaps nowhere more evident than in the Coalbrookdale Museum of Iron, at Ironbridge in Shropshire in the UK. In the late 18th century, Abraham Darby cast the large iron ribs that formed the world's first iron bridge, a dramatic departure from the classic stone and timber bridges that dotted the countryside and had been captured in numerous landscape paintings. This structure still spans the River Severn, and the Coalbrookdale Museum is crowded with its portraits, showing the iron structure not as a blight on the landscape, but as its focal point. This is how Michael Rooker shows the iron bridge in his late 18th-century painting, in which the surrounding area radiates out from the bridge and pales behind it. Countless other contemporary representations of the bridge hang in the nearby museum.</p>
+<p><span class="para-letter">E</span>In the 19th century, the railways were another feat of engineering which captured the imagination of painters, and the steam engine in the distance of a landscape became as much a part of it as the herd of cows in the foreground. The Impressionist Claude Monet painted railway stations — such as the Gare St-Lazare in Paris — as well as flowers and gardens. By the 20th century, engineering, technology and industry were very well established as subjects for artists.</p>
+<p><span class="para-letter">F</span>American-born artist Joseph Pennell portrayed buildings under construction and shrouded in scaffolding, and recorded scenes of industry during World War I. He is perhaps best known for his prints of the Panama Canal as it neared completion and of the partially completed Hell Gate and Delaware River Bridges. Pennell has often been quoted as saying, "Great engineering is great art", a sentiment that he expressed repeatedly. He wrote of his contemporaries: "I understand nothing of engineering, but I know that engineers are the greatest architects and the most pictorial builders since the ancient Greeks." Pennell called the sensation that he felt when he looked at a great construction project "the Wonder of Work". He saw engineering as a process memorialized in every completed dam, skyscraper, bridge or other great engineering feat.</p>
+<p><span class="para-letter">G</span>Today, one of the most innovative and influential engineers is Santiago Calatrava, who also trained as an architect. His bridges and other structures provide public spaces on a human scale, and stand as pieces of sculpture in their own right. Increasingly, commissioners of bridges in the US are looking to such individuals, to teams of engineers and architects who work with artists. The growing awareness of the intangible added value of art is sure to give us more masterpieces like the Brooklyn Bridge. They in turn will continue to be noble monuments to civilization, and will be welcome subjects for artists of all kinds.</p>
+</div>`,
+
+3:`<div class="pass-title">Charles Darwin in the office</div>
+<div class="pass-sub">How evolutionary psychology is changing the way we understand workplace behaviour</div>
+<div class="pass-body">
+<p>Charles Darwin, the brilliant naturalist and creator of the theory of evolution, is not normally associated with the modern business world. Nevertheless, Darwinian evolutionary theory is the foundation of a new wave of ideas about human behaviour in general and particularly the way people behave in the workplace; these ideas have given rise to the field of evolutionary psychology. Evolutionary psychology revolves around the notion that our brains, like our bodies, have an inherited evolutionary design that has scarcely changed for 10,000 years. As respected evolutionary psychology experts Leda Cosmides and John Tooby comment, our modern skulls house a Stone Age mind. The US biologist Edward O Wilson sees evolutionary psychology as being a discipline which is based on both socio-biology, which is the study of the biological basis of social behaviour, and psychology, which is the systematic study of human behaviour.</p>
+<p>Nigel Nicholson, an organisational psychologist from the London Business School, is a strong supporter of evolutionary psychology and on this subject has published <em>Managing the Human Animal</em>. His book takes the reader on a journey from the Stone Age plains of the savannah to the modern office, and includes a discussion of Darwinism and behavioural psychology together with a dissection of dysfunctional organisational behaviour. It is an effective approach explaining why people behave as they do, particularly at work. Evolutionary psychology is increasingly being cited in management circles, where managers are trying to understand puzzling aspects of human behaviour and by doing so improve the workplace. Nicholson believes that evolutionary psychology can help managers understand what goes wrong in organisational life and what they can do about it.</p>
+<p>Nicholson maintains that evolutionary psychology dismisses the long-held assumption that our minds are like blank pages just waiting for culture and experience to write on them and shape our nature. He points out that sophisticated research shows the brain actually houses a store of knowledge when we are born, and now genetic research is establishing there are certain genes that account for abilities, tastes and tendencies. The stored knowledge in the human brain has not changed much since the Stone Age. As Tooby and Cosmides stress, there have not been enough generations for a brain that is well adapted to our post-industrial life to evolve through natural selection.</p>
+<p>The evolutionary psychology version of human nature revolves around some key elements which we have inherited from our hunter-gatherer minds. One key element is emotion. Emotion was originally essential to keep early man alive and safe from predators. Emotion was, and continues to be our radar, guiding us throughout today's techno-defined business world. Despite this, the business world emphasises rational not emotional behaviour, and does not admit the importance of emotion. We still use the emotional part of our minds to make sense of other people's behaviour and to create an impression, so we can often be taken in by appearances. This mental predisposition actually works best in small communities (the tribe), not in much larger environments filled with people we barely know (the modern workplace). Our minds naturally try to re-create our ancestral communities with networks of no more than 150 people, where there are clear hierarchies and leaders. As a consequence, it takes very little to trigger people's innate distrust of others because our safety in antiquity depended on supporting our near family and friends whom we valued more than other people.</p>
+<p>So what advice does Nicholson have for the corporate world? He thinks that by knowing the reasons for people's behaviour it is possible to mould corporate environments into places that have more chance of working efficiently and being pleasant places to work in. Nicholson admits that not everybody in the business world agrees with his belief in the effectiveness of evolutionary psychology in the workplace. One group that resist the theory of evolutionary psychology is young MBA graduates who are just beginning their careers and feel that evolutionary psychology will make their lives at work more difficult. Older and wiser executives point out that they still tend to cling to the idea of a magic formula to bring people into line with corporate strategy. But that is back-to-front thinking according to Nicholson, who contends that we should be reinventing our business structures, not our fundamental human nature.</p>
+<p>At the end of his book, Nicholson gives his forecast of what will and will not change in the business world. He believes that most people will still prefer more traditional forms of work and throughout their lives will continue to aim at lifelong status advancement. He also maintains that the line between work and home will be less defined, but that people will prefer traditional working patterns if working from home leaves them isolated from their work community. He doubts that the high-tech ideas of virtual companies will ever be very successful because people will still want to meet each other face-to-face. Nicholson describes his ideal organisation in the future: it would be decentralised, with small sub-units; the staff would be from diverse backgrounds and be allowed a high degree of self-determination. New endeavours and creativity would replace systems and rationality. Nicholson acknowledges that there is a long way to go in terms of the translation of his ideas of evolutionary psychology into practical propositions, but he is confident more and more people will come round to his way of thinking.</p>
+</div>`
+};
+
+const AK = {
+  1:'adaptation', 2:'Pong', 3:'Atari', 4:'graphics', 5:'females', 6:'Playstation',
+  7:'FALSE', 8:'TRUE', 9:'FALSE', 10:'TRUE', 11:'FALSE', 12:'NOT GIVEN', 13:'NOT GIVEN',
+  14:'E', 15:'G', 16:'A', 17:'B', 18:'F', 19:'A',
+  20:'G', 21:'A', 22:'E',
+  23:'stone', 24:'Abraham Darby', 25:'River Severn', 26:'Michael Rooker',
+  27:'C', 28:'D', 29:'B', 30:'D', 31:'B',
+  32:'YES', 33:'NO', 34:'NOT GIVEN', 35:'NO',
+  36:'H', 37:'B', 38:'E', 39:'G', 40:'I'
+};
+
+function displayAK(n){
+  const v = AK[n].toString();
+  return v;
+}
+
+function normalizeAns(v){
+  return v.trim().toLowerCase();
+}
+
+function isCorrect(n){
+  return normalizeAns(ans[n]||'') === normalizeAns(AK[n].toString());
+}
+
+/* ── Helper components ── */
+
+function tfnBlock(n, text){
+  const v = ans[n]||'';
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      ${['TRUE','FALSE','NOT GIVEN'].map(o=>`<label class="tfn-opt"><input type="radio" name="rq${n}" value="${o}" ${v===o?'checked':''} onchange="setAns(${n},this.value)">${o}</label>`).join('')}
+    </div>
+  </div>`;
+}
+
+function ynngBlock(n, text){
+  const v = ans[n]||'';
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      ${['YES','NO','NOT GIVEN'].map(o=>`<label class="tfn-opt"><input type="radio" name="rq${n}" value="${o}" ${v===o?'checked':''} onchange="setAns(${n},this.value)">${o}</label>`).join('')}
+    </div>
+  </div>`;
+}
+
+function fillField(n, pre='', post=''){
+  const v = ans[n]||'';
+  return `<div class="notes-li" id="qi${n}">
+    ${pre ? pre+' ' : ''}<span class="fill-field"><span class="fqn">${n}</span><input id="fi${n}" value="${v}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>${post ? ' '+post : ''}
+  </div>`;
+}
+
+function inlineFill(n){
+  const v = ans[n]||'';
+  return `<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input id="fi${n}" value="${v}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>`;
+}
+
+function paraRowAG(n, text){
+  const v = ans[n]||'';
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <select class="qsel" onchange="setAns(${n},this.value)" style="margin-left:26px;margin-top:4px">
+      <option value="">— paragraph —</option>
+      ${['A','B','C','D','E','F','G'].map(l=>`<option value="${l}" ${v===l?'selected':''}>${l}</option>`).join('')}
+    </select>
+  </div>`;
+}
+
+function matchRow(n, text, opts){
+  const v = ans[n]||'';
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <select class="qsel" onchange="setAns(${n},this.value)" style="margin-left:26px;margin-top:4px">
+      <option value="">— select person —</option>
+      ${opts.map(o=>`<option value="${o.v}" ${v===o.v?'selected':''}>${o.v} — ${o.t}</option>`).join('')}
+    </select>
+  </div>`;
+}
+
+function mcqBlock(n, qtext, opts){
+  const v = ans[n]||'';
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${qtext}</span></div>
+    <div class="mcq-opts">
+      ${Object.entries(opts).map(([l,t])=>`<div class="mcq-opt"><input type="radio" name="rq${n}" value="${l}" ${v===l?'checked':''} onchange="setAns(${n},this.value)"><span class="mcq-let">${l}</span><span>${t}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function wbankSel(n, opts){
+  const v = ans[n]||'';
+  return `<select class="qsel" id="qi${n}" onchange="setAns(${n},this.value)" style="display:inline-block;margin:0 3px;vertical-align:middle;font-size:12px">
+    <option value="">[${n}]</option>
+    ${opts.map(o=>`<option value="${o.v}" ${v===o.v?'selected':''}>${o.v} — ${o.t}</option>`).join('')}
+  </select>`;
+}
+
+function renderQ(p){if(p===1)return renderQ1();if(p===2)return renderQ2();return renderQ3();}
+
+/* ── Passage 1 Questions ── */
+function renderQ1(){
+  let h=`<div class="qs">
+  <div class="qs-instr">Questions 1–6<br>Complete the notes below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div>
+  <div class="notes-wrap">
+    <div class="notes-head">A history of video games</div>
+    <div class="notes-sec-title">1960s</div>
+    <div class="notes-li">Spacewar was first played on a computer and special screen.</div>
+    <div class="notes-sec-title">1970s</div>
+    ${fillField(1,'Advances in technology led to cheaper','and the possibility of coin-operated video games.')}
+    ${fillField(2,'The first successful coin-operated video game was','')}
+    ${fillField(3,'','was bought from its original owners.')}
+    ${fillField(4,'Space Invaders was successful because of its colourful','')}
+    <div class="notes-sec-title">1980s</div>
+    ${fillField(5,'Pac-Man was the first game to attract','')}
+    <div class="notes-sec-title">1990s</div>
+    <div class="notes-li">At first one company dominated the market.</div>
+    ${fillField(6,'By the end of the decade','had become the biggest selling home entertainment product.')}
+  </div>
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 7–13<br>Do the following statements agree with the information given in Reading Passage 1?<br>In boxes 7–13 on your answer sheet, write:<br><strong>TRUE</strong> if the statement agrees with the information<br><strong>FALSE</strong> if the statement contradicts the information<br><strong>NOT GIVEN</strong> if there is no information on this</div>
+  ${tfnBlock(7,'Spacewar was unpopular at first.')}
+  ${tfnBlock(8,'Bushnell and his team failed to create a coin-operated version of Spacewar.')}
+  ${tfnBlock(9,'From the beginning the home video game market has been commercially successful.')}
+  ${tfnBlock(10,'Atari was successful for the first time in 1979.')}
+  ${tfnBlock(11,'Video arcade game usage continued strongly in the 1980s.')}
+  ${tfnBlock(12,'The time taken to produce a video game can be compared to producing a book.')}
+  ${tfnBlock(13,'The qualities needed for a video game to become successful have been researched thoroughly.')}
+  </div>`;
+  return h;
+}
+
+/* ── Passage 2 Questions ── */
+function renderQ2(){
+  const PEOPLE=[{v:'A',t:'Lewis Hine'},{v:'B',t:'Charles Sheeler'},{v:'C',t:'Abraham Darby'},{v:'D',t:'Michael Rooker'},{v:'E',t:'Claude Monet'},{v:'F',t:'Joseph Pennell'},{v:'G',t:'Santiago Calatrava'}];
+  const sv=(n)=>ans[n]||'';
+  let h=`<div class="qs">
+  <div class="qs-instr">Questions 14–19<br>Reading Passage 2 has seven paragraphs, <strong>A–G</strong>.<br>Which paragraph contains the following information?<br>Write the correct letter <strong>A–G</strong> in boxes 14–19 on your answer sheet.<br><em>NB You may use any letter more than once.</em></div>
+  ${paraRowAG(14,'a time when a transport system became an inspiration for artists')}
+  ${paraRowAG(15,'a reference to the current trend of including artists in engineering projects')}
+  ${paraRowAG(16,'reasons for the idea that art and engineering are difficult to combine')}
+  ${paraRowAG(17,'how the depiction of human labour involved danger to an artist')}
+  ${paraRowAG(18,'a reference to an artist who celebrated a number of unfinished structures')}
+  ${paraRowAG(19,'a reference to two large engineering works that are symbols of their locations')}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 20–22<br>Look at the following statements and the list of people below.<br>Match each statement with the correct person, <strong>A–G</strong>.<br>Write the correct letter <strong>A–G</strong> in boxes 20–22 on your answer sheet.</div>
+  <div class="abox"><div class="abox-title">List of People</div><div class="abox-body">${PEOPLE.map(p=>`<div class="arow"><span class="arl">${p.v}</span>${p.t}</div>`).join('')}</div></div>
+  ${matchRow(20,'His engineering constructions are also regarded as works of art.',PEOPLE)}
+  ${matchRow(21,'He created images of builders constructing an iconic American skyscraper.',PEOPLE)}
+  ${matchRow(22,'He painted a building connected with a significant innovation in transport.',PEOPLE)}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 23–26<br>Complete the summary below.<br>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.<br>Write your answers in boxes 23–26 on your answer sheet.</div>
+  <div class="sum-body">
+    <div class="sum-title">The iron bridge</div>
+    <div class="sum-text">Before the late 18th century, bridges were traditionally constructed of wood and
+    ${inlineFill(23)}.
+    Then the engineer
+    ${inlineFill(24)}
+    manufactured the elements of an innovative bridge across the
+    ${inlineFill(25)}.
+    This iron bridge was the subject of a number of artworks, including a notable one by
+    ${inlineFill(26)}.
+    While some may have viewed it as ugly, artists regarded the bridge as a central feature of the landscape.</div>
+  </div>
+  </div>`;
+  return h;
+}
+
+/* ── Passage 3 Questions ── */
+function renderQ3(){
+  const WB=[{v:'A',t:'business leaders'},{v:'B',t:'MBA graduates'},{v:'C',t:'promotion structures'},{v:'D',t:'reward strategy'},{v:'E',t:'magic formula'},{v:'F',t:'strategic planning'},{v:'G',t:'back-to-front thinking'},{v:'H',t:'business environments'},{v:'I',t:'human nature'}];
+  let h=`<div class="qs">
+  <div class="qs-instr">Questions 27–31<br>Choose the correct letter <strong>A, B, C</strong> or <strong>D</strong>.<br>Write the correct letter in boxes 27–31 on your answer sheet.</div>
+  ${mcqBlock(27,'The writer\'s purpose in the first paragraph is to',{A:'oppose the views of Charles Darwin.',B:'compare experts\' opinions of Darwin\'s theory.',C:'explain the theory of evolutionary psychology.',D:'name experts in the field of evolutionary psychology.'})}
+  ${mcqBlock(28,'In the third paragraph which view about evolutionary psychology matches Nicholson\'s opinion?',{A:'Our characters determine our career choices.',B:'We begin life without any preconceived notions.',C:'Our interests and skills depend on our environment.',D:'We inherit ideas and characteristics from our ancestors.'})}
+  ${mcqBlock(29,'The writer discusses the key element of emotion in order to',{A:'criticise primitive survival strategies.',B:'explain attitudes and actions at work.',C:'demonstrate the slowness of evolution.',D:'suggest companies today are poorly structured.'})}
+  ${mcqBlock(30,'Which of the following does Nicholson predict will happen in the business world?',{A:'Companies will remain in city centres.',B:'Promotion will no longer motivate people.',C:'Employees will be less independent than now.',D:'Social interaction will remain important to workers.'})}
+  ${mcqBlock(31,'Which of the following is the most suitable title for Reading Passage 3?',{A:'How successful companies manage change.',B:'Understanding the origins of workplace behaviour.',C:'Darwin\'s theories rejected by modern management.',D:'Why post-industrial organisations need to evolve more quickly.'})}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 32–35<br>Do the following statements agree with the views of the writer in Reading Passage 3?<br>In boxes 32–35 on your answer sheet, write:<br><strong>YES</strong> if the statement agrees with the views of the writer<br><strong>NO</strong> if the statement contradicts the views of the writer<br><strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this</div>
+  ${ynngBlock(32,'Nicholson makes a persuasive argument in his book.')}
+  ${ynngBlock(33,'Tooby and Cosmides believe natural selection through the generations has prepared the human brain for modern office life.')}
+  ${ynngBlock(34,'Our reliance on technology causes emotional problems in the workplace.')}
+  ${ynngBlock(35,'People today are more trusting than they used to be.')}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 36–40<br>Complete the summary using the list of words <strong>A–I</strong> below.<br>Write the correct letter <strong>A–I</strong> in boxes 36–40 on your answer sheet.</div>
+  <div class="wb-box">
+    <div class="wb-box-title">Word Bank</div>
+    <div class="wb-grid">
+      ${WB.map(o=>`<div class="wb-item"><strong>${o.v}</strong>&nbsp;${o.t}</div>`).join('')}
+    </div>
+  </div>
+  <div class="sum-body">
+    <div class="sum-title">Nicholson's advice to the corporate world</div>
+    <div class="sum-text">Nicholson believes that if we know why people act the way they do, we can change
+    ${wbankSel(36,WB)}
+    so employees will work more efficiently. Nicholson's ideas are unwelcome to
+    ${wbankSel(37,WB)}
+    but some executives are more open to what evolutionary psychology says. However, these executives still believe that there is a
+    ${wbankSel(38,WB)}
+    that will make employees act according to the company's practices. According to Nicholson, these senior executives are engaging in
+    ${wbankSel(39,WB)}
+    and we should not try to change
+    ${wbankSel(40,WB)}
+    but instead we should change our business structures.</div>
+  </div>
+  </div>`;
+  return h;
+}
+
+/* ── State & navigation ── */
+let curPart=1, ans={};
+const pbarDescs={1:'Read the text and answer questions 1–13.',2:'Read the text and answer questions 14–26.',3:'Read the text and answer questions 27–40.'};
+const pRanges={1:[1,13],2:[14,26],3:[27,40]};
+
+function goPart(p){
+  if(p<1||p>3)return;
+  curPart=p;
+  document.getElementById('pbar-title').textContent='Passage '+p;
+  document.getElementById('pbar-desc').textContent='\u00a0\u00a0'+pbarDescs[p];
+  document.getElementById('ppane').innerHTML=PASSAGES[p];
+  document.getElementById('qpane').innerHTML=renderQ(p);
+  renderPills();
+  document.getElementById('ppane').scrollTop=0;
+  document.getElementById('qpane').scrollTop=0;
+  applyFontSizes();
+}
+
+function setAns(n,v){ans[n]=v.trim();renderPills();}
+
+function renderPills(){
+  const[s,e]=pRanges[curPart];
+  for(let p=1;p<=3;p++){const[ps,pe]=pRanges[p];let c=0;for(let i=ps;i<=pe;i++)if(ans[i]&&ans[i].trim()!=='')c++;if(p!==1){const el=document.getElementById('pts'+p);if(el)el.textContent=`${c} of ${pe-ps+1}`;}}
+  if(curPart===1){
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-pills').innerHTML=h;
+    document.getElementById('bnav-lbl1').style.color='#222';
+    const l2=document.getElementById('bnav-lbl2');if(l2)l2.style.color='#666';
+    const l3=document.getElementById('bnav-lbl3');if(l3)l3.style.color='#666';
+  } else if(curPart===2){
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#222;font-weight:700">Passage 2</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+    const[ps3,pe3]=pRanges[3];let c3=0;for(let i=ps3;i<=pe3;i++)if(ans[i]&&ans[i]!=='')c3++;
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#666">Passage 3</span><span class="bnav-pscore" id="pts3">${c3} of ${pe3-ps3+1}</span>`;
+  } else {
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    const[ps2,pe2]=pRanges[2];let c2=0;for(let i=ps2;i<=pe2;i++)if(ans[i]&&ans[i]!=='')c2++;
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#666">Passage 2</span><span class="bnav-pscore" id="pts2">${c2} of ${pe2-ps2+1}</span>`;
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#222;font-weight:700">Passage 3</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+  }
+}
+
+function scrollToQ(n){const el=document.getElementById('qi'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+/* ── Highlight ── */
+const hlTip=document.getElementById('hl-tip');
+let hlRange=null;
+function isInPane(node){const pp=document.getElementById('ppane');const qp=document.getElementById('qpane');return pp.contains(node)||qp.contains(node);}
+document.addEventListener('mouseup',e=>{
+  if(e.target===hlTip)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hlTip.style.display='none';return;}
+  const range=sel.getRangeAt(0);
+  if(!isInPane(range.commonAncestorContainer)){hlTip.style.display='none';return;}
+  hlRange=range.cloneRange();
+  const r=range.getBoundingClientRect();
+  hlTip.style.left=(r.left+r.width/2-38)+'px';
+  hlTip.style.top=(r.top+window.scrollY-34)+'px';
+  hlTip.style.display='block';
+});
+document.addEventListener('mousedown',e=>{if(e.target!==hlTip)hlTip.style.display='none';});
+hlTip.addEventListener('click',()=>{
+  if(!hlRange)return;
+  const sp=document.createElement('span');sp.className='hl';sp.onclick=function(){this.outerHTML=this.innerHTML;};sp.title='Click to remove';
+  try{hlRange.surroundContents(sp);}catch(ex){const f=hlRange.extractContents();sp.appendChild(f);hlRange.insertNode(sp);}
+  hlTip.style.display='none';window.getSelection().removeAllRanges();
+});
+
+/* ── Resizable divider ── */
+let drag=false,dStartX,dStartW;
+const divEl=document.getElementById('divider'),ppEl=document.getElementById('ppane');
+divEl.addEventListener('mousedown',e=>{drag=true;dStartX=e.clientX;dStartW=ppEl.offsetWidth;document.body.style.cursor='col-resize';document.body.style.userSelect='none';});
+document.addEventListener('mousemove',e=>{if(!drag)return;const tot=document.getElementById('main').offsetWidth-10;ppEl.style.width=Math.max(240,Math.min(tot-240,dStartW+(e.clientX-dStartX)))+'px';});
+document.addEventListener('mouseup',()=>{drag=false;document.body.style.cursor='';document.body.style.userSelect='';});
+
+/* ── Results ── */
+function showResults(){
+  const partNames={1:'Passage 1 – Computer Games (Q1–13)',2:'Passage 2 – Art and Engineering (Q14–26)',3:'Passage 3 – Charles Darwin (Q27–40)'};
+  let total=0,html='';
+  for(let p=1;p<=3;p++){
+    const[s,e]=pRanges[p];let pc=0,rows='';
+    for(let i=s;i<=e;i++){
+      const ok=isCorrect(i);if(ok){pc++;total++;}
+      const ua=(ans[i]||'').trim()||'—';
+      rows+=`<tr class="${ok?'rr-ok':'rr-no'}">
+        <td><strong>${i}</strong></td>
+        <td>${ua}</td>
+        <td class="mc">${displayAK(i)}</td>
+        <td class="${ok?'mc':'mw'}">${ok?'✓':'✗'}</td>
+      </tr>`;
+    }
+    const tot2=e-s+1,pct=Math.round(pc/tot2*100),bc=pct>=70?'good':(pct>=50?'ok':'bad');
+    html+=`<div class="rm-part"><div class="rm-ph">${partNames[p]}<span class="rm-badge ${bc}">${pc}/${tot2} (${pct}%)</span></div>
+      <table class="rm-tbl"><thead><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  }
+  const pct=Math.round(total/40*100);
+  const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':total>=15?'5.0':total>=13?'4.5':'4.0';
+  html+=`<div class="total-strip"><span class="ts-lbl">Total Score</span><div><div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div><div class="ts-band">Estimated Band Score: <strong>${band}</strong></div></div></div>`;
+  document.getElementById('res-body').innerHTML=html;
+  document.getElementById('res-overlay').style.display='flex';
+}
+
+function closeResults(){document.getElementById('res-overlay').style.display='none';}
+
+/* ── Font size ── */
+let fsPass=14,fsQ=13;
+const FS_MIN=10,FS_MAX=22;
+function changeFontSize(which,delta){
+  if(which==='pass'){fsPass=Math.max(FS_MIN,Math.min(FS_MAX,fsPass+delta));document.getElementById('fsz-pass-val').textContent=fsPass+'px';}
+  else{fsQ=Math.max(FS_MIN,Math.min(FS_MAX,fsQ+delta));document.getElementById('fsz-q-val').textContent=fsQ+'px';}
+  applyFontSizes();
+}
+function applyFontSizes(){
+  const pp=document.getElementById('ppane');if(pp)pp.querySelectorAll('p').forEach(el=>el.style.fontSize=fsPass+'px');
+  const qp=document.getElementById('qpane');if(qp)qp.style.fontSize=fsQ+'px';
+}
+function toggleMenu(){document.getElementById('menu-dropdown').classList.toggle('open');}
+document.addEventListener('click',e=>{const w=document.getElementById('menu-wrap');if(w&&!w.contains(e.target))document.getElementById('menu-dropdown').classList.remove('open');});
+
+goPart(1);
+</script>
+</body>
+</html>

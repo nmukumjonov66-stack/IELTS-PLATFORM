@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Day 22</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#222}
+#hdr{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1.5px solid #d0d0d0;background:#fff;flex-shrink:0}
+#hdr-left{display:flex;align-items:center;gap:14px}
+.ielts-badge{background:#c41230;color:#fff;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:19px;padding:3px 10px 4px;letter-spacing:0.5px;border-radius:2px;user-select:none;line-height:1.3}
+#tg-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222;font-size:13px;font-weight:600;background:#fff;border:1.5px solid #d0d0d0;border-radius:22px;padding:5px 14px 5px 6px;transition:border-color .15s,box-shadow .15s}
+#tg-link:hover{border-color:#0088cc;box-shadow:0 0 0 2px rgba(0,136,204,.12);color:#0088cc}
+#tg-link .tg-circle{width:28px;height:28px;border-radius:50%;background:linear-gradient(to bottom,#2aabee,#229ed9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tg-link .tg-circle svg{width:16px;height:16px}
+#hdr-right{display:flex;align-items:center;gap:14px}
+#menu-wrap{position:relative}
+#menu-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:4px;border-radius:4px}
+#menu-btn:hover{background:#f0f0f0}
+#menu-btn span{display:block;width:20px;height:2px;background:#444;border-radius:2px}
+#menu-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #d0d0d0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:12px 16px;min-width:180px;z-index:1000;display:none}
+#menu-dropdown.open{display:block}
+#menu-dropdown .md-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+#menu-dropdown .md-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#menu-dropdown .md-lbl{font-size:13px;color:#333;min-width:68px}
+.fsz-btn{width:28px;height:28px;border:1px solid #ccc;background:#f8f8f8;border-radius:4px;cursor:pointer;font-size:13px;font-weight:700;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;color:#333;flex-shrink:0}
+.fsz-btn:hover{background:#eee;border-color:#999}
+#pbar{background:#f5f5f5;border-bottom:1px solid #d5d5d5;padding:7px 18px;font-size:13px;flex-shrink:0;color:#222;line-height:1.4}
+#pbar-title{font-weight:700}
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+#ppane{width:50%;overflow-y:auto;padding:22px 26px;background:#fff;user-select:text;flex-shrink:0}
+#ppane::-webkit-scrollbar{width:6px}
+#ppane::-webkit-scrollbar-track{background:#f2f2f2}
+#ppane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+#divider{width:10px;background:#e8e8e8;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
+#div-btn{width:26px;height:26px;background:#888;border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:absolute;line-height:1}
+#div-btn:hover{background:#666}
+#qpane{flex:1;overflow-y:auto;padding:16px 20px;background:#fff;min-width:0;user-select:text}
+#qpane::-webkit-scrollbar{width:6px}
+#qpane::-webkit-scrollbar-track{background:#f2f2f2}
+#qpane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+.pass-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:4px}
+.pass-sub{font-size:12.5px;text-align:center;margin-bottom:14px;color:#444;font-style:italic;line-height:1.5}
+.pass-body p{font-size:14px;line-height:1.68;margin-bottom:13px;color:#111}
+.para-letter{font-weight:700;margin-right:5px}
+.hl{background:#FFE066;border-radius:1px}
+#hl-tip{position:fixed;display:none;background:#111;color:#fff;padding:5px 13px;border-radius:18px;font-size:12px;cursor:pointer;z-index:9999;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#hl-tip:hover{background:#333}
+.qs{font-size:13px;color:#222;margin-bottom:16px}
+.qs-instr{margin-bottom:10px;line-height:1.6;font-size:13px}
+.qs-instr strong{font-weight:700}
+.qs-instr em{font-style:italic}
+.qitem{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #efefef}
+.qitem:last-child{border-bottom:none}
+.qrow{display:flex;gap:6px;font-size:13px;line-height:1.5;margin-bottom:6px}
+.qno{font-weight:700;min-width:22px;flex-shrink:0}
+.tfn-opts{display:flex;flex-direction:column;gap:5px;padding-left:28px}
+.tfn-opt{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#222}
+.tfn-opt input[type=radio]{cursor:pointer;width:15px;height:15px;flex-shrink:0}
+.fill-field{display:inline-flex;align-items:center;border:1px solid #888;border-radius:2px;padding:1px 5px;background:#fff;vertical-align:middle;margin:0 2px}
+.fill-field .fqn{font-size:11px;font-weight:700;color:#555;margin-right:3px;flex-shrink:0}
+.fill-field input{border:none;outline:none;font-size:13px;font-family:Arial,sans-serif;background:transparent;color:#111}
+.abox{border:1px solid #aaa;margin-bottom:12px}
+.abox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.abox-body{padding:8px 12px}
+.arow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.arl{font-weight:700;min-width:22px;flex-shrink:0}
+.ph-row{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;font-size:13px}
+.ph-no{font-weight:700;min-width:24px;flex-shrink:0}
+.qsel{border:1px solid #888;border-radius:2px;padding:3px 7px;font-size:12.5px;font-family:Arial,sans-serif;background:#fff;cursor:pointer;outline:none;color:#111}
+.qsel:focus{border-color:#444}
+.sum-body{padding:4px 0}
+.sum-title{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.sum-text{font-size:13px;line-height:2.6}
+.mcq-opts{display:flex;flex-direction:column;gap:5px;padding-left:10px}
+.mcq-opt{display:flex;align-items:flex-start;gap:7px;font-size:13px;user-select:none}
+.mcq-opt input{cursor:pointer;width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.mcq-let{font-weight:700;flex-shrink:0;min-width:18px;pointer-events:none}
+.mcq-opt span:last-child{pointer-events:none}
+.flow-wrap{border:1px solid #bbb;border-radius:3px;padding:16px 14px;background:#fafafa;margin-top:8px;font-size:12.5px}
+.flow-box{border:1px solid #999;background:#fff;padding:8px 10px;text-align:center;min-width:100px;line-height:1.5}
+.flow-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.flow-arrow{font-size:18px;color:#666;flex-shrink:0}
+#bnav{background:#f0f0f0;border-top:1px solid #ccc;flex-shrink:0;min-height:44px;display:flex;align-items:stretch}
+#bnav-inner{display:flex;align-items:center;width:100%;padding:0 10px;min-height:44px}
+#bnav-p1{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bnav-plabel{font-size:13px;font-weight:700;color:#222;white-space:nowrap;cursor:pointer}
+.bnav-plabel:hover{text-decoration:underline}
+#bnav-pills{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}
+.qpill{min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#444;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none}
+.qpill:hover{border-color:#999;background:#e6e6e6}
+.qpill.ans{color:#222;font-weight:600}
+.bnav-sep{width:1px;background:#ccc;height:24px;margin:0 12px;flex-shrink:0}
+.bnav-pother{display:flex;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;padding:0 4px}
+.bnav-pother:hover .bnav-plabel2{text-decoration:underline}
+.bnav-plabel2{font-size:13px;font-weight:700;color:#666}
+.bnav-pscore{font-size:12px;color:#666}
+#bnav-spacer{flex:1}
+#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
+#sub-btn:hover{background:#d0d0d0;color:#111}
+#res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
+#res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35)}
+#res-modal::-webkit-scrollbar{width:6px}
+#res-modal::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.rm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rm-title{font-size:18px;font-weight:700}
+.rm-close{background:none;border:none;font-size:24px;cursor:pointer;color:#666;line-height:1;padding:0}
+.rm-close:hover{color:#000}
+.rm-part{margin-bottom:20px;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.rm-ph{background:#f2f2f2;padding:8px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.rm-badge{font-size:12px;color:#fff;padding:2px 11px;border-radius:10px;font-weight:700}
+.rm-badge.good{background:#2e7d32}.rm-badge.ok{background:#e65100}.rm-badge.bad{background:#c41230}
+.rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rm-tbl th{background:#f8f8f8;padding:5px 10px;text-align:left;font-weight:700;border-bottom:1px solid #ddd;color:#333}
+.rm-tbl td{padding:5px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.rm-tbl tr:last-child td{border-bottom:none}
+tr.rr-ok{background:#f1fff4}
+tr.rr-no{background:#fff5f5}
+.mc{color:#2e7d32;font-weight:700}
+.mw{color:#c41230;font-weight:700}
+.total-strip{margin-top:16px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.ts-lbl{font-size:15px;font-weight:700}
+.ts-num{font-size:26px;font-weight:900;color:#c41230;text-align:right;line-height:1.1}
+.ts-band{font-size:12px;color:#666;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="hl-tip">✏ Highlight</div>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <div class="ielts-badge">IELTS</div>
+    <a id="tg-link" href="https://t.me/alisher_abduvohobov" target="_blank">
+      <span class="tg-circle">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M54 117.9c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.2-16.3 44.7-16.4 1 0 3.2.2 4.6 1.5 1.2 1 1.5 2.5 1.7 3.5.2 1 .4 3.2.2 4.9-1.9 19.9-10 68.2-14.1 90.5-1.7 9.4-5.1 12.6-8.4 12.9-7.1.7-12.5-4.7-19.4-9.2-10.8-7.1-16.9-11.5-27.4-18.4-12.1-8-4.3-12.4 2.6-19.6 1.8-1.9 33.2-30.4 33.8-33 .1-.3.1-.6-.2-.9-.3-.2-.7-.1-1.1 0-.5.1-7.9 5-22.4 14.9-21.2 14.3-28.6 14.6-37 11.1-3.1-1.3-8.8-3.7-8.8-3.7s-3.2-2 2.2-4.9z" fill="#fff"/>
+        </svg>
+      </span>
+      Alisher's IELTS | 9.0
+    </a>
+  </div>
+  <div id="hdr-right">
+    <div id="menu-wrap">
+      <button id="menu-btn" onclick="toggleMenu()" title="Settings"><span></span><span></span><span></span></button>
+      <div id="menu-dropdown">
+        <div class="md-title">Text Size</div>
+        <div class="md-row">
+          <span class="md-lbl">Passage</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',-1)">A−</button>
+          <span id="fsz-pass-val" style="font-size:12px;min-width:28px;text-align:center">14px</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',1)">A+</button>
+        </div>
+        <div class="md-row">
+          <span class="md-lbl">Questions</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',-1)">A−</button>
+          <span id="fsz-q-val" style="font-size:12px;min-width:28px;text-align:center">13px</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',1)">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pbar">
+  <span id="pbar-title">Passage 1</span><span id="pbar-desc">&nbsp;&nbsp;Read the text and answer questions 1–13.</span>
+</div>
+
+<div id="main">
+  <div id="ppane"></div>
+  <div id="divider"><div id="div-btn">↔</div></div>
+  <div id="qpane"></div>
+</div>
+
+<div id="bnav">
+  <div id="bnav-inner">
+    <div id="bnav-p1">
+      <span class="bnav-plabel" onclick="goPart(1)" id="bnav-lbl1">Passage 1</span>
+      <div id="bnav-pills"></div>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po2" onclick="goPart(2)">
+      <span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span>
+      <span class="bnav-pscore" id="pts2">0 of 13</span>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po3" onclick="goPart(3)">
+      <span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span>
+      <span class="bnav-pscore" id="pts3">0 of 14</span>
+    </div>
+    <div id="bnav-spacer"></div>
+    <button id="sub-btn" onclick="showResults()" title="Submit & Check Answers">✓</button>
+  </div>
+</div>
+
+<div id="res-overlay">
+  <div id="res-modal">
+    <div class="rm-hdr">
+      <div class="rm-title">Test Results – Day 22</div>
+      <button class="rm-close" onclick="closeResults()">✕</button>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = {
+1:`<div class="pass-title">Listening to the Ocean</div>
+<div class="pass-sub"><em>The results of some recent research answer some long-standing questions</em></div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>The oceans cover more than 70 per cent of the planet's surface, yet until quite recently we knew less about their depths than about the surface of the Moon. The Moon has been far more accessible to study because astronomers have long been able to look at its surface, first with the naked eye and then with the telescope, both instruments that focus light. Until the twentieth century, however, no instruments were available for the study of Earth's oceans: light, which can travel trillions of kilometers through the vast vacuum of space, cannot penetrate very far in seawater.</p>
+<p><span class="para-letter">B</span>It turns out that for penetrating water the best instrument is sound. Curious investigators have long been fascinated by sound and the way it travels in water. As early as 1490, the artist and scientist Leonardo da Vinci observed: 'If you cause your ship to stop and place the head of a long tube in the water and place the outer extremity to your ear, you will hear ships at a great distance from you.' It was not until 1826 that two scientists, Colladon and Sturm, accurately measured the speed of sound in water. Using a long tube to listen under water (as da Vinci had suggested), they recorded how fast the sound of a submerged bell traveled across Lake Geneva in Switzerland. What these investigators demonstrated was that water is an excellent medium for sound, transmitting it almost five times faster than its speed in air.</p>
+<p><span class="para-letter">C</span>A number of factors influence how far sound travels under water and how long it lasts, including particles, salinity, temperature and pressure. Particles in seawater can reflect, scatter and absorb certain frequencies of sound, just as certain wavelengths of light may be reflected, scattered and absorbed by specific types of particles in the atmosphere. In 1943, Maurice Ewing and J L Worzel conducted an experiment to test the theory that low-frequency waves, which are less vulnerable than higher frequencies to scattering and absorption, should be able to travel great distances, if the sound source is placed correctly. The researchers set off an underwater explosion and learned that it was detected easily by receivers 3,200 kilometers away. In analyzing the results of this test, they discovered a kind of sound pipeline, known as the deep sound channel. Sound introduced into this channel of water could travel thousands of kilometers with minimal loss of signal.</p>
+<p><span class="para-letter">D</span>The US Navy was quick to appreciate the usefulness of low-frequency sound and the deep sound channel. They developed the Sound Surveillance System (SOSUS), which involved underwater microphones, called hydrophones, that were placed on the ocean bottom and connected by cables to onshore processing centers. It was Christopher Clark of Cornell University who soon realised that SOSUS could be used to listen to whales. Using a SOSUS receiver in the West Indies, he could hear whales that were 1,770 kilometers away.</p>
+<p><span class="para-letter">E</span>Whales are the biggest of Earth's creatures, yet these animals are also remarkably elusive. Scientists wishing to observe blue whales must simply wait in their ships for the whales to surface. A few whales have been tracked briefly in the wild in this way but not for very great distances, and much about them remains unknown. But by using SOSUS, scientists can track the whales and position them on a map. Moreover, they can track not just one whale at a time, but many creatures simultaneously. They can also learn to distinguish whale calls; researchers have detected changes in the calls of finback whales as the seasons change, and have found that blue whales in different regions of the Pacific Ocean have different calls.</p>
+<p><span class="para-letter">F</span>SOSUS has also proved instrumental in obtaining information crucial to our understanding of climate. The system has enabled researchers to begin making ocean temperature measurements on a global scale, measurements that are key to understanding the workings of heat transfer between the ocean and the atmosphere. The ocean plays an enormous role in determining air temperature – the heat capacity in only the upper few meters of ocean is thought to be equal to all of the heat in the entire atmosphere. For sound waves traveling horizontally in the ocean, speed is largely a function of temperature. Thus, the travel time of a wave of sound between two points is a sensitive indicator of the average temperature along its path. Transmitting sound in numerous directions through the deep sound channel can give scientists measurements spanning vast areas of the globe. Thousands of sound paths in the ocean can be pieced together into a map of global ocean temperatures, and by repeating measurements along the same paths over time, scientists can track changes in temperature over months or years.</p>
+<p><span class="para-letter">G</span>Researchers are also using other acoustic techniques to monitor climate. Oceanographer Jeff Nystuen, for example, has explored the use of sound to measure rainfall over the ocean. Monitoring changing global rainfall patterns will contribute to understanding major climate change as well as the weather phenomenon known as El Niño. Since 1985, Nystuen has used hydrophones to listen to rain over the ocean, acoustically measuring not only the rainfall rate but also the rainfall type, ranging from drizzle to thunderstorms. By using the sound of rain under water as a 'natural' rain gauge, the measurement of rainfall over the oceans will become available to climatologists. In this way, modern society continues to benefit from the investigations of those who, like Leonardo da Vinci, pursued the answers to some basic questions of nature.</p>
+</div>`,
+
+2:`<div class="pass-title">Boring Buildings</div>
+<div class="pass-sub"><em>There could be more than an economic or nostalgic price to impersonal retail and high-rise construction; boring architecture may take an emotional toll on the people forced to live with it.</em></div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>A growing body of research in cognitive science illuminates the physical and mental toll bland cityscapes take on residents. Generally, these researchers argue that humans are healthier when they live surrounded by variety or work in well-designed, unique spaces, rather than unattractive, generic ones. Urban policy professor Justin Hollander and architect Ann Sussman review scientific data to help architects and urban planners understand how, exactly, people respond to their built surroundings, particularly at work. People, they argue, function best in intricate settings, not 'big, blank, boxy offices'.</p>
+<p><span class="para-letter">B</span>Indeed, that's what Colin Nellard, a neuroscientist at the University of Waterloo in Canada, has found in his work. Five years ago, Nellard became interested in a certain building – the gigantic Whole Foods Market 'plopped into' a notoriously textured part of lower Manhattan in New York. Nellard partnered with the Guggenheim Museum to analyze what happens when someone walks out of a tiny neighborhood restaurant and encounters a full city block with nothing but 'the long, blank facade of the Whole Foods Market' building.</p>
+<p>In 2011, Nellard led small groups on Lower East Side walks to measure the effect of the urban environment on them. Participants recorded their response to questions at each stopping point and wore sensors that measured skin conductance, a response to emotional excitement. Passing the monolithic Whole Foods Market, people's state of arousal plummeted. Physiologically, Nellard explained, they were bored. To describe this place, they used words like 'bland' and 'passionless'. In contrast, one block east at the other test site – a 'lively sea of restaurants with lots of open doors and windows' – people measured high levels of excitement, and they listed words like 'lively', and 'socializing'. Nellard explains that the main objective of urban design should be to produce some kind of novelty or change every few seconds; otherwise, we become cognitively disengaged.</p>
+<p><span class="para-letter">C</span>The trick, it seems, is to design a world that excites but doesn't overload our faculties with a constant barrage of information. 'We are, as animals, programmed to respond to thrill,' said professor Brendan Walker. In Walker's 'thrill laboratory' at the University of Nottingham in the UK, devices measure heart rate and skin conductance to see how people respond to adrenaline-producing experiences such as a roller-coaster ride. A thrilling encounter moves us quickly from a state of equilibrium to a desirable 'disorientation'. 'Humans want a certain element of turmoil or confusion,' he said. 'Complexity is thrilling whether in an amusement park or architecture.'</p>
+<p><span class="para-letter">D</span>Psychologists have found that awe-inspiring moments can potentially improve our well-being. One study conducted by Melanie Rudd, Kathleen Vohs and Jennifer Aaker of Stanford University in the US showed that the feeling of 'awe' can make people more patient and less materialistic. In an experiment, the researchers showed students 60-second clips of waterfalls, whales, or astronauts in space. After only a minute of virtual images, those who said they were awed also felt less pressed for time. And in another variation, people made hypothetical choices between physical and experiential goods of equal monetary value. Those who had just 'felt awe' were more likely to choose an experience over a possession, a choice that is linked with greater satisfaction in the long run. In other words, a visual buzz – whether architectural or natural – might have the ability to change our frame of mind, making modern-day life more satisfying and interactive.</p>
+<p><span class="para-letter">E</span>It's important to note, however, that architectural boredom isn't about how pristine a street is. People often confuse successful architecture with whether an area looks pleasant. On the contrary, when it comes to city buildings, people often focus too narrowly on aesthetics, said Charles Montgomery, author of <em>Happy City: Transforming Our Lives Through Urban Design</em>. Some of the happiest blocks in New York City, he argues, are 'kind of ugly and messy'.</p>
+<p>In 2014, Montgomery's Happy City lab conducted an experiment in which he found a strong correlation between messier blocks and pro-social behavior. Montgomery sent researchers, posing as lost tourists, to places he coded as either 'active' or 'inactive' facades. He concluded that the former had a high level of interest, that is they were messy, while the latter had no special features such as long warehouse blocks. Pedestrians at active sites were nearly five times more likely to offer assistance than at inactive ones. Of those who assisted, seven times as many at the active site offered use of their phone.</p>
+<p><span class="para-letter">F</span>Fortunately, it's not necessarily a dichotomy – new architecture can achieve the optimal level of cacophony and beauty. Take the 2006 Hearst Tower in midtown Manhattan. Designed by architect Norman Foster, Hearst Tower is a glass-and-steel skyscraper, 40 stories of which are designed in a triangular pattern, differing in style from the 1920s Art Deco base. From the outside, the facade jolts city dwellers from their daily commutes, while energizing employees who enter it each morning. For many who walk by, Hearst Tower's design may not be the easiest to understand; it's both sleek and old. The top looks like it traveled from the future. Inside, workers travel upon diagonal escalators, up a three-story water sculpture, through the tower's historic atrium, flooded with light. Few New Yorkers who pass by would find this building boring. And they're likely to be happier – maybe even nicer to each other – because of it.</p>
+</div>`,
+
+3:`<div class="pass-title">Marketing and the Information Age</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>For the early practitioners of marketing in the late 19th and early 20th centuries, the business of selling was simply a matter of continually finding new customers. By contrast, marketing managers in the current era recognise the importance of gathering information about the market and about potential customers. They recognise that if companies are to be profitable, customers must gain and retain their perceptions of value from the brands they buy over a long time frame, rather than from a single transaction. This also means that customers must see value in returning continually to the stores where they shop, as well as to the service providers they deal with.</p>
+<p><span class="para-letter">B</span>Marketing practitioners and marketing scientists have never worked more closely than they currently do. There are many reasons for this, including the fact that this is the <em>information age</em> where convergence in telecommunications, media and technology is causing old ways to be challenged, and new methods and tools to be tested. Customer expectations have risen as new technologies allow new approaches. For instance, the subscriber-TV music channel Channel [V], encourages its viewers to sign up for text messages and email alerts that tell them when their favourite artists and songs are about to be broadcast. Competitive advantage lies in being able to recognise which customers can be given greater attention, not just because they demand it but because it makes commercial sense to provide high levels of product quality and service.</p>
+<p><span class="para-letter">C</span>Modern marketing information systems rely on information technology to enable marketing intelligence to be gathered and to store and analyse marketing research information. While some of the information used is gathered by government bodies such as the Australian Bureau of Statistics and Statistics New Zealand, most of it is purposefully gathered by marketing organisations for client companies. In the process, computer technology is used to manipulate the data and then to present the information in such a way that executives can readily identify any problems or issues, and quickly arrive at solutions.</p>
+<p><span class="para-letter">D</span>In order to produce superior value and satisfaction for customers, marketing managers need information at almost every turn. They need information about customers – end-users and resellers – as well as competitors and governmental and other forces in the marketplace. One marketing executive put it this way: "To manage a business well is to manage its future; and to manage the future is to manage information." Increasingly, marketers are viewing information not just as an input for making better decisions but also as an important strategic asset and marketing tool. As household incomes increase, choice widens and buyers become better discriminating, so sellers need information about how buyers respond to different products and advertising campaigns.</p>
+<p><span class="para-letter">E</span>The supply of information has also increased greatly. It has been suggested by the futurist and best selling author John Nainbitt that the United States and, by observation, developed countries such as Australia, New Zealand and Singapore are moving from industrial to information-based economies. These post-industrial economies earn 70–80% of their Gross Domestic Product from services, and have entered what some commentators have termed the 'Information Age' or the 'Information Technology Era'.</p>
+<p><span class="para-letter">F</span>One study found that with all the information now available through supermarket scanners, a packaged goods product controller is bombarded with one million to one billion new numbers each week. As Naisbitt points out: 'Running out of information is not a problem, but drowning in it is.' Yet marketers frequently complain that they lack information of the <em>right</em> kind but have plenty of the <em>wrong</em> kind, or they claim that marketing information is so widely spread throughout the organisation that it takes great effort to locate even simple facts. In addition, subordinates may withhold information they believe will reflect badly on their performance and important information often arrives too late to be useful, or on-time information is not accurate. So marketing managers need better information. Although marketing organisations have greater capacity to provide managers with information, they often do not use it well. As a result, many marketing organisations are now studying their managers' information needs and designing information systems specifically to meet those needs.</p>
+<p><span class="para-letter">G</span>One solution is to use a Marketing Information System (MIS). This consists of people, equipment and procedures which, when put together, are able to gather, analyse, evaluate and distribute needed, timely and accurate information to marketing decision-makers. The MIS begins and ends with marketing managers. First, it interacts with these managers to assess the information needs they have. Next, it develops the needed information from internal records, marketing intelligence activities and the research process. The analysis unit processes the data to make it more useful and, finally, the MIS distributes it to managers in the right form and at the right time to help them make better marketing decisions.</p>
+<p><span class="para-letter">H</span>However, the costs of obtaining, processing, storing and delivering information can mount quickly. In some cases additional information will do little to change or improve a manager's decision, or the costs of the information will exceed the returns from the improved decision. For example, if an organisation estimates that launching a new product without any further information will yield a profit of $500,000, then it would be foolish to spend $30,000 for additional information that would increase the profit to only $525,000. By itself information is valueless – its value comes from its use.</p>
+</div>`
+};
+
+const AK = {
+  1:'t',2:'f',3:'ngv',4:'t',
+  5:'C',6:'F',7:'C',8:'G',
+  9:'B',10:'C',11:'A',12:'B',13:'D',
+  14:'F',15:'A',16:'B',17:'D',18:'C',
+  19:'A',20:'D',21:'C',22:'D',23:'A',
+  24:'facade',25:'escalators',26:'atrium',
+  27:'F',28:'A',29:'B',30:'H',31:'D',
+  32:'no',33:'ngv',34:'yes',35:'yes',36:'yes',
+  37:'marketing managers',38:'information needs',39:'internal records',40:'analysis unit'
+};
+
+function sv(n){return ans[n]||'';}
+
+function tfnBlock(n,text){
+  const v=sv(n);
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="True" ${v==='True'?'checked':''} onchange="setAns(${n},this.value)"><span>TRUE</span></label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="False" ${v==='False'?'checked':''} onchange="setAns(${n},this.value)"><span>FALSE</span></label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="Not Given" ${v==='Not Given'?'checked':''} onchange="setAns(${n},this.value)"><span>NOT GIVEN</span></label>
+    </div>
+  </div>`;
+}
+
+function ynnBlock(n,text){
+  const v=sv(n);
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="yes" ${v==='yes'?'checked':''} onchange="setAns(${n},this.value)"><span>YES</span></label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="no" ${v==='no'?'checked':''} onchange="setAns(${n},this.value)"><span>NO</span></label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="ngv" ${v==='ngv'?'checked':''} onchange="setAns(${n},this.value)"><span>NOT GIVEN</span></label>
+    </div>
+  </div>`;
+}
+
+function paraRow(n,text,opts){
+  const v=sv(n);
+  const ops=opts.map(o=>`<option value="${o}"${v===o?' selected':''}>${o}</option>`).join('');
+  return `<div class="ph-row" id="qi${n}">
+    <span class="ph-no">${n}</span>
+    <span style="flex:1">${text}</span>
+    <select class="qsel" onchange="setAns(${n},this.value)"><option value="">—</option>${ops}</select>
+  </div>`;
+}
+
+function mcqBlock(n,text,opts){
+  const v=sv(n);
+  let h=`<div class="qitem" id="qi${n}"><div class="qrow"><span class="qno">${n}</span><span>${text}</span></div><div class="mcq-opts">`;
+  for(const[k,t] of Object.entries(opts)){
+    h+=`<label class="mcq-opt"><input type="radio" name="q${n}" value="${k}"${v===k?' checked':''} onchange="setAns(${n},this.value)"><span class="mcq-let">${k}</span><span>${t}</span></label>`;
+  }
+  return h+`</div></div>`;
+}
+
+function matchRow(n,text,list){
+  const v=sv(n);
+  const ops=list.map(o=>`<option value="${o.v}"${v===o.v?' selected':''}>${o.v}</option>`).join('');
+  return `<div class="ph-row" id="qi${n}">
+    <span class="ph-no">${n}</span>
+    <span style="flex:1">${text}</span>
+    <select class="qsel" onchange="setAns(${n},this.value)"><option value="">—</option>${ops}</select>
+  </div>`;
+}
+
+function fi(n,w){
+  const v=sv(n);
+  return `<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input value="${v}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…" style="width:${w||90}px"></span>`;
+}
+
+function renderQ1(){
+  return `<div class="qs">
+  <div class="qs-instr">Questions 1–4<br>Do the following statements agree with the information given in Reading Passage 1?<br><em>In boxes 1–4 on your answer sheet, write</em><br><strong>TRUE</strong>&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br><strong>FALSE</strong>&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br><strong>NOT GIVEN</strong>&nbsp;&nbsp;&nbsp;if there is no information on this</div>
+  ${tfnBlock(1,'In the past, it was easier for scientists to study the Moon than the oceans.')}
+  ${tfnBlock(2,'Techniques for investigating the Moon are the same as techniques for researching the ocean.')}
+  ${tfnBlock(3,'Measuring temperature changes in the ocean using sound is more time-consuming than other methods.')}
+  ${tfnBlock(4,'Hydrophones can distinguish different kinds of rain.')}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 5–8<br>Reading Passage 1 has seven paragraphs, <strong>A–G</strong>.<br>Which paragraph contains the following information?<br><em>Write the correct letter, A–G, in boxes 5–8 on your answer sheet.</em><br><strong>NB</strong> You may use any letter more than once.</div>
+  ${paraRow(5,'examples of things that affect the distance sound can travel in water',['A','B','C','D','E','F','G'])}
+  ${paraRow(6,'details of the connection between ocean temperatures and climate',['A','B','C','D','E','F','G'])}
+  ${paraRow(7,'details of ways in which light and sound are similar',['A','B','C','D','E','F','G'])}
+  ${paraRow(8,'reference to a long-term study of different types of weather',['A','B','C','D','E','F','G'])}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 9–13<br>Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.<br><em>Write the correct letter in boxes 9–13 on your answer sheet.</em></div>
+  ${mcqBlock(9,'According to the passage, who conducted research into the rate at which sound travels in water?',{A:'Leonardo da Vinci',B:'Colladon and Sturm',C:'Ewing and Worzel',D:'Jeff Nystuen'})}
+  ${mcqBlock(10,'According to the passage, who conducted research into the distances certain types of sound waves travel in water?',{A:'Leonardo da Vinci',B:'Colladon and Sturm',C:'Ewing and Worzel',D:'Christopher Clark'})}
+  ${mcqBlock(11,'SOSUS allows whale researchers to',{A:'follow a number of whales at the same time.',B:'protect whales as they migrate.',C:'imitate whale calls of different species.',D:"change the whales' direction of travel."})}
+  ${mcqBlock(12,'Finback whale calls change',{A:'when scientists track them.',B:'at different times of year.',C:'when whales communicate with other species.',D:'when whales come to the surface.'})}
+  ${mcqBlock(13,'SOSUS allows scientists to',{A:'make accurate maps of the ocean floor.',B:'measure water level changes.',C:'investigate ocean currents.',D:'measure variations in temperature.'})}
+  </div>`;
+}
+
+function renderQ2(){
+  const RES=[{v:'A',t:'Colin N Nellard'},{v:'B',t:'Brendan Walker'},{v:'C',t:'Rudd, Vohs and Aaker'},{v:'D',t:'Charles Montgomery'}];
+  return `<div class="qs">
+  <div class="qs-instr">Questions 14–18<br>Reading Passage 2 has six sections, <strong>A–F</strong>.<br>Which section contains the following information?<br><em>Write the correct letter, A–F, in boxes 14–18 on your answer sheet.</em></div>
+  ${paraRow(14,'a description of a building that has a positive effect',['A','B','C','D','E','F'])}
+  ${paraRow(15,"a reference to architecture affecting people's performance in their jobs",['A','B','C','D','E','F'])}
+  ${paraRow(16,"examples of the intensity of people's reactions in two urban settings",['A','B','C','D','E','F'])}
+  ${paraRow(17,"details of a study where seeing certain pictures reduced people's stress",['A','B','C','D','E','F'])}
+  ${paraRow(18,'a claim about feelings experienced in response to both architecture and leisure settings',['A','B','C','D','E','F'])}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 19–23<br>Match each statement with the correct researcher, <strong>A, B, C</strong> or <strong>D</strong>.<br><em>Write the correct letter in boxes 19–23 on your answer sheet.</em><br><strong>NB</strong> You may use any letter more than once.</div>
+  <div class="abox"><div class="abox-title">List of Researchers</div><div class="abox-body">
+    ${RES.map(r=>`<div class="arow"><span class="arl">${r.v}</span>${r.t}</div>`).join('')}
+  </div></div>
+  ${matchRow(19,'The aim of good city planning is to provide variety in architecture.',RES)}
+  ${matchRow(20,'People in untidy areas were more helpful.',RES)}
+  ${matchRow(21,'People who had recently felt amazed, placed less importance on material goods.',RES)}
+  ${matchRow(22,"'Attractive' places are not necessarily the most enjoyable places to be.",RES)}
+  ${matchRow(23,'One particular building failed to provide visual stimulation.',RES)}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 24–26<br>Complete the summary below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div>
+  <div class="sum-body">
+    <div class="sum-title">Hearst Tower</div>
+    <div class="sum-text">Norman Foster's Hearst Tower was built in 2006. The 40-storey modern triangular-patterned building is made of glass and steel, contrasting with the base which is in the style of the 1920s. The sight of the building's ${fi(24,90)} has a striking impact on commuters and employees. Some passers-by may find the building's design confusing, as it mixes old and new elements. Inside the tower ${fi(25,100)} carry employees up past a large water sculpture in the light-filled ${fi(26,80)}.</div>
+  </div>
+  </div>`;
+}
+
+function renderQ3(){
+  return `<div class="qs">
+  <div class="qs-instr">Questions 27–31<br>Reading Passage 3 has eight paragraphs, <strong>A–H</strong>.<br>Which paragraph contains the following information?<br><em>Write the correct letter, A–H, in boxes 27–31 on your answer sheet.</em></div>
+  ${paraRow(27,'the fact that there may be too much information to cope with',['A','B','C','D','E','F','G','H'])}
+  ${paraRow(28,'the relevance of generating repeat business',['A','B','C','D','E','F','G','H'])}
+  ${paraRow(29,'an example of personalised marketing',['A','B','C','D','E','F','G','H'])}
+  ${paraRow(30,'an illustration of a situation where commissioning new information research might not be advisable',['A','B','C','D','E','F','G','H'])}
+  ${paraRow(31,'how the greater wealth of customers enables them to select from a broader range of products',['A','B','C','D','E','F','G','H'])}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 32–36<br>Do the following statements agree with the claims of the writer in Reading Passage 3?<br><em>In boxes 32–36 on your answer sheet, write</em><br><strong>YES</strong>&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br><strong>NO</strong>&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br><strong>NOT GIVEN</strong>&nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this</div>
+  ${ynnBlock(32,'The majority of marketing statistics are gathered by government agencies.')}
+  ${ynnBlock(33,'The move from an industrial to an information-based economy has happened more quickly in New Zealand than in Australia.')}
+  ${ynnBlock(34,'Employees sometimes hide information that gives a poor impression of them.')}
+  ${ynnBlock(35,'Managers frequently fail to make good use of the information they receive.')}
+  ${ynnBlock(36,'Marketing information has to be used to be valuable.')}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 37–40<br>Complete the flow chart below.<br>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.</div>
+  <div class="sum-body">
+    <div class="sum-title">The Marketing Information System (MIS)</div>
+    <div class="flow-wrap">
+      <div class="flow-row">
+        <div class="flow-box" id="qi37" style="min-width:130px">${fi(37,118)}</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box" style="min-width:150px">Find out their ${fi(38,110)}</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box" style="text-align:left;min-width:170px;padding:8px 10px">
+          <div style="font-size:11px;font-weight:700;margin-bottom:5px">Developed through:</div>
+          <div style="margin-bottom:3px">• ${fi(39,110)}</div>
+          <div style="margin-bottom:3px">• marketing intelligence activities</div>
+          <div>• research process</div>
+        </div>
+      </div>
+      <div class="flow-row" style="justify-content:flex-start">
+        <div class="flow-box" style="min-width:140px;background:#f5f5f5">Timely and accurate<br>data distribution</div>
+        <span class="flow-arrow">←</span>
+        <div class="flow-box" style="min-width:160px">Processed by the ${fi(40,110)}</div>
+      </div>
+    </div>
+  </div>
+  </div>`;
+}
+
+function renderQ(p){return p===1?renderQ1():p===2?renderQ2():renderQ3();}
+
+let curPart=1,ans={};
+const pbarDescs={1:'Read the text and answer questions 1–13.',2:'Read the text and answer questions 14–26.',3:'Read the text and answer questions 27–40.'};
+const pRanges={1:[1,13],2:[14,26],3:[27,40]};
+
+function goPart(p){
+  if(p<1||p>3)return;
+  curPart=p;
+  document.getElementById('pbar-title').textContent='Passage '+p;
+  document.getElementById('pbar-desc').textContent='\u00a0\u00a0'+pbarDescs[p];
+  document.getElementById('ppane').innerHTML=PASSAGES[p];
+  document.getElementById('qpane').innerHTML=renderQ(p);
+  renderPills();
+  document.getElementById('ppane').scrollTop=0;
+  document.getElementById('qpane').scrollTop=0;
+  applyFontSizes();
+}
+
+function setAns(n,v){ans[n]=v.trim();renderPills();}
+
+function renderPills(){
+  for(let p=1;p<=3;p++){
+    const[ps,pe]=pRanges[p];let c=0;
+    for(let i=ps;i<=pe;i++)if(ans[i]&&ans[i].trim()!=='')c++;
+    if(p!==1){const el=document.getElementById('pts'+p);if(el)el.textContent=`${c} of ${pe-ps+1}`;}
+  }
+  const[s,e]=pRanges[curPart];
+  if(curPart===1){
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-pills').innerHTML=h;
+    document.getElementById('bnav-lbl1').style.color='#222';
+    const l2=document.getElementById('bnav-lbl2');if(l2)l2.style.color='#666';
+    const l3=document.getElementById('bnav-lbl3');if(l3)l3.style.color='#666';
+  } else if(curPart===2){
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#222">Passage 2</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+    const[ps3,pe3]=pRanges[3];let c3=0;for(let i=ps3;i<=pe3;i++)if(ans[i]&&ans[i]!=='')c3++;
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#666">Passage 3</span><span class="bnav-pscore" id="pts3">${c3} of ${pe3-ps3+1}</span>`;
+  } else {
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    const[ps2,pe2]=pRanges[2];let c2=0;for(let i=ps2;i<=pe2;i++)if(ans[i]&&ans[i]!=='')c2++;
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#666">Passage 2</span><span class="bnav-pscore" id="pts2">${c2} of ${pe2-ps2+1}</span>`;
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#222">Passage 3</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+  }
+}
+
+function scrollToQ(n){const el=document.getElementById('qi'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+/* Highlight */
+const hlTip=document.getElementById('hl-tip');
+let hlRange=null;
+function isInPane(node){const pp=document.getElementById('ppane'),qp=document.getElementById('qpane');return pp.contains(node)||qp.contains(node);}
+document.addEventListener('mouseup',e=>{
+  if(e.target===hlTip)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hlTip.style.display='none';return;}
+  const range=sel.getRangeAt(0);
+  if(!isInPane(range.commonAncestorContainer)){hlTip.style.display='none';return;}
+  hlRange=range.cloneRange();
+  const r=range.getBoundingClientRect();
+  hlTip.style.left=(r.left+r.width/2-38)+'px';
+  hlTip.style.top=(r.top+window.scrollY-34)+'px';
+  hlTip.style.display='block';
+});
+document.addEventListener('mousedown',e=>{if(e.target!==hlTip)hlTip.style.display='none';});
+hlTip.addEventListener('click',()=>{
+  if(!hlRange)return;
+  const sp=document.createElement('span');sp.className='hl';sp.onclick=function(){this.outerHTML=this.innerHTML;};sp.title='Click to remove';
+  try{hlRange.surroundContents(sp);}catch(ex){const f=hlRange.extractContents();sp.appendChild(f);hlRange.insertNode(sp);}
+  hlTip.style.display='none';window.getSelection().removeAllRanges();
+});
+
+/* Resizable divider */
+let drag=false,dStartX,dStartW;
+const divEl=document.getElementById('divider'),ppEl=document.getElementById('ppane');
+divEl.addEventListener('mousedown',e=>{drag=true;dStartX=e.clientX;dStartW=ppEl.offsetWidth;document.body.style.cursor='col-resize';document.body.style.userSelect='none';});
+document.addEventListener('mousemove',e=>{if(!drag)return;const tot=document.getElementById('main').offsetWidth-10;ppEl.style.width=Math.max(240,Math.min(tot-240,dStartW+(e.clientX-dStartX)))+'px';});
+document.addEventListener('mouseup',()=>{drag=false;document.body.style.cursor='';document.body.style.userSelect='';});
+
+/* Answer checking */
+function normalizeAns(v){
+  const s=v.trim().toLowerCase().replace(/ç/g,'c').replace(/[éèê]/g,'e').replace(/[àâ]/g,'a');
+  if(s==='true')return 't';
+  if(s==='false')return 'f';
+  if(s==='not given')return 'ngv';
+  return s;
+}
+function isCorrect(n){return normalizeAns(ans[n]||'')===normalizeAns(AK[n].toString());}
+function displayAK(n){
+  const a=AK[n].toString();
+  if(a==='t')return 'True';if(a==='f')return 'False';if(a==='ngv')return 'Not Given';
+  if(a==='yes')return 'Yes';if(a==='no')return 'No';
+  return a;
+}
+
+function showResults(){
+  const names={1:'Passage 1 – Listening to the Ocean (Q1–13)',2:'Passage 2 – Boring Buildings (Q14–26)',3:'Passage 3 – Marketing and the Information Age (Q27–40)'};
+  let total=0,html='';
+  for(let p=1;p<=3;p++){
+    const[s,e]=pRanges[p];let pc=0,rows='';
+    for(let i=s;i<=e;i++){
+      const ok=isCorrect(i);if(ok){pc++;total++;}
+      const ua=(ans[i]||'').trim()||'—';
+      rows+=`<tr class="${ok?'rr-ok':'rr-no'}"><td><strong>${i}</strong></td><td>${ua}</td><td class="mc">${displayAK(i)}</td><td class="${ok?'mc':'mw'}">${ok?'✓':'✗'}</td></tr>`;
+    }
+    const tot2=e-s+1,pct=Math.round(pc/tot2*100),bc=pct>=70?'good':(pct>=50?'ok':'bad');
+    html+=`<div class="rm-part"><div class="rm-ph">${names[p]}<span class="rm-badge ${bc}">${pc}/${tot2} (${pct}%)</span></div>
+      <table class="rm-tbl"><thead><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  const pct=Math.round(total/40*100);
+  const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':total>=15?'5.0':total>=13?'4.5':'4.0';
+  html+=`<div class="total-strip"><span class="ts-lbl">Total Score</span><div><div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div><div class="ts-band">Estimated Band Score: <strong>${band}</strong></div></div></div>`;
+  document.getElementById('res-body').innerHTML=html;
+  document.getElementById('res-overlay').style.display='flex';
+}
+function closeResults(){document.getElementById('res-overlay').style.display='none';}
+
+/* Font size */
+let fsPass=14,fsQ=13;
+function changeFontSize(which,delta){
+  if(which==='pass'){fsPass=Math.max(10,Math.min(22,fsPass+delta));document.getElementById('fsz-pass-val').textContent=fsPass+'px';}
+  else{fsQ=Math.max(10,Math.min(22,fsQ+delta));document.getElementById('fsz-q-val').textContent=fsQ+'px';}
+  applyFontSizes();
+}
+function applyFontSizes(){
+  const pp=document.getElementById('ppane');if(pp)pp.querySelectorAll('p').forEach(el=>el.style.fontSize=fsPass+'px');
+  const qp=document.getElementById('qpane');if(qp)qp.style.fontSize=fsQ+'px';
+}
+function toggleMenu(){document.getElementById('menu-dropdown').classList.toggle('open');}
+document.addEventListener('click',e=>{const w=document.getElementById('menu-wrap');if(w&&!w.contains(e.target))document.getElementById('menu-dropdown').classList.remove('open');});
+
+goPart(1);
+</script>
+</body>
+</html>

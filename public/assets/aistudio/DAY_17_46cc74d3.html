@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Day 27</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#222}
+#hdr{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1.5px solid #d0d0d0;background:#fff;flex-shrink:0}
+#hdr-left{display:flex;align-items:center;gap:14px}
+.ielts-badge{background:#c41230;color:#fff;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:19px;padding:3px 10px 4px;letter-spacing:0.5px;border-radius:2px;user-select:none;line-height:1.3}
+#tg-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222;font-size:13px;font-weight:600;font-family:Arial,sans-serif;background:#fff;border:1.5px solid #d0d0d0;border-radius:22px;padding:5px 14px 5px 6px;transition:border-color .15s,box-shadow .15s}
+#tg-link:hover{border-color:#0088cc;box-shadow:0 0 0 2px rgba(0,136,204,.12);color:#0088cc}
+#tg-link .tg-circle{width:28px;height:28px;border-radius:50%;background:linear-gradient(to bottom,#2aabee,#229ed9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tg-link .tg-circle svg{width:16px;height:16px}
+#hdr-right{display:flex;align-items:center;gap:14px}
+#menu-wrap{position:relative}
+#menu-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:4px;border-radius:4px}
+#menu-btn:hover{background:#f0f0f0}
+#menu-btn span{display:block;width:20px;height:2px;background:#444;border-radius:2px}
+#menu-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #d0d0d0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:12px 16px;min-width:180px;z-index:1000;display:none}
+#menu-dropdown.open{display:block}
+#menu-dropdown .md-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;font-family:Arial,sans-serif}
+#menu-dropdown .md-row{display:flex;align-items:center;gap:8px}
+#menu-dropdown .md-lbl{font-size:13px;font-family:Arial,sans-serif;color:#333;min-width:60px}
+.fsz-btn{width:30px;height:30px;border:1px solid #ccc;background:#f8f8f8;border-radius:4px;cursor:pointer;font-size:14px;font-weight:700;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;color:#333;flex-shrink:0}
+.fsz-btn:hover{background:#eee;border-color:#999}
+#pbar{background:#f5f5f5;border-bottom:1px solid #d5d5d5;padding:7px 18px;font-size:13px;flex-shrink:0;color:#222;line-height:1.4}
+#pbar-title{font-weight:700}
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+#ppane{width:50%;overflow-y:auto;padding:22px 26px;background:#fff;user-select:text;flex-shrink:0}
+#ppane::-webkit-scrollbar{width:6px}
+#ppane::-webkit-scrollbar-track{background:#f2f2f2}
+#ppane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+#divider{width:10px;background:#e8e8e8;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
+#div-btn{width:26px;height:26px;background:#888;border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:absolute;line-height:1}
+#div-btn:hover{background:#666}
+#qpane{flex:1;overflow-y:auto;padding:16px 20px;background:#fff;min-width:0;user-select:text}
+#qpane::-webkit-scrollbar{width:6px}
+#qpane::-webkit-scrollbar-track{background:#f2f2f2}
+#qpane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+.pass-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:6px;font-family:Arial,sans-serif}
+.pass-sub{font-size:12.5px;text-align:center;margin-bottom:14px;color:#444;font-family:Arial,sans-serif;font-style:italic;line-height:1.5}
+.pass-body p{font-size:14px;line-height:1.65;margin-bottom:13px;font-family:Arial,sans-serif;color:#111;text-align:left}
+.para-letter{font-weight:700;margin-right:5px;color:#111}
+.hl{background:#FFE066;border-radius:1px}
+#hl-tip{position:fixed;display:none;background:#111;color:#fff;padding:5px 13px;border-radius:18px;font-size:12px;font-family:Arial,sans-serif;cursor:pointer;z-index:9999;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#hl-tip:hover{background:#333}
+.qs{font-size:13px;color:#222;margin-bottom:16px}
+.qs-instr{margin-bottom:10px;line-height:1.6;font-size:13px}
+.qs-instr strong{font-weight:700}
+.qs-instr em{font-style:italic}
+.qitem{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #efefef}
+.qitem:last-child{border-bottom:none}
+.qrow{display:flex;gap:6px;font-size:13px;line-height:1.5;margin-bottom:6px}
+.qno{font-weight:700;min-width:22px;flex-shrink:0}
+.tfn-opts{display:flex;flex-direction:column;gap:5px;padding-left:28px}
+.tfn-opt{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#222}
+.tfn-opt input[type=radio]{cursor:pointer;width:15px;height:15px;flex-shrink:0}
+.notes-wrap{border:1px solid #bbb;background:#fafafa;padding:12px 14px;margin-top:4px}
+.notes-head{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.fill-field{display:inline-flex;align-items:center;border:1px solid #888;border-radius:2px;padding:1px 5px;background:#fff;vertical-align:middle}
+.fill-field .fqn{font-size:11px;font-weight:700;color:#555;margin-right:3px;flex-shrink:0}
+.fill-field input{border:none;outline:none;font-size:13px;font-family:Arial,sans-serif;background:transparent;color:#111}
+.hbox{border:1px solid #aaa;margin-bottom:12px}
+.hbox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.hbox-body{padding:8px 12px}
+.hrow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.hrn{font-weight:700;min-width:24px;flex-shrink:0}
+.abox{border:1px solid #aaa;margin-bottom:12px}
+.abox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.abox-body{padding:8px 12px}
+.arow{display:flex;gap:8px;font-size:13px;margin-bottom:4px;line-height:1.5}
+.arl{font-weight:700;min-width:20px;flex-shrink:0}
+.ph-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:13px}
+.ph-no{font-weight:700;min-width:24px;flex-shrink:0}
+.ph-para-label{font-size:13px;color:#333;min-width:90px}
+.qsel{border:1px solid #888;border-radius:2px;padding:3px 6px;font-size:12.5px;font-family:Arial,sans-serif;background:#fff;cursor:pointer;outline:none;color:#111;max-width:340px}
+.qsel:focus{border-color:#444}
+.sum-body{padding:6px 0}
+.sum-title{font-weight:700;font-size:13.5px;text-align:center;margin-bottom:10px}
+.sum-text{font-size:13px;line-height:2.4}
+.mcq-opts{display:flex;flex-direction:column;gap:5px;padding-left:10px}
+.mcq-opt{display:flex;align-items:flex-start;gap:7px;font-size:13px;cursor:default;user-select:none}
+.mcq-opt input{cursor:pointer;width:17px;height:17px;flex-shrink:0;margin-top:1px}
+.mcq-let{font-weight:700;flex-shrink:0;min-width:16px;pointer-events:none}
+.mcq-opt span:last-child{pointer-events:none}
+#bnav{background:#f0f0f0;border-top:1px solid #ccc;flex-shrink:0;padding:0;min-height:44px;display:flex;align-items:stretch}
+#bnav-inner{display:flex;align-items:center;width:100%;padding:0 10px;gap:0;min-height:44px}
+#bnav-p1{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bnav-plabel{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#222;white-space:nowrap;cursor:pointer}
+.bnav-plabel:hover{text-decoration:underline}
+#bnav-pills{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}
+.qpill{min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:Arial,sans-serif;color:#444;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none;background:transparent}
+.qpill:hover{border-color:#999;background:#e6e6e6}
+.qpill.ans{color:#222;font-weight:600}
+.bnav-sep{width:1px;background:#ccc;height:24px;margin:0 12px;flex-shrink:0}
+.bnav-pother{display:flex;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;padding:0 4px}
+.bnav-pother:hover .bnav-plabel2{text-decoration:underline}
+.bnav-plabel2{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#666}
+.bnav-pscore{font-size:12px;color:#666;font-family:Arial,sans-serif}
+#bnav-spacer{flex:1}
+#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
+#sub-btn:hover{background:#d0d0d0;color:#111}
+#res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
+#res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#res-modal::-webkit-scrollbar{width:6px}
+#res-modal::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.rm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rm-title{font-size:18px;font-weight:700}
+.rm-close{background:none;border:none;font-size:24px;cursor:pointer;color:#666;line-height:1;padding:0}
+.rm-close:hover{color:#000}
+.rm-part{margin-bottom:20px;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.rm-ph{background:#f2f2f2;padding:8px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.rm-badge{font-size:12px;color:#fff;padding:2px 11px;border-radius:10px;font-weight:700}
+.rm-badge.good{background:#2e7d32}.rm-badge.ok{background:#e65100}.rm-badge.bad{background:#c41230}
+.rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rm-tbl th{background:#f8f8f8;padding:5px 10px;text-align:left;font-weight:700;border-bottom:1px solid #ddd;color:#333}
+.rm-tbl td{padding:5px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.rm-tbl tr:last-child td{border-bottom:none}
+tr.rr-ok{background:#f1fff4}
+tr.rr-no{background:#fff5f5}
+.mc{color:#2e7d32;font-weight:700}
+.mw{color:#c41230;font-weight:700}
+.total-strip{margin-top:16px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.ts-lbl{font-size:15px;font-weight:700}
+.ts-num{font-size:26px;font-weight:900;color:#c41230;text-align:right;line-height:1.1}
+.ts-band{font-size:12px;color:#666;margin-top:2px}
+.q-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.q-tbl th{background:#f0f0f0;padding:6px 8px;border:1px solid #bbb;font-weight:700;text-align:left;font-size:12px}
+.q-tbl td{padding:7px 8px;border:1px solid #bbb;vertical-align:middle;line-height:1.9;font-size:12.5px}
+</style>
+</head>
+<body>
+<div id="hl-tip">✏ Highlight</div>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <div class="ielts-badge">IELTS</div>
+    <a id="tg-link" href="https://t.me/alisher_abduvohobov" target="_blank">
+      <span class="tg-circle">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M54 117.9c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.2-16.3 44.7-16.4 1 0 3.2.2 4.6 1.5 1.2 1 1.5 2.5 1.7 3.5.2 1 .4 3.2.2 4.9-1.9 19.9-10 68.2-14.1 90.5-1.7 9.4-5.1 12.6-8.4 12.9-7.1.7-12.5-4.7-19.4-9.2-10.8-7.1-16.9-11.5-27.4-18.4-12.1-8-4.3-12.4 2.6-19.6 1.8-1.9 33.2-30.4 33.8-33 .1-.3.1-.6-.2-.9-.3-.2-.7-.1-1.1 0-.5.1-7.9 5-22.4 14.9-21.2 14.3-28.6 14.6-37 11.1-3.1-1.3-8.8-3.7-8.8-3.7s-3.2-2 2.2-4.9z" fill="#fff"/>
+        </svg>
+      </span>
+      Alisher's IELTS | 9.0
+    </a>
+  </div>
+  <div id="hdr-right">
+    <div id="menu-wrap">
+      <button id="menu-btn" onclick="toggleMenu()" title="Settings">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="menu-dropdown">
+        <div class="md-title">Text Size</div>
+        <div class="md-row">
+          <span class="md-lbl">Passage</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',-1)">A−</button>
+          <span id="fsz-pass-val">14px</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',1)">A+</button>
+        </div>
+        <div class="md-row" style="margin-top:8px">
+          <span class="md-lbl">Questions</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',-1)">A−</button>
+          <span id="fsz-q-val">13px</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',1)">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pbar">
+  <span id="pbar-title">Passage 1</span><span id="pbar-desc">&nbsp;&nbsp;Read the text and answer questions 1–13.</span>
+</div>
+
+<div id="main">
+  <div id="ppane"></div>
+  <div id="divider"><div id="div-btn">↔</div></div>
+  <div id="qpane"></div>
+</div>
+
+<div id="bnav">
+  <div id="bnav-inner">
+    <div id="bnav-p1">
+      <span class="bnav-plabel" onclick="goPart(1)" id="bnav-lbl1">Passage 1</span>
+      <div id="bnav-pills"></div>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po2" onclick="goPart(2)">
+      <span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span>
+      <span class="bnav-pscore" id="pts2">0 of 13</span>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po3" onclick="goPart(3)">
+      <span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span>
+      <span class="bnav-pscore" id="pts3">0 of 14</span>
+    </div>
+    <div id="bnav-spacer"></div>
+    <button id="sub-btn" onclick="showResults()" title="Submit & Check">✓</button>
+  </div>
+</div>
+
+<div id="res-overlay">
+  <div id="res-modal">
+    <div class="rm-hdr">
+      <div class="rm-title">Test Results – Day 27</div>
+      <button class="rm-close" onclick="closeResults()">✕</button>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</div>
+
+<script>
+/* ── PASSAGES ── */
+const PASSAGES = {
+1:`<div class="pass-title">The Origin of Paper</div>
+<div class="pass-body">
+<p>The word paper derives from the Greek term for the ancient Egyptian writing material called papyrus. In about 2400 BC, the Egyptians discovered how to make a writing surface out of papyrus, a type of reed that grows along waterways in southern Europe and North Africa. The Egyptians cut the plant into strips which they softened in water. Papyrus was cross-woven into a mat and then pounded into a hard thin sheet.</p>
+<p>As the papyrus plant requires subtropical conditions to grow, papyrus was not much used in Europe at that time; instead, the main material used for writing was parchment. This was made from animal skin and was extremely expensive. In fact, it has been estimated that a single book written on parchment required the skins of 300 sheep. The skins had to be specifically prepared by drying them and they were then stretched on a special frame. It is not known when parchment was first introduced, but it was the main writing material in Europe for hundreds of years.</p>
+<p>Paper, which is made from pulp, rags, and fibers of plants, seems to have been invented in China and is considered to be one of the Four Great Inventions of Ancient China. In 105 AD, under the Han Dynasty emperor Ho-Ti, a government official in China named Ts'ai Lun was the first to start a papermaking industry. Ts'ai Lun seems to have made his paper by mixing finely chopped mulberry bark and hemp rags with water, mashing the mixture flat with a stone mortar, and then pressing out the water and letting it dry in the sun. He may have based his idea on bark cloth, which was very common in China and also made from mulberry.</p>
+<p>Previously, during the Shang (1600–1050 BC) and Zhou (1050–256 BC) dynasties of Ancient China, documents were ordinarily written on bone or bamboo (on tablets or on bamboo strips sewn and rolled together into scrolls), making them very heavy and awkward to transport. The light material of silk was sometimes used, but was normally too expensive to consider. When it was first invented, paper was used for purposes of wrapping or padding protection for delicate bronze mirrors. Although paper used for writing became popular by the 3rd century AD, it continued to be used for wrapping and other purposes.</p>
+<p>During the Tang Dynasty (618–907 AD) paper was folded and sewn into square bags to preserve the flavor of tea. During the same period, according to a written account, tea was served from baskets with multi-colored paper cups and paper napkins of different sizes and shapes. During the Chinese Song Dynasty (960–1279 AD) not only did the government produce the world's first known printed paper money, or banknote, but paper money bestowed as gifts was wrapped in special paper envelopes.</p>
+<p>Paper spread slowly outside of China; other Asian cultures, even after seeing paper, could not make it themselves. Instruction in the manufacturing process was required, and the Chinese were reluctant to share their secrets. It made its true push westward in 751 AD when the Tang Dynasty was at war with the Islamic world. During a battle on the banks of the Tarus river, a Chinese caravan was captured which happened to include several papermakers. They were taken away to Samarkand, which was a good place to make paper because it had an abundant supply of hemp and flax.</p>
+<p>Samarkanders changed the technology of manufacturing paper. They began to prepare it in stone mills and Samarkand became an important papermaking center.</p>
+<p>The rudimentary and laborious process of papermaking was refined and bulk manufacturing of paper began in Iran, where they invented a method to make a thicker sheet of paper, which helped transform papermaking from an art into an important business.</p>
+<p>Gradually papermakers made their way further west through the Arab world – to Baghdad, Damascus and Cairo. Finally, when the Moors from North Africa invaded Spain and Portugal they brought the technology with them and so it was that papermaking entered Europe in the 12th century.</p>
+<p>In Europe, the preferred medium for the artists and literati of the time was still the smooth and lustrous parchment. The notion of paper being used as a practical everyday item did not occur until the 15th century when Johannes Gutenberg perfected movable type printing, which included the use of metal molds and alloys, a special press, and oil-based inks, allowing the mass production of printed books. The birth of the modern paper and printing industry is commonly marked from this date.</p>
+<p>Printing technology rapidly developed and created an ever-increasing demand for paper. The early European papers were made from recycled cotton and linen – and a huge trade quickly developed around the trading of old rags. It is said that the disease known as 'the Black Death' entered England from Europe on these old rags. Yet soon this source became insufficient and some curious attempts were made to find new materials. Experiments with fibers such as straw, cabbage, wasp nests and finally wood, resulted in inexpensive – and replaceable – materials for papermaking. Today, the long soft fibers of softwoods such as spruce have become the most suitable source of pulp for the mass production of paper.</p>
+</div>`,
+
+2:`<div class="pass-title">A new look for Talbot Park</div>
+<div class="pass-sub">Talbot Park, a housing project in Auckland, New Zealand, was once described as a ghetto, troubled by high rates of crime and vandalism. However, it has just been rebuilt at a cost of $48m and the project reflects some new thinking about urban design</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>The new Talbot Park is immediately eye-catching because the buildings look quite different to other state housing projects in Auckland. 'There is no reason why state housing should look cheap in my view,' says architect Neil Cotton, one of the design team. 'In fact, I was anticipating a backlash by those who objected to the quality of what is provided with government money.' The tidy brick and wood apartments and townhouses would not look out of place in some of the city's most affluent suburbs and this is a central theme of the Talbot Park philosophy.</p>
+<p><span class="para-letter">B</span>Talbot Park is a triangle of government-owned land, which in the early 1960s was developed for state housing built around a linear garden that ran through the middle. Initially, there was a strong sense of neighbourliness. Former residents recall how the garden played a big part in their childhoods – a place where kids came together to play softball, cricket and bullrush. 'We had respect for our neighbours and addressed them by title – Mr and Mrs so-and-so,' recalls Georgie Thompson, who grew up there in the 1960s.</p>
+<p><span class="para-letter">C</span>Exactly what went wrong with Talbot Park is unclear. The community began to change in the late 1970s as more immigrants moved in. The new arrivals didn't always integrate with the community and a 'them and us' mentality developed. In the process, standards dropped and the neighbourhood began to look shabbier. The buildings themselves were also deteriorating and becoming run down, petty crime was on the rise and the garden was considered unsafe. In 2002, Housing New Zealand decided the properties needed upgrading. The question was, how to avoid repeating the mistakes of the past?</p>
+<p><span class="para-letter">D</span>One controversial aspect of the upgrade is that the new development has actually made the density of housing in Talbot Park greater, putting 52 more homes on the same site. Doing this required a fresh approach that can be summed up as 'mix and match'. The first priority was to mix up the housing by employing a variety of plans by different architects: some of the accommodation is free-standing houses, some semi-detached, some low level, multi-apartment blocks. By doing this, the development avoids the uniform appearance of so many state housing projects, which residents complain denies them any sense of individual identity. The next goal was to prevent overspending by using efficient designs to maximise the sense of space from minimum room sizes. There was also a no-frills, industrial approach to kitchens, bathrooms and flooring, to optimise durability and ensure the project did not go over budget. Architecturally, the buildings are relatively conservative: fairly plain houses standing in a small garden. There's a slight reflection of the traditional Pacific beach house (a fale) but it's not overplayed. 'It seems to us that low-cost housing is about getting as much amenity as you can for the money,' says architect Michael Thompson. Another key aspect of the 'mix and match' approach is openness: one that not only lets residents see what is going on but also lets them know they are seen. The plan ensures there are no cul-de-sacs or properties hidden from view, that the gardens are not enclosed by trees and that most boundary fences are see-through – a community contained but without walls.</p>
+<p><span class="para-letter">E</span>The population today is cosmopolitan: 50% Pacific Islanders, 20% Maori, 15% Asian, 10% New Zealand European and the rest composed of immigrants from Russia, Ukraine and Iran. 'It was important that the buildings were sufficiently flexible to cater for the needs of people from a wide variety of cultural backgrounds,' explains designer James Lundy.</p>
+<p><span class="para-letter">F</span>Despite the quality of the buildings, however, there should be no doubt that Talbot Park and its surrounding suburb of Tamaki are low socio-economic areas. Of the 5,000 houses there, 55% are state houses, 28% privately owned (compared to about 65% nationally) and 17% private rental. The area has a high density of households with incomes in the $5,000 to $15,000 range and very few with an income over $70,000. That's in sharp contrast to the more affluent suburbs in Auckland.</p>
+<p><span class="para-letter">G</span>Another important part of the new development is what Housing New Zealand calls 'intensive tenancy management'. Opponents of the project call it social control. 'The focus is on frequent inspections and setting clear guidelines and boundaries regarding the sort of behaviour we expect from tenants,' says Graham Bodman, Housing New Zealand's regional manager. The result is a code of sometimes strict rules: no loud parties after 10pm; no washing hung over balcony rails and a requirement to mow lawns and keep the property tidy. The Tenancy Manager walks the site every day, knows everyone by name and deals with problems quickly. 'It's all based on the intensification,' says project manager Stuart Bracey. 'We acknowledge that if you are going to ask people to live in these quite tightly-packed communities, you have to actually help them to get to know each other by organising morning teas and street barbecues.' So far it seems to be working and many involved in the project believe Talbot Park represents the way forward for state housing.</p>
+<p style="font-size:12px;color:#666;border-top:1px solid #eee;padding-top:8px;margin-top:4px">* <em>state housing: government subsidised accommodation for people who cannot pay market rents</em></p>
+</div>`,
+
+3:`<div class="pass-title">The Analysis of Fear</div>
+<div class="pass-sub">Researchers are investigating the processes in the brain that give rise to fear in animals. The results may lead to new ways to treat human anxiety</div>
+<div class="pass-body">
+<p>Over the years, the majority of people acquire a range of skills for coping with frightening situations. They will attempt to placate a vexed teacher or boss and will shout and run when chased by a hostile stranger. But some individuals become overwhelmed in circumstances others would consider only minimally stressful: fear of ridicule might cause them to shake uncontrollably when called on to speak in a group, or terror of strangers might lead them to hide at home, unable to work or shop for groceries. Why do certain people fall prey to excessive fear?</p>
+<p>Ned H. Kalin and Steven E. Shelton at the University of Wisconsin-Madison are addressing this problem by identifying specific brain processes that regulate fear and its associated behaviors. Despite the availability of non-invasive computer imaging techniques, such information is still extremely difficult to obtain in humans. Hence, they have turned their attention to another primate, the rhesus monkey. These animals undergo many of the same physiological and psychological developmental stages that humans do, but in a more compressed time span. As we gain more insight into the nature and operation of neural circuits that modulate fear in monkeys, it should be possible to pinpoint the brain processes that cause inordinate anxiety in people, and to devise new therapies to counteract it. Effective interventions would be particularly valuable if they were applied at an early age, as growing evidence suggests overly fearful youngsters are at high risk of later emotional distress.</p>
+<p>When they began their studies two decades ago, Kalin and Shelton knew that they would first have to find cues that elicit fear and identify behaviors that reflect different types of anxiety. With such information in hand, they could then proceed to determine the age at which monkeys begin to match defensive behaviors selectively to specific cues. Finally, by determining the parts of the brain that reach maturity during the same time span, they could gain clues to the regions that underlie the regulation of fear and fear-related behavior.</p>
+<p>The experiments were carried out at the University of Wisconsin-Madison. Kalin and Shelton discerned varied behaviors by exposing monkeys between six and 12 months old to three related situations. In the alone condition, an animal was separated from its mother and left by itself in a cage for ten minutes. In the no-eye-contact condition, a person stood motionless outside the cage and avoided looking at the solitary infant. In the stare condition, a person was again present and motionless but, assuming a neutral expression, peered directly at the animal. These positions are no more frightening than those that primates encounter frequently in the wild, or those that human infants encounter every time they are left at a day-care center.</p>
+<p>In the alone condition, most monkeys became very active and emitted frequent gentle 'coo' calls made with pursed lips. More than 40 years ago it was deduced that when an infant monkey is separated from its mother, it yearns to regain the closeness and security provided by nearness to the parent. These responses help to draw the mother's attention. In contrast, in the more frightening no-eye-contact situation, the monkeys reduced their activity greatly and sometimes froze for extended periods of time. When an infant spots a potential predator, its goal shifts from attracting the mother to becoming inconspicuous. Inhibiting motion and freezing are common attempts to achieve this in many species. If the infant perceives that it has been detected, its aim shifts to warding off an attack. So the stare condition evoked a third set of responses. The monkeys made several hostile gestures: barking (forcing air from the abdomen through the vocal cords to emit a harsh, growl-like sound) and staring back. Sometimes the animals mixed the threatening displays with submissive ones, such as fear grimaces, which look something like wary grins, or grinding of teeth.</p>
+<p>Having identified three categories of defensive behaviors, Kalin and Shelton set about determining when infant monkeys first begin to apply them effectively. Several lines of work had led them to surmise that the ability to make such choices emerges when an infant is around two months old. To establish the critical period of development, they examined four groups of infant monkeys ranging in age up to 12 weeks old. The babies were separated from their mothers, left to acclimatize to a cage, and then exposed to the alone, no-eye-contact and stare conditions. All sessions were videotaped for analysis. They found that the infants in the youngest group (no more than two weeks old) engaged in defensive behaviors. But they lacked some motor control and seemed to act randomly, as if they had not noticed the human beings that were present. Babies in the two intermediate-age groups had good motor control, but their actions seemed unrelated to the test condition. Only animals in the oldest group (nine- to 12-week olds) conducted themselves differently in each situation, and their reactions were both appropriate and identical to those of mature monkeys. This finding meant motor control was not the prime determinant of selective responding and that nine to 12 weeks is the critical age for the appearance of a monkey's ability to adaptively modulate its defensive activity to meet changing demands.</p>
+</div>`
+};
+
+/* ── HELPERS ── */
+function tfnBlock(n,text){
+  const sv=ans[n]||'';
+  return `<div class="qitem" id="qi${n}">
+  <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+  <div class="tfn-opts">
+    <label class="tfn-opt"><input type="radio" name="q${n}" value="TRUE" ${sv==='TRUE'?'checked':''} onchange="setAns(${n},this.value)"> TRUE</label>
+    <label class="tfn-opt"><input type="radio" name="q${n}" value="FALSE" ${sv==='FALSE'?'checked':''} onchange="setAns(${n},this.value)"> FALSE</label>
+    <label class="tfn-opt"><input type="radio" name="q${n}" value="NOT GIVEN" ${sv==='NOT GIVEN'?'checked':''} onchange="setAns(${n},this.value)"> NOT GIVEN</label>
+  </div></div>`;
+}
+
+function inlineFill(n,w){
+  const sv=ans[n]||'';
+  return `<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input id="fi${n}" value="${sv}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…" style="width:${w||80}px"></span>`;
+}
+
+function headingRow(n,label,opts){
+  const sv=ans[n]||'';
+  const options=opts.map(o=>`<option value="${o.v}" ${sv===o.v?'selected':''}>${o.v} – ${o.t}</option>`).join('');
+  return `<div class="ph-row" id="qi${n}"><span class="ph-no">${n}</span><span class="ph-para-label">Paragraph ${label}</span><select class="qsel" onchange="setAns(${n},this.value)"><option value="">— choose —</option>${options}</select></div>`;
+}
+
+function matchRow(n,text,opts){
+  const sv=ans[n]||'';
+  const options=opts.map(o=>`<option value="${o.v}" ${sv===o.v?'selected':''}>${o.v} – ${o.t}</option>`).join('');
+  return `<div class="qitem" id="qi${n}">
+  <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+  <select class="qsel" style="margin-left:22px;margin-top:4px" onchange="setAns(${n},this.value)"><option value="">— choose —</option>${options}</select>
+  </div>`;
+}
+
+function condRow(n,text,opts){
+  const sv=ans[n]||'';
+  const options=opts.map(o=>`<option value="${o.v}" ${sv===o.v?'selected':''}>${o.v} – ${o.t}</option>`).join('');
+  return `<div class="qitem" id="qi${n}">
+  <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+  <select class="qsel" style="margin-left:22px;margin-top:4px" onchange="setAns(${n},this.value)"><option value="">— choose —</option>${options}</select>
+  </div>`;
+}
+
+function mcqBlock(n,text,opts){
+  const sv=ans[n]||'';
+  const letters=Object.keys(opts);
+  const optHtml=letters.map(l=>`<label class="mcq-opt"><input type="radio" name="q${n}" value="${l}" ${sv===l?'checked':''} onchange="setAns(${n},this.value)"><span class="mcq-let">${l}</span><span>${opts[l]}</span></label>`).join('');
+  return `<div class="qitem" id="qi${n}">
+  <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+  <div class="mcq-opts">${optHtml}</div>
+  </div>`;
+}
+
+/* ── QUESTION RENDERERS ── */
+function renderQ(p){if(p===1)return renderQ1();if(p===2)return renderQ2();return renderQ3();}
+
+function renderQ1(){
+  let h=`<div class="qs">
+  <div class="qs-instr">Questions 1–7<br>Do the following statements agree with the information given in Reading Passage 1? In boxes 1–7, write<br><strong>TRUE</strong>&nbsp; if the statement agrees with the information<br><strong>FALSE</strong>&nbsp; if the statement contradicts the information<br><strong>NOT GIVEN</strong>&nbsp; if there is no information on this</div>
+  ${tfnBlock(1,'In Ancient China, writing was occasionally done on silk.')}
+  ${tfnBlock(2,'Coloured paper was invented during the Tang Dynasty.')}
+  ${tfnBlock(3,'Papermakers from Samarkand were captured by the Chinese.')}
+  ${tfnBlock(4,'Papermaking as a large-scale industry originated in Iran.')}
+  ${tfnBlock(5,'Papermaking skills were brought to Europe via North Africa.')}
+  ${tfnBlock(6,'When Gutenberg invented movable type, paper materials were very expensive.')}
+  ${tfnBlock(7,'The end of the trade in rags was brought about by the difficulty of transporting them.')}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 8–13<br>Complete the table below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div>
+  <div class="notes-wrap">
+    <div class="notes-head">The development of paper</div>
+    <table class="q-tbl">
+      <thead><tr><th>Place</th><th>Date of introduction</th><th>Materials used</th><th>Method of production</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Egypt</td>
+          <td>about 2400 BC</td>
+          <td>a plant called papyrus</td>
+          <td>${inlineFill(8,65)} of the plant were softened in water, woven and pounded</td>
+        </tr>
+        <tr>
+          <td>Europe</td>
+          <td>unknown</td>
+          <td>parchment made from the skin of animals such as ${inlineFill(9,65)}</td>
+          <td>skin was dried and ${inlineFill(10,80)}</td>
+        </tr>
+        <tr>
+          <td>China</td>
+          <td>105 AD</td>
+          <td>${inlineFill(11,55)} of a mulberry tree and hemp rags</td>
+          <td>ingredients were mixed with water, pressed and put outside in the sun</td>
+        </tr>
+        <tr>
+          <td>${inlineFill(12,85)}</td>
+          <td>751 AD</td>
+          <td>flax and hemp</td>
+          <td>mills made of ${inlineFill(13,55)} used were</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </div>`;
+  return h;
+}
+
+function renderQ2(){
+  const HOPTS=[
+    {v:'i',  t:'Some of the problems that developed at Talbot Park'},
+    {v:'ii', t:'Where the residents lived while the work was being completed'},
+    {v:'iii',t:'The ethnic makeup of the new Talbot Park'},
+    {v:'iv', t:'The unexpectedly high standard of the housing'},
+    {v:'v',  t:'Financial hardship in Talbot Park and a neighbouring community'},
+    {v:'vi', t:'The experiences of one family living at Talbot Park today'},
+    {v:'vii',t:'How to co-ordinate and assist the people who live at Talbot Park'},
+    {v:'viii',t:'Raising the money to pay for the makeover'},
+    {v:'ix', t:'A close community in the original Talbot Park development'},
+    {v:'x',  t:'Details of the style of buildings used in the makeover'}
+  ];
+  const IDEAS=[
+    {v:'A',t:'Good tenant management involves supervision and regulation.'},
+    {v:'B',t:'State housing must be built at minimum expense to the public.'},
+    {v:'C',t:'Organising social events helps tenants to live close together.'},
+    {v:'D',t:'Mixed-race communities require adaptable and responsive designs.'},
+    {v:'E',t:'Complaints were expected about the high standard of the development.'},
+    {v:'F',t:'Too many rules and regulations will cause resentment from tenants.'}
+  ];
+  let h=`<div class="qs">
+  <div class="qs-instr">Questions 14–20<br>Reading Passage 2 has seven paragraphs, <strong>A–G</strong>.<br>Choose the correct heading for each paragraph from the list of headings below.<br>Write the correct number, <strong>i–x</strong>, in boxes 14–20 on your answer sheet.</div>
+  <div class="hbox"><div class="hbox-title">List of Headings</div><div class="hbox-body">${HOPTS.map(o=>`<div class="hrow"><span class="hrn">${o.v}</span><span>${o.t}</span></div>`).join('')}</div></div>
+  ${headingRow(14,'A',HOPTS)}
+  ${headingRow(15,'B',HOPTS)}
+  ${headingRow(16,'C',HOPTS)}
+  ${headingRow(17,'D',HOPTS)}
+  ${headingRow(18,'E',HOPTS)}
+  ${headingRow(19,'F',HOPTS)}
+  ${headingRow(20,'G',HOPTS)}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 21–23<br>Look at the following people (Questions 21–23) and the list of ideas below.<br>Match each person with the correct idea, <strong>A–F</strong>.<br>Write the correct letter, A–F, in boxes 21–23 on your answer sheet.</div>
+  <div class="abox"><div class="abox-title">List of Ideas</div><div class="abox-body">${IDEAS.map(a=>`<div class="arow"><span class="arl">${a.v}</span>${a.t}</div>`).join('')}</div></div>
+  ${matchRow(21,'James Lundy',IDEAS)}
+  ${matchRow(22,'Graham Bodman',IDEAS)}
+  ${matchRow(23,'Stuart Bracey',IDEAS)}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 24–26<br>Complete the summary below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div>
+  <div class="sum-body">
+    <div class="sum-title">The 'mix and match' strategy</div>
+    <div class="sum-text">One aspect of the Talbot Park project that some critics are concerned about is that the higher ${inlineFill(24,85)} of accommodation would lead to the old social problems returning. To prevent this, a team of various ${inlineFill(25,95)} worked on the project to ensure the buildings were not uniform. Further, they created pleasant, functional interiors that could still be built within their ${inlineFill(26,75)}. Finally, the absence of walls means Talbot Park is characterised by openness, making it easier to regulate behaviour within the community.</div>
+  </div>
+  </div>`;
+  return h;
+}
+
+function renderQ3(){
+  const CONDS=[
+    {v:'A',t:'the alone condition'},
+    {v:'B',t:'the no-eye-contact condition'},
+    {v:'C',t:'the stare condition'}
+  ];
+  let h=`<div class="qs">
+  <div class="qs-instr">Questions 27–30<br>Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.<br>Write the correct letter in boxes 27–30 on your answer sheet.</div>
+  ${mcqBlock(27,'In the first paragraph, the writer points out that',{A:'fear and stress are different feelings.',B:'most humans develop strategies for dealing with fear.',C:'business situations cause more fear than others.',D:'some people never experience fear.'})}
+  ${mcqBlock(28,'When discussing the use of rhesus monkeys as experimental subjects, the writer notes that',{A:'they react more quickly to fear than humans.',B:'they are more influenced by fear than humans.',C:'their mental growth resembles that of humans.',D:'their brains work more slowly than those of humans.'})}
+  ${mcqBlock(29,'Which of the following did Kalin and Shelton outline as the second stage in their research project?',{A:'the identification of expressions of anxiety in monkeys',B:'the identification of situations that arouse stress in monkeys',C:'an analysis of brain development in monkeys',D:'the study of reactions to fear in monkeys of different ages'})}
+  ${mcqBlock(30,'In the fourth paragraph, the writer notes that the three related situations',{A:'reflect common experiences for infant humans and monkeys.',B:'highlight the similarities between monkey and human infant care.',C:'were predicted to cause monkeys more distress than human infants.',D:'were graded in terms of their potential effect on young monkeys.'})}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 31–35<br>Look at the following responses of monkeys (Questions 31–35) and the list of conditions below.<br>Match each response with the correct condition, <strong>A, B</strong> or <strong>C</strong>.<br>Write the correct letter, A, B or C, in boxes 31–35.<br><em>NB You may use any letter more than once.</em></div>
+  <div class="abox"><div class="abox-title">List of Conditions</div><div class="abox-body">${CONDS.map(c=>`<div class="arow"><span class="arl">${c.v}</span>${c.t}</div>`).join('')}</div></div>
+  ${condRow(31,'aggressive facial expressions',CONDS)}
+  ${condRow(32,'prolonged stillness',CONDS)}
+  ${condRow(33,'a combination of contradictory signals',CONDS)}
+  ${condRow(34,'appeals for maternal protection',CONDS)}
+  ${condRow(35,'the production of soft sounds',CONDS)}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 36–40<br>Complete the summary below.<br>Choose <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> from the passage for each answer.</div>
+  <div class="sum-body">
+    <div class="sum-text">Once they had identified three types of defensive behaviour, Kalin and Shelton grouped the monkeys according to their ${inlineFill(36,60)}, in order to discover precisely when they were able to respond appropriately to different fear-related cues. They videotaped their results and found that monkeys as young as ${inlineFill(37,115)} reacted to the cues but in a haphazard fashion. The researchers noted that they seemed to be unaware of the ${inlineFill(38,115)} who were around them. Despite demonstrating ${inlineFill(39,135)}, the monkeys in the middle groups failed to react in ways corresponding to the experimental situation. The oldest group, however, reacted in the same way as ${inlineFill(40,125)} and the researchers concluded that monkeys are capable of selective responding between nine and 12 weeks old.</div>
+  </div>
+  </div>`;
+  return h;
+}
+
+/* ── ANSWER KEY ── */
+const AK={
+  1:'TRUE',   2:'NOT GIVEN', 3:'FALSE',  4:'TRUE',   5:'TRUE',  6:'NOT GIVEN', 7:'FALSE',
+  8:'Strips', 9:'Sheep',     10:'Stretched', 11:'Bark', 12:'Samarkand', 13:'stone',
+  14:'iv',15:'ix',16:'i',17:'x',18:'iii',19:'v',20:'vii',
+  21:'D',22:'A',23:'C',
+  24:'density',25:'architects',26:'budget',
+  27:'B',28:'C',29:'D',30:'A',
+  31:'C',32:'B',33:'C',34:'A',35:'A',
+  36:'Age',37:'Two weeks old',38:'Human beings',39:'Good motor control',40:'Mature monkeys'
+};
+function displayAK(n){return AK[n]||'—';}
+
+/* ── STATE & NAVIGATION ── */
+let curPart=1, ans={};
+const pbarDescs={1:'Read the text and answer questions 1–13.',2:'Read the text and answer questions 14–26.',3:'Read the text and answer questions 27–40.'};
+const pRanges={1:[1,13],2:[14,26],3:[27,40]};
+
+function goPart(p){
+  if(p<1||p>3)return;
+  curPart=p;
+  document.getElementById('pbar-title').textContent='Passage '+p;
+  document.getElementById('pbar-desc').textContent='\u00a0\u00a0'+pbarDescs[p];
+  document.getElementById('ppane').innerHTML=PASSAGES[p];
+  document.getElementById('qpane').innerHTML=renderQ(p);
+  document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span><span class="bnav-pscore" id="pts2">0 of 13</span>`;
+  document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span><span class="bnav-pscore" id="pts3">0 of 14</span>`;
+  renderPills();
+  document.getElementById('ppane').scrollTop=0;
+  document.getElementById('qpane').scrollTop=0;
+  applyFontSizes();
+}
+
+function setAns(n,v){ans[n]=v.trim();renderPills();}
+
+function renderPills(){
+  const[s,e]=pRanges[curPart];
+  for(let p=1;p<=3;p++){
+    const[ps,pe]=pRanges[p];let c=0;
+    for(let i=ps;i<=pe;i++)if(ans[i]&&ans[i].trim()!=='')c++;
+    if(p!==1){const el=document.getElementById('pts'+p);if(el)el.textContent=`${c} of ${pe-ps+1}`;}
+  }
+  if(curPart===1){
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-pills').innerHTML=h;
+    document.getElementById('bnav-lbl1').style.color='#222';
+    const l2=document.getElementById('bnav-lbl2');if(l2)l2.style.color='#666';
+    const l3=document.getElementById('bnav-lbl3');if(l3)l3.style.color='#666';
+  } else if(curPart===2){
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#222;font-weight:700">Passage 2</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+    const[ps3,pe3]=pRanges[3];let c3=0;for(let i=ps3;i<=pe3;i++)if(ans[i]&&ans[i]!=='')c3++;
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#666">Passage 3</span><span class="bnav-pscore" id="pts3">${c3} of ${pe3-ps3+1}</span>`;
+  } else {
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    const[ps2,pe2]=pRanges[2];let c2=0;for(let i=ps2;i<=pe2;i++)if(ans[i]&&ans[i]!=='')c2++;
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#666">Passage 2</span><span class="bnav-pscore" id="pts2">${c2} of ${pe2-ps2+1}</span>`;
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#222;font-weight:700">Passage 3</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+  }
+}
+
+function scrollToQ(n){const el=document.getElementById('qi'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+/* ── HIGHLIGHT ── */
+const hlTip=document.getElementById('hl-tip');
+let hlRange=null;
+function isInPane(node){const pp=document.getElementById('ppane');const qp=document.getElementById('qpane');return pp.contains(node)||qp.contains(node);}
+document.addEventListener('mouseup',e=>{
+  if(e.target===hlTip)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hlTip.style.display='none';return;}
+  const range=sel.getRangeAt(0);
+  if(!isInPane(range.commonAncestorContainer)){hlTip.style.display='none';return;}
+  hlRange=range.cloneRange();
+  const r=range.getBoundingClientRect();
+  hlTip.style.left=(r.left+r.width/2-38)+'px';
+  hlTip.style.top=(r.top+window.scrollY-34)+'px';
+  hlTip.style.display='block';
+});
+document.addEventListener('mousedown',e=>{if(e.target!==hlTip)hlTip.style.display='none';});
+hlTip.addEventListener('click',()=>{
+  if(!hlRange)return;
+  const sp=document.createElement('span');sp.className='hl';sp.onclick=function(){this.outerHTML=this.innerHTML;};sp.title='Click to remove';
+  try{hlRange.surroundContents(sp);}catch(ex){const f=hlRange.extractContents();sp.appendChild(f);hlRange.insertNode(sp);}
+  hlTip.style.display='none';window.getSelection().removeAllRanges();
+});
+
+/* ── RESIZABLE DIVIDER ── */
+let drag=false,dStartX,dStartW;
+const divEl=document.getElementById('divider'),ppEl=document.getElementById('ppane');
+divEl.addEventListener('mousedown',e=>{drag=true;dStartX=e.clientX;dStartW=ppEl.offsetWidth;document.body.style.cursor='col-resize';document.body.style.userSelect='none';});
+document.addEventListener('mousemove',e=>{if(!drag)return;const tot=document.getElementById('main').offsetWidth-10;ppEl.style.width=Math.max(240,Math.min(tot-240,dStartW+(e.clientX-dStartX)))+'px';});
+document.addEventListener('mouseup',()=>{drag=false;document.body.style.cursor='';document.body.style.userSelect='';});
+
+/* ── RESULTS ── */
+function normalizeAns(v){
+  const s=v.trim().toLowerCase();
+  if(s==='true')return 't';
+  if(s==='false')return 'f';
+  if(s==='not given')return 'ngv';
+  return s;
+}
+function isCorrect(n){return normalizeAns(ans[n]||'')===normalizeAns(AK[n].toString());}
+
+function showResults(){
+  const partNames={
+    1:'Passage 1 – The Origin of Paper (Q1–13)',
+    2:'Passage 2 – A new look for Talbot Park (Q14–26)',
+    3:'Passage 3 – The Analysis of Fear (Q27–40)'
+  };
+  let total=0,html='';
+  for(let p=1;p<=3;p++){
+    const[s,e]=pRanges[p];let pc=0,rows='';
+    for(let i=s;i<=e;i++){
+      const ok=isCorrect(i);if(ok){pc++;total++;}
+      const ua=(ans[i]||'').trim()||'—';
+      rows+=`<tr class="${ok?'rr-ok':'rr-no'}">
+        <td><strong>${i}</strong></td>
+        <td>${ua}</td>
+        <td class="mc">${displayAK(i)}</td>
+        <td class="${ok?'mc':'mw'}">${ok?'✓':'✗'}</td>
+      </tr>`;
+    }
+    const tot2=e-s+1,pct=Math.round(pc/tot2*100),bc=pct>=70?'good':(pct>=50?'ok':'bad');
+    html+=`<div class="rm-part"><div class="rm-ph">${partNames[p]}<span class="rm-badge ${bc}">${pc}/${tot2} (${pct}%)</span></div>
+      <table class="rm-tbl"><thead><tr><th>Q</th><th>Your Answer</th><th>Correct Answer</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  }
+  const pct=Math.round(total/40*100);
+  const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':total>=15?'5.0':total>=13?'4.5':'4.0';
+  html+=`<div class="total-strip"><span class="ts-lbl">Total Score</span><div><div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div><div class="ts-band">Estimated Band Score: <strong>${band}</strong></div></div></div>`;
+  document.getElementById('res-body').innerHTML=html;
+  document.getElementById('res-overlay').style.display='flex';
+}
+function closeResults(){document.getElementById('res-overlay').style.display='none';}
+
+/* ── FONT SIZE ── */
+let fsPass=14,fsQ=13;
+const FS_MIN=10,FS_MAX=22;
+function changeFontSize(which,delta){
+  if(which==='pass'){fsPass=Math.max(FS_MIN,Math.min(FS_MAX,fsPass+delta));document.getElementById('fsz-pass-val').textContent=fsPass+'px';}
+  else{fsQ=Math.max(FS_MIN,Math.min(FS_MAX,fsQ+delta));document.getElementById('fsz-q-val').textContent=fsQ+'px';}
+  applyFontSizes();
+}
+function applyFontSizes(){
+  const pp=document.getElementById('ppane');if(pp)pp.querySelectorAll('p').forEach(el=>el.style.fontSize=fsPass+'px');
+  const qp=document.getElementById('qpane');if(qp)qp.style.fontSize=fsQ+'px';
+}
+function toggleMenu(){document.getElementById('menu-dropdown').classList.toggle('open');}
+document.addEventListener('click',e=>{const w=document.getElementById('menu-wrap');if(w&&!w.contains(e.target))document.getElementById('menu-dropdown').classList.remove('open');});
+
+goPart(1);
+</script>
+</body>
+</html>

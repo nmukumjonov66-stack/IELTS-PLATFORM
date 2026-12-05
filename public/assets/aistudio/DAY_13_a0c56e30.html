@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Day 23</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#222}
+#hdr{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1.5px solid #d0d0d0;background:#fff;flex-shrink:0}
+#hdr-left{display:flex;align-items:center;gap:14px}
+.ielts-badge{background:#c41230;color:#fff;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:19px;padding:3px 10px 4px;letter-spacing:0.5px;border-radius:2px;user-select:none;line-height:1.3}
+#tg-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222;font-size:13px;font-weight:600;font-family:Arial,sans-serif;background:#fff;border:1.5px solid #d0d0d0;border-radius:22px;padding:5px 14px 5px 6px;transition:border-color .15s,box-shadow .15s}
+#tg-link:hover{border-color:#0088cc;box-shadow:0 0 0 2px rgba(0,136,204,.12);color:#0088cc}
+#tg-link .tg-circle{width:28px;height:28px;border-radius:50%;background:linear-gradient(to bottom,#2aabee,#229ed9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tg-link .tg-circle svg{width:16px;height:16px}
+#hdr-right{display:flex;align-items:center;gap:14px}
+#menu-wrap{position:relative}
+#menu-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:4px;border-radius:4px}
+#menu-btn:hover{background:#f0f0f0}
+#menu-btn span{display:block;width:20px;height:2px;background:#444;border-radius:2px}
+#menu-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #d0d0d0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:12px 16px;min-width:180px;z-index:1000;display:none}
+#menu-dropdown.open{display:block}
+#menu-dropdown .md-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+#menu-dropdown .md-row{display:flex;align-items:center;gap:8px}
+#menu-dropdown .md-lbl{font-size:13px;color:#333;min-width:60px}
+.fsz-btn{width:30px;height:30px;border:1px solid #ccc;background:#f8f8f8;border-radius:4px;cursor:pointer;font-size:14px;font-weight:700;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;color:#333;flex-shrink:0}
+.fsz-btn:hover{background:#eee;border-color:#999}
+#pbar{background:#f5f5f5;border-bottom:1px solid #d5d5d5;padding:7px 18px;font-size:13px;flex-shrink:0;color:#222;line-height:1.4}
+#pbar-title{font-weight:700}
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+#ppane{width:50%;overflow-y:auto;padding:22px 26px;background:#fff;user-select:text;flex-shrink:0}
+#ppane::-webkit-scrollbar{width:6px}
+#ppane::-webkit-scrollbar-track{background:#f2f2f2}
+#ppane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+#divider{width:10px;background:#e8e8e8;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
+#div-btn{width:26px;height:26px;background:#888;border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:absolute;line-height:1}
+#div-btn:hover{background:#666}
+#qpane{flex:1;overflow-y:auto;padding:16px 20px;background:#fff;min-width:0;user-select:text}
+#qpane::-webkit-scrollbar{width:6px}
+#qpane::-webkit-scrollbar-track{background:#f2f2f2}
+#qpane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+.pass-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:4px;font-family:Arial,sans-serif}
+.pass-sub{font-size:12.5px;text-align:center;margin-bottom:14px;color:#555;font-style:italic;font-family:Arial,sans-serif}
+.pass-body p{font-size:14px;line-height:1.65;margin-bottom:13px;font-family:Arial,sans-serif;color:#111;text-align:left}
+.para-letter{font-weight:700;margin-right:4px;color:#111}
+.hl{background:#FFE066;border-radius:1px}
+#hl-tip{position:fixed;display:none;background:#111;color:#fff;padding:5px 13px;border-radius:18px;font-size:12px;font-family:Arial,sans-serif;cursor:pointer;z-index:9999;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#hl-tip:hover{background:#333}
+.qs{font-size:13px;color:#222;margin-bottom:18px}
+.qs-instr{margin-bottom:10px;line-height:1.55;font-size:13px}
+.qs-instr strong{font-weight:700}
+.qs-instr em{font-style:italic}
+.qitem{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #efefef}
+.qitem:last-child{border-bottom:none}
+.qrow{display:flex;gap:6px;font-size:13px;line-height:1.5;margin-bottom:6px}
+.qno{font-weight:700;min-width:22px;flex-shrink:0}
+.tfn-opts{display:flex;flex-direction:column;gap:5px;padding-left:26px}
+.tfn-opt{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#222}
+.tfn-opt input[type=radio]{cursor:pointer;width:15px;height:15px;flex-shrink:0}
+.notes-wrap{border:1px solid #bbb;background:#fafafa;padding:12px 14px;margin-top:4px;border-radius:2px}
+.notes-head{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.notes-sec-title{font-weight:700;font-size:13px;margin:10px 0 5px;padding-left:10px}
+.notes-li{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:13px;line-height:1.7;margin-bottom:5px;padding-left:10px}
+.notes-li::before{content:"•";margin-right:5px;flex-shrink:0}
+.notes-li-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:13px;line-height:1.7;margin-bottom:4px;padding-left:30px}
+.notes-li-sub::before{content:"–";margin-right:5px;flex-shrink:0}
+.fill-field{display:inline-flex;align-items:center;border:1px solid #888;border-radius:2px;padding:1px 5px;background:#fff;vertical-align:middle;margin:0 2px}
+.fill-field .fqn{font-size:11px;font-weight:700;color:#555;margin-right:3px;flex-shrink:0}
+.fill-field input{border:none;outline:none;font-size:13px;font-family:Arial,sans-serif;width:90px;background:transparent;color:#111}
+.hbox{border:1px solid #aaa;margin-bottom:12px;border-radius:2px}
+.hbox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.hbox-body{padding:8px 12px}
+.hrow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.hrn{font-weight:700;min-width:28px;flex-shrink:0;color:#c41230}
+.abox{border:1px solid #aaa;margin-bottom:12px;border-radius:2px}
+.abox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.abox-body{padding:8px 12px}
+.arow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.arl{font-weight:700;min-width:24px;flex-shrink:0;color:#c41230}
+.ph-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13px}
+.ph-no{font-weight:700;min-width:24px;flex-shrink:0}
+.ph-para-label{font-size:13px;color:#333;min-width:96px}
+.qsel{border:1px solid #888;border-radius:2px;padding:3px 6px;font-size:12.5px;font-family:Arial,sans-serif;background:#fff;cursor:pointer;outline:none;color:#111;min-width:60px}
+.qsel:focus{border-color:#444}
+.sum-body{padding:4px 0}
+.sum-title{font-weight:700;font-size:13.5px;margin-bottom:8px}
+.sum-text{font-size:13px;line-height:2.2}
+.sc-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:13px;flex-wrap:wrap}
+.sc-no{font-weight:700;min-width:24px;flex-shrink:0}
+.sc-stem{color:#333;flex:1;min-width:160px}
+.ct2-wrap{border:1px solid #aaa;padding:10px 14px;margin-top:6px;background:#fafafa;border-radius:2px}
+.ct2-note{font-size:12px;color:#666;margin-bottom:8px;font-style:italic}
+.mcq-opts{display:flex;flex-direction:column;gap:6px}
+.mcq-opt{display:flex;align-items:flex-start;gap:8px;font-size:13px;cursor:pointer;user-select:none}
+.mcq-opt input{cursor:pointer;width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.mcq-let{font-weight:700;flex-shrink:0;min-width:16px;color:#c41230}
+#bnav{background:#f0f0f0;border-top:1px solid #ccc;flex-shrink:0;padding:0;min-height:44px;display:flex;align-items:stretch}
+#bnav-inner{display:flex;align-items:center;width:100%;padding:0 10px;gap:0;min-height:44px}
+#bnav-p1{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bnav-plabel{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#222;white-space:nowrap;cursor:pointer}
+.bnav-plabel:hover{text-decoration:underline}
+#bnav-pills{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}
+.qpill{min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:Arial,sans-serif;color:#444;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none;background:transparent}
+.qpill:hover{border-color:#999;background:#e6e6e6}
+.qpill.ans{color:#222;font-weight:600}
+.bnav-sep{width:1px;background:#ccc;height:24px;margin:0 12px;flex-shrink:0}
+.bnav-pother{display:flex;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;padding:0 4px}
+.bnav-pother:hover .bnav-plabel2{text-decoration:underline}
+.bnav-plabel2{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#666}
+.bnav-pscore{font-size:12px;color:#666;font-family:Arial,sans-serif}
+#bnav-spacer{flex:1}
+#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
+#sub-btn:hover{background:#d0d0d0;color:#111}
+#res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
+#res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#res-modal::-webkit-scrollbar{width:6px}
+#res-modal::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.rm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rm-title{font-size:18px;font-weight:700}
+.rm-close{background:none;border:none;font-size:24px;cursor:pointer;color:#666;line-height:1;padding:0}
+.rm-close:hover{color:#000}
+.rm-part{margin-bottom:20px;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.rm-ph{background:#f2f2f2;padding:8px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.rm-badge{font-size:12px;color:#fff;padding:2px 11px;border-radius:10px;font-weight:700}
+.rm-badge.good{background:#2e7d32}.rm-badge.ok{background:#e65100}.rm-badge.bad{background:#c41230}
+.rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rm-tbl th{background:#f8f8f8;padding:5px 10px;text-align:left;font-weight:700;border-bottom:1px solid #ddd;color:#333}
+.rm-tbl td{padding:5px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.rm-tbl tr:last-child td{border-bottom:none}
+tr.rr-ok{background:#f1fff4}
+tr.rr-no{background:#fff5f5}
+.mc{color:#2e7d32;font-weight:700}
+.mw{color:#c41230;font-weight:700}
+.total-strip{margin-top:16px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.ts-lbl{font-size:15px;font-weight:700}
+.ts-num{font-size:26px;font-weight:900;color:#c41230;text-align:right;line-height:1.1}
+.ts-band{font-size:12px;color:#666;margin-top:2px}
+</style>
+</head>
+<body>
+
+<div id="hl-tip">✏ Highlight</div>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <div class="ielts-badge">IELTS</div>
+    <a id="tg-link" href="https://t.me/alisher_abduvohobov" target="_blank">
+      <span class="tg-circle">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M54 117.9c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.2-16.3 44.7-16.4 1 0 3.2.2 4.6 1.5 1.2 1 1.5 2.5 1.7 3.5.2 1 .4 3.2.2 4.9-1.9 19.9-10 68.2-14.1 90.5-1.7 9.4-5.1 12.6-8.4 12.9-7.1.7-12.5-4.7-19.4-9.2-10.8-7.1-16.9-11.5-27.4-18.4-12.1-8-4.3-12.4 2.6-19.6 1.8-1.9 33.2-30.4 33.8-33 .1-.3.1-.6-.2-.9-.3-.2-.7-.1-1.1 0-.5.1-7.9 5-22.4 14.9-21.2 14.3-28.6 14.6-37 11.1-3.1-1.3-8.8-3.7-8.8-3.7s-3.2-2 2.2-4.9z" fill="#fff"/>
+        </svg>
+      </span>
+      Alisher's IELTS | 9.0
+    </a>
+  </div>
+  <div id="hdr-right">
+    <div id="menu-wrap">
+      <button id="menu-btn" onclick="toggleMenu()" title="Settings">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="menu-dropdown">
+        <div class="md-title">Text Size</div>
+        <div class="md-row">
+          <span class="md-lbl">Passage</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',-1)">A−</button>
+          <span id="fsz-pass-val">14px</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',1)">A+</button>
+        </div>
+        <div class="md-row" style="margin-top:8px">
+          <span class="md-lbl">Questions</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',-1)">A−</button>
+          <span id="fsz-q-val">13px</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',1)">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pbar">
+  <span id="pbar-title">Passage 1</span><span id="pbar-desc">&nbsp;&nbsp;Read the text and answer questions 1–13.</span>
+</div>
+
+<div id="main">
+  <div id="ppane"></div>
+  <div id="divider"><div id="div-btn">↔</div></div>
+  <div id="qpane"></div>
+</div>
+
+<div id="bnav">
+  <div id="bnav-inner">
+    <div id="bnav-p1">
+      <span class="bnav-plabel" onclick="goPart(1)" id="bnav-lbl1">Passage 1</span>
+      <div id="bnav-pills"></div>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po2" onclick="goPart(2)">
+      <span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span>
+      <span class="bnav-pscore" id="pts2">0 of 13</span>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po3" onclick="goPart(3)">
+      <span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span>
+      <span class="bnav-pscore" id="pts3">0 of 14</span>
+    </div>
+    <div id="bnav-spacer"></div>
+    <button id="sub-btn" onclick="showResults()" title="Submit & Check Answers">✓</button>
+  </div>
+</div>
+
+<div id="res-overlay">
+  <div id="res-modal">
+    <div class="rm-hdr">
+      <div class="rm-title">Results – Day 23 (V5T4)</div>
+      <button class="rm-close" onclick="closeResults()">✕</button>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  PASSAGE TEXTS
+// ============================================================
+const PASSAGES = {
+1:`<div class="pass-title">The history of the Pencil</div>
+<div class="pass-body">
+<p>The history of the pencil starts with a violent thunderstorm. When some particularly ferocious weather struck the Lake District in North West England in the sixteenth century, locals in the village of Borrowdale discovered large uprooted trees. Underneath the tree lay an unknown black substance which we now know easily, was slightly shiny and smooth to the touch. And it left a black smear on the hands of all who touched it.</p>
+<p>Initially, the local farmers used the newly discovered material as a handy way to identify their sheep. However, others quickly realised the potential for using this intriguing substance to write on paper. When it was untreated the material was very soft, which meant that it was messy to handle. To make it fit for use with paper, people enclosed a thin core of the substance in stiff sheep hides or rope. At this time chemistry was still in its infancy. People searched for a word to describe this increasingly useful substance and came up with plumbago which, in Latin, means acts or writes like lead. Later the name was changed to graphite, but because words have remarkable staying power, we still call graphite the lead of a pencil even though it is now known that there is no trace of real lead in graphite.</p>
+<p>Graphite has a very high melting point at around 3,500 degrees Celsius. This made it invaluable to the British army and navy as a secret ingredient in the manufacture of cannon balls. The Royal Ordnance, or weaponry section of the British armed forces, used graphite as a lining inside the moulds for cannon balls, which as a result the British could turn out faster and more cheaply than their European rivals. In addition to its value to the armed forces, the government quickly realised the commercial potential of the graphite at Borrowdale, and assumed control of all the mines there during the sixteenth century. Armed guards accompanied the precious graphite all the way down to the metal foundries by the naval shipyards in the south of England. The graphite was so valuable that the locals, who called it wadd, started to steal it. As a deterrent, an act of parliament in 1752 made this offence punishable by time in prison.</p>
+<p>The Italians originally invented the wooden casing to hold a thin rod of plumbago firmly in place for ease of writing. Italian craftsmen hollowed out two small sections of cedar wood, into one of which they laid the lead. They then glued the other section over the top and left the two halves to set. When dry, the whole apparatus formed what today we know as a pencil. The Germans took this technique and developed it further by applying mass-production techniques to pencils. At the same time Nicolas-Jacques Conte, a French officer in Napoleon Bonaparte's army during the late 1700s, developed a method of mixing powdered graphite and clay together for firming in a kiln. Adding more clay to the mixture helped make the pencil harder, sharper, and more precise in its mark. More graphite helped make a pencil mark that was softer, thicker and darker.</p>
+<p>The varying quality of pencil leads eventually gave rise to a system for categorizing the fineness of the pencil mark. Pencil manufacturers all over the world still use this so-called HB grading system today. The H stands for the Hardness of the pencil while the B stands for its Blackness. An HB pencil is a standard pencil and a variety of letters and numbers are used to designate different types of lead.</p>
+<p>Significant seams of graphite exist in parts of China, which now produces most of the world's pencils. Interestingly, the Borrowdale mine in the Lake District remains the only significant source of graphite in its near-pure form in the world. Nowadays the highest grade of graphite at Borrowdale is totally exhausted, although other grades can still be found, and England's pencil industry continues to thrive in the nearby town of Keswick.</p>
+<p>The pencil has turned out to be a remarkably resilient and valuable tool whose use has survived well into our high-tech times, as a well-known story shows. It is sometimes said that the American space programme spent millions of dollars to invent a pen capable of writing in the zero gravity of space. The Russians, by contrast, simply equipped their astronauts with good old-fashioned pencils that never let them down. It should be pointed out though, that the popular myth about Americans overlooking the practical advantages of pencils in zero gravity is merely fiction. In actual fact, both American and Russian astronauts were equipped with pencils in their respective country's first space flights. A private company later developed pens for writing in zero gravity. In fact, astronauts of every nation now use pens. But no matter — pencils remain in use in every classroom, every planning, building and drawing office, and in every art studio in the world. And there is nothing to suggest that we are likely to invent anything better than graphite to use in our pencils.</p>
+</div>`,
+
+2:`<div class="pass-title">What is an unfair advantage in sport?</div>
+<div class="pass-sub">Olympic athletes increasingly depend on technology to help them win — but is that fair?</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>What happened to the Australian athlete Ron Clarke in the 10,000 metres at the Mexico City Olympics of 1968 is now virtually forgotten, though at the time it was headline news. Clarke was the greatest distance runner in history — he'd broken more world records than anybody else. But in front of 55,000 horrified spectators, the event went disastrously wrong. In the third lap, one runner keeled over and with six laps to go, two more were carried away. Yet the race was being conducted at a relatively leisurely speed: the halfway time was the slowest since the Paris Olympics of 1924 with two laps to go. Clarke was in the leading pack. 'I'd never felt better in a race,' he says. But suddenly he too began to struggle, and as the frontrunners moved up a gear, a gap opened up. Clarke remembers nothing of his last lap which he ran in 90 seconds — 'Normally I would run it in 64,' he explains. He stumbled across the line in sixth place and collapsed. He was administered oxygen and stretchered off the track.</p>
+<p><span class="para-letter">B</span>Mexico City is surrounded by mountains and is over 2,240 metres above sea level. That the altitude would have an impact on the Games was predicted. Clarke had raised the issue himself, but had been told by the Australian sports authorities that complaining was regarded as bad sportsmanship. As it turned out, he had good reason to do so. Clearly, the link between athletic performance and altitude needed further investigation.</p>
+<p><span class="para-letter">C</span>Although there were few standout performances in distance running at the Mexico Games, they marked a turning point: the start of an astonishing record of success by east Africans. While Clarke lay crumpled in a heap, runners from Kenya and Ethiopia were celebrating their gold and silver medals. The record books confirm how entrenched this pattern has become. The names of the seven fastest men in history over 5,000 metres are Bekele, Gebrselassie, Komen, Kipchoge, Sihine, Songkok and Chereno. They are all from either Kenya or Ethiopia. Between 1997 and 2011 the 10,000 metres men's world record was smashed five times, dropping from 26:31.32 to 26:17.53. Each time, the record was broken by a Kenyan or an Ethiopian. While there is a complex mix of economic, political, social and cultural explanations for the preeminence of east Africans, one factor is surely that many of these athletes have lived most of their lives in thin air.</p>
+<p><span class="para-letter">D</span>At high altitudes, a number of physiological alterations occur, most importantly, more red blood cells and haemoglobin are produced. This, in turn, increases the capacity of the blood to carry oxygen, which feeds the muscles and which gives an advantage to the athletes when they return to sea level. However, it is impossible to train with the same level of intensity in the mountains — aerobic capacity and cardio-respiratory function both suffer at altitude. As a result, the consensus is that the optimum approach to athletic preparation is: Live High, Train Low (LHTL). Yet that has obvious practical drawbacks. Not many people live in the mountains and those who do would prefer not to spend several hours each day driving up and down winding treacherous roads.</p>
+<p><span class="para-letter">E</span>That's where the altitude tent — sometimes called the hypoxic tent — comes in. Around two decades ago, two different scientists had the same exciting thought. If they could artificially control the atmosphere within a confined space, they could simulate the effects of high altitude and save an athlete at sea-level from the time and expense of travelling to higher ground. Altitude tents have improved over the years: they're not as hot or as noisy as the early prototypes, and are much cheaper too. They are also perfectly lawful. Five years ago, when the tents were investigated by Wada (the World Anti-Doping Agency), it was ruled that they did not violate the spirit of distance running. It is now routine for athletes to sleep in them in preparation for an event.</p>
+<p><span class="para-letter">F</span>However, it is not the case that all new technologies gain approval. In 2008, a staggering 105 world records were broken in swimming. The vast majority were achieved by competitors wearing the new Speedo LZR Racer suit. These suits use a high-tech fabric tested in Nasa's wind tunnels, which reduces drag and improves buoyancy. The LZR was initially sanctioned by Fina, the international swimming body. But as better suits were produced by Speedo and other manufacturers, and more records were broken, they became increasingly controversial. In a 2009 ruling, Fina changed its mind, banning all suits made with this high-tech fabric.</p>
+<p><span class="para-letter">G</span>Going faster, higher, stronger is integral to the logic of athletics in general, and the Olympics in particular. Athletes believe they need records all the time. And the only way is through minute changes of 0.0001 of a second. But when a new technology is invented, the relevant sports authority has to consider whether to embrace or reject it. In some cases, athletes are granted permission to use the technology: in others, it is banned. But whatever the outcome, rulings should not appear arbitrary: arguments have to be examined and weighed and the rules of logic ought to apply in every case.</p>
+</div>`,
+
+3:`<div class="pass-title">Theories of planet formation questioned</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>The traditional view of astronomy has been that planets form slowly as material congeals within the disk of gas, dust and ice known to surround young stars. First, gravity gathers together bits of dust that merge to form boulder-sized bodies, which themselves coalesce into bigger and bigger objects. In about a million years, these form rocky planets like Earth and Mars. Over the next few million years, gas from the disk settles around some of these solid bodies and they grow far larger, becoming giants like gaseous Saturn and Jupiter. This theory of planet formation is known as the core-accretion model. However, several astronomers now say that this model for making planets may not be entirely correct.</p>
+<p><span class="para-letter">B</span>These astronomers have devised an alternative theory in which planets as massive as Jupiter, whether orbiting our sun or a distant star, would form completely within a few hundred years, rather than millions of years as previously believed. Both theories for planet formation start with the same reservoir of planet-making materials. The spinning cloud of gas, dust and ice rapidly fattens into disk-like shapes known as proto-planetary disks: and, as time goes by, gravity causes material in these disks to clump into planet-sized objects. However, it is the speed of the clustering, and the size of the initial clumps, that provide the disparity in the two models for planet formation.</p>
+<p><span class="para-letter">C</span>According to the core-accretion model, the making of Jupiter required the initial formation of a solid core five to ten times Earth's mass. It would have taken about a million years to achieve this. Most astronomers believe that the large core then had enough gravity to attract a huge amount of gas from the proto-planetary disk to create a planet of the massive proportions of Jupiter. In this core-accretion model, these 'gas giants' may take as long as ten million years to form.</p>
+<p><span class="para-letter">D</span>That is several million years too long in the opinion of Lucio Mayer of Zurich University. Direct telescope sightings suggest that the proto-planetary disks do not last more than about seven million years, and studies of the environment in which stars form suggest that many disks may evaporate in much less time. Mayer asserts that most stars in the Milky Way form in dense clouds of gas, dust and ice. Their temperatures are very intense and the ultraviolet light they send into space can evaporate a proto-planetary disk in less than 100,000 years. In the core-accretion model, that is not enough time for a Jupiter-like planet to form.</p>
+<p><span class="para-letter">E</span>Recent computer simulations show that when individual stars form, the gravitational pull between them can result in the outer gaseous parts of the proto-planetary disks being destroyed in 100,000 years or less. Thus, Thomas Quinn of the University of Washington concludes that if a 'gas giant' planet cannot form quickly, it will probably never form. He also asserts that if the core-accretion model is correct, gas giant planets like Jupiter should be rare. However, since 1995, astronomers have found more than one hundred planets as large as Jupiter outside our solar system.</p>
+<p><span class="para-letter">F</span>Quinn and his colleagues recently analysed the standard core-accretion model of planet formation and investigated whether giant planets could form quickly. They looked at the work of Gerard Kuiper who, in the 1950s, proposed that they could. Alan P Boss of the Carnegie Institute did more extensive work on the subject in the late 1980s. Using computer simulations, he was surprised to find that gravity could cause a proto-planetary disk, after a few orbits of its parent star, to break into clumps as big as an average-sized planet. The clumps would continue to pull in gas, ice and dust. This is called the gravitational-instability model of planet formation.</p>
+<p><span class="para-letter">G</span>Recent calculations have suggested that many of the solid bodies that might be the rocky core for Jupiter-size planets in the traditional theory would fall into the parent star before the massive planet could form. Moreover, further analysis has shown that other effects could also cause a proto-planetary disk to become unstable and split into large fragments. For instance, within the disk, electrically charged material might accumulate, leading to fragmentation of the disk. Or a powerful gravitational disturbance, such as the pull of a star passing nearby, could produce instability in the proto-planetary disk.</p>
+<p><span class="para-letter">H</span>Nevertheless, the gravitational-instability model has problems of its own, as it is mathematically complicated and requires sophisticated computer use. Therefore, no one has studied the simulations long enough to establish conclusively that the model allows for the formation of massive planets.</p>
+<p><span class="para-letter">I</span>In response, Mayer says that he and his team have described the results of an extensive simulation based on the gravitational-instability model. They spent two years refining calculations to track what would happen to a proto-planetary disk over one thousand years, which is more than any other simulation had done. In addition, over a decade previously Mayer and his team had made simulations of the formation and evolution of galaxies. In doing this, they had already developed a fast computer code that could run in parallel on machines with hundreds of processors, and this knowledge assisted them in investigating their gravitational-instability theory.</p>
+</div>`
+};
+
+// ============================================================
+//  ANSWER KEY
+// ============================================================
+const AK = {
+  1:'tree',2:'sheep',3:'soft',4:'rope',5:'mines',6:'steal',
+  7:'true',8:'not given',9:'not given',10:'not given',11:'false',12:'true',13:'false',
+  14:'vii',15:'vi',16:'ix',17:'iv',18:'ii',19:'viii',20:'iii',
+  21:'B',22:'D',
+  23:'spirit',24:'drag',25:'records',26:'technology',
+  27:'F',28:'B',29:'H',30:'I',31:'A',32:'D',
+  33:'B',34:'F',35:'C',36:'D',37:'E',
+  38:'F',39:'A',40:'D'
+};
+
+// ============================================================
+//  STATE
+// ============================================================
+let curPart = 1;
+let ans = {};
+let ct2 = new Set(); // Q21-22 choose-two selections
+
+const pbarDescs = {
+  1:'Read the text and answer questions 1–13.',
+  2:'Read the text and answer questions 14–26.',
+  3:'Read the text and answer questions 27–40.'
+};
+const pRanges = {1:[1,13],2:[14,26],3:[27,40]};
+
+// ============================================================
+//  HELPER RENDERERS
+// ============================================================
+function sv(n){return ans[n]||'';}
+
+function fillField(n, pre, post) {
+  return `<div class="notes-li">${pre}&nbsp;<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input id="fi${n}" value="${sv(n)}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>${post?'&nbsp;'+post:''}</div>`;
+}
+
+function fillFieldSub(n, pre, post) {
+  return `<div class="notes-li-sub">${pre}&nbsp;<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input id="fi${n}" value="${sv(n)}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>${post?'&nbsp;'+post:''}</div>`;
+}
+
+function tfnBlock(n, text) {
+  const v = sv(n).toLowerCase();
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      <label class="tfn-opt"><input type="radio" name="tfn${n}" value="true" ${v==='true'?'checked':''} onchange="setAns(${n},'true')"> TRUE</label>
+      <label class="tfn-opt"><input type="radio" name="tfn${n}" value="false" ${v==='false'?'checked':''} onchange="setAns(${n},'false')"> FALSE</label>
+      <label class="tfn-opt"><input type="radio" name="tfn${n}" value="not given" ${v==='not given'?'checked':''} onchange="setAns(${n},'not given')"> NOT GIVEN</label>
+    </div>
+  </div>`;
+}
+
+function makeSel(n, opts, cb) {
+  const cur = sv(n);
+  let o = `<option value="">—</option>`;
+  opts.forEach(opt => { o += `<option value="${opt}" ${cur===opt?'selected':''}>${opt}</option>`; });
+  return `<select class="qsel" onchange="${cb}(${n},this.value)">${o}</select>`;
+}
+
+function headingRow(n, paraLetter, opts) {
+  return `<div class="ph-row" id="qi${n}">
+    <span class="ph-no">${n}</span>
+    <span class="ph-para-label">Paragraph ${paraLetter}</span>
+    ${makeSel(n, opts, 'setAns')}
+  </div>`;
+}
+
+function paraLocRow(n, text, opts) {
+  return `<div class="sc-row" id="qi${n}">
+    <span class="sc-no">${n}</span>
+    ${makeSel(n, opts, 'setAns')}
+    <span class="sc-stem">${text}</span>
+  </div>`;
+}
+
+function sentEndRow(n, stem, opts) {
+  return `<div class="sc-row" id="qi${n}">
+    <span class="sc-no">${n}</span>
+    <span class="sc-stem">${stem}</span>
+    ${makeSel(n, opts, 'setAns')}
+  </div>`;
+}
+
+function wordBankSel(n) {
+  const cur = sv(n);
+  const opts = ['A','B','C','D','E','F'];
+  let o = `<option value="">—</option>`;
+  opts.forEach(opt => { o += `<option value="${opt}" ${cur===opt?'selected':''}>${opt}</option>`; });
+  return `<select class="qsel" id="qi${n}" onchange="setAns(${n},this.value)">${o}</select>`;
+}
+
+function ct2Render() {
+  const opts = [
+    {l:'A', t:"Clarke was not performing well immediately prior to the Mexico Games."},
+    {l:'B', t:"The worries Clarke had before the Mexico Games were not taken into account."},
+    {l:'C', t:"Clarke's experiences at the Mexico Games are widely talked about today."},
+    {l:'D', t:"At one stage of the Mexico Games 10,000 metres, Clarke was near the front."},
+    {l:'E', t:"Clarke was the only runner at the Mexico Games who appeared to be affected by the altitude."}
+  ];
+  let checks = opts.map(o =>
+    `<label class="mcq-opt"><input type="checkbox" ${ct2.has(o.l)?'checked':''} onchange="toggleCT2('${o.l}',this)"><span class="mcq-let">${o.l}</span><span>${o.t}</span></label>`
+  ).join('');
+  return `<div class="ct2-wrap">
+    <div class="ct2-note">Select exactly TWO options. Each correct selection scores 1 mark.</div>
+    <div class="mcq-opts">${checks}</div>
+  </div>`;
+}
+
+function toggleCT2(letter, el) {
+  if (ct2.has(letter)) {
+    ct2.delete(letter);
+  } else if (ct2.size < 2) {
+    ct2.add(letter);
+  } else {
+    el.checked = false;
+    return;
+  }
+  const sorted = [...ct2].sort();
+  ans[21] = sorted[0] || '';
+  ans[22] = sorted[1] || '';
+  renderPills();
+}
+
+// ============================================================
+//  QUESTION RENDERERS
+// ============================================================
+function renderQ(p){
+  if(p===1)return renderQ1();
+  if(p===2)return renderQ2();
+  return renderQ3();
+}
+
+function renderQ1() {
+  return `
+<div class="qs">
+  <div class="qs-instr">Questions 1–6<br>Complete the notes below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div>
+  <div class="notes-wrap">
+    <div class="notes-head">The early history of graphite in Britain</div>
+    ${fillField(1,'Graphite was first found below a','blown down in a storm.')}
+    ${fillField(2,'The first use of graphite was to make marks on','')}
+    <div class="notes-sec-title">The characteristics of raw graphite:</div>
+    ${fillFieldSub(3,'dirty to use because it is so','')}
+    ${fillFieldSub(4,'originally wrapped in','or animal skin to make it useable as a pencil')}
+    <div class="notes-li">Graphite came to the notice of the government for military and commercial purposes.</div>
+    ${fillFieldSub(5,'The government completely took over the','at Borrowdale.')}
+    <div class="notes-li-sub">They employed guards to protect the graphite on its journey south.</div>
+    ${fillField(6,'Local people began to','graphite for the money involved.')}
+    <div class="notes-li-sub">The government passed a law to protect the graphite industry.</div>
+  </div>
+</div>
+<div class="qs">
+  <div class="qs-instr">Questions 7–13<br>Do the following statements agree with the information given in Reading Passage 1?<br><em>In boxes 7–13 write:</em><br><strong>TRUE</strong> if the statement agrees with the information<br><strong>FALSE</strong> if the statement contradicts the information<br><strong>NOT GIVEN</strong> if there is no information on this</div>
+  ${tfnBlock(7,'The Italians were the first to make pencils out of wood.')}
+  ${tfnBlock(8,'The Germans used different types of wood to produce pencils.')}
+  ${tfnBlock(9,'More clay in a pencil makes it write more darkly.')}
+  ${tfnBlock(10,'After the HB code was introduced, it very quickly became used by all manufacturers.')}
+  ${tfnBlock(11,'English pencil factories have now all closed down.')}
+  ${tfnBlock(12,'American astronauts used pencils on their early journeys into space.')}
+  ${tfnBlock(13,'The use of graphite pencils is unlikely to continue into the future.')}
+</div>`;
+}
+
+function renderQ2() {
+  const HOPTS = ['i','ii','iii','iv','v','vi','vii','viii','ix'];
+  const HLIST = [
+    {v:'i',   t:"Early research into athletes' physiology"},
+    {v:'ii',  t:"A convenient method of acclimatization"},
+    {v:'iii', t:"The need for a rational approach"},
+    {v:'iv',  t:"Changes in the body"},
+    {v:'v',   t:"The athletes who break the rules"},
+    {v:'vi',  t:"Well-founded concerns"},
+    {v:'vii', t:"The surprising outcome of a race"},
+    {v:'viii',t:"The reversal of a decision"},
+    {v:'ix',  t:"The runners who dominate"}
+  ];
+  return `
+<div class="qs">
+  <div class="qs-instr">Questions 14–20<br>Reading Passage 2 has seven paragraphs, <strong>A–G</strong>.<br>Choose the correct heading for each paragraph from the list of headings below.<br>Write the correct number, <strong>i–ix</strong>, in boxes 14–20.</div>
+  <div class="hbox">
+    <div class="hbox-title">List of Headings</div>
+    <div class="hbox-body">${HLIST.map(h=>`<div class="hrow"><span class="hrn">${h.v}</span><span>${h.t}</span></div>`).join('')}</div>
+  </div>
+  ${headingRow(14,'A',HOPTS)}
+  ${headingRow(15,'B',HOPTS)}
+  ${headingRow(16,'C',HOPTS)}
+  ${headingRow(17,'D',HOPTS)}
+  ${headingRow(18,'E',HOPTS)}
+  ${headingRow(19,'F',HOPTS)}
+  ${headingRow(20,'G',HOPTS)}
+</div>
+<div class="qs">
+  <div class="qs-instr">Questions 21 and 22<br>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.<br>Write the correct letters in boxes 21 and 22 on your answer sheet.<br>Which <strong>TWO</strong> of the following statements about Ron Clarke are made in the passage?</div>
+  ${ct2Render()}
+</div>
+<div class="qs">
+  <div class="qs-instr">Questions 23–26<br>Complete the summary below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div>
+  <div class="sum-body">
+    <div class="sum-title">Do all new technologies gain approval?</div>
+    <div class="sum-text">
+      Some people may be puzzled by attitudes towards performance-enhancing technologies in sport.
+      For example, why is the altitude tent considered acceptable, but not the LZR Racer suit?
+      For distance running, Wada concluded that the altitude tent was not contrary to the
+      <span class="fill-field" id="qi23"><span class="fqn">23</span><input id="fi23" value="${sv(23)}" onchange="setAns(23,this.value)" onkeyup="setAns(23,this.value)" placeholder="…"></span>
+      of the sport. However, the LZR swimsuit, which is made from a special fabric that aids buoyancy
+      and cuts down <span class="fill-field" id="qi24"><span class="fqn">24</span><input id="fi24" value="${sv(24)}" onchange="setAns(24,this.value)" onkeyup="setAns(24,this.value)" placeholder="…"></span> was banned.
+      <br><br>
+      Athletes think they have to continually set fresh
+      <span class="fill-field" id="qi25"><span class="fqn">25</span><input id="fi25" value="${sv(25)}" onchange="setAns(25,this.value)" onkeyup="setAns(25,this.value)" placeholder="…"></span>.
+      This is made possible by better
+      <span class="fill-field" id="qi26"><span class="fqn">26</span><input id="fi26" value="${sv(26)}" onchange="setAns(26,this.value)" onkeyup="setAns(26,this.value)" placeholder="…"></span>
+      and training, as well as improved clothing and equipment. However, when sports authorities
+      have to decide whether to give permission for a new performance-enhancing technology to be used,
+      it is important that their decisions are not seen as arbitrary.
+    </div>
+  </div>
+</div>`;
+}
+
+function renderQ3() {
+  const PARA_OPTS = ['A','B','C','D','E','F','G','H','I'];
+  const END_OPTS  = ['A','B','C','D','E','F','G'];
+  const END_LIST  = [
+    {v:'A',t:'gaseous planets form before smaller rocky planets.'},
+    {v:'B',t:'large planets take millions of years to form.'},
+    {v:'C',t:'large planets must form fast or not at all.'},
+    {v:'D',t:'large planets had the potential to develop relatively fast.'},
+    {v:'E',t:'gravity could cause planet-sized pieces to break off quickly.'},
+    {v:'F',t:'hot clumps of gas, dust and ice were destroyed relatively quickly.'},
+    {v:'G',t:'computer studies of planets are too mathematically complex.'}
+  ];
+  const WBANK = [
+    {v:'A',t:'gravitational pull'},{v:'B',t:'ice'},{v:'C',t:'solid core'},
+    {v:'D',t:'ultraviolet light'},{v:'E',t:'Milky Way'},{v:'F',t:'disk'}
+  ];
+  return `
+<div class="qs">
+  <div class="qs-instr">Questions 27–32<br>Reading Passage 3 has nine paragraphs, <strong>A–I</strong>.<br>Which paragraph contains the following information?<br><em>Write the correct letter, <strong>A–I</strong>, in boxes 27–32.</em><br><strong>NB</strong> You may use any letter more than once.</div>
+  ${paraLocRow(27,'the significance of recent discoveries of a large number of massive planets',PARA_OPTS)}
+  ${paraLocRow(28,'an explanation of the difference between the theories of planet creation',PARA_OPTS)}
+  ${paraLocRow(29,'the difficulties of proving that the more recent theory of planet creation is correct',PARA_OPTS)}
+  ${paraLocRow(30,'reasons why Mayer claims he was able to develop his theory',PARA_OPTS)}
+  ${paraLocRow(31,'a detailed explanation of the long-held theory of planet creation',PARA_OPTS)}
+  ${paraLocRow(32,'description of the destructive effect of heat in space',PARA_OPTS)}
+</div>
+<div class="qs">
+  <div class="qs-instr">Questions 33–37<br>Complete each sentence with the correct ending, <strong>A–G</strong>, below.<br><em>Write the correct letter, <strong>A–G</strong>, in boxes 33–37.</em></div>
+  <div class="abox">
+    <div class="abox-title">Sentence Endings</div>
+    <div class="abox-body">${END_LIST.map(e=>`<div class="arow"><span class="arl">${e.v}</span>${e.t}</div>`).join('')}</div>
+  </div>
+  ${sentEndRow(33,'Traditionally, astronomers have believed that',END_OPTS)}
+  ${sentEndRow(34,'Lucio Mayer physically observed that',END_OPTS)}
+  ${sentEndRow(35,'Thomas Quinn believes that',END_OPTS)}
+  ${sentEndRow(36,'Gerard Kuiper was the first to suggest that',END_OPTS)}
+  ${sentEndRow(37,'Alan P Boss discovered that',END_OPTS)}
+</div>
+<div class="qs">
+  <div class="qs-instr">Questions 38–40<br>Complete the summary using the list of words <strong>A–F</strong>, below.<br><em>Write the correct letter, A–F, in boxes 38–40.</em></div>
+  <div class="abox">
+    <div class="abox-title">Word Bank</div>
+    <div class="abox-body">${WBANK.map(w=>`<div class="arow"><span class="arl">${w.v}</span>${w.t}</div>`).join('')}</div>
+  </div>
+  <div class="sum-body">
+    <div class="sum-title">The core-accretion model</div>
+    <div class="sum-text">A hard centre becomes larger and this produces enough gravity to draw gas from the ${wordBankSel(38)} around it.</div>
+    <div class="sum-title" style="margin-top:14px">The gravitational-instability model</div>
+    <div class="sum-text">Stars can break up the outer gaseous parts which surround objects in the sky because the attraction of the ${wordBankSel(39)} from stars is very powerful. Heat caused by ${wordBankSel(40)} can also destroy the material surrounding the objects in a relatively short time. Planet-sized segments may split away from the main body following several orbits of the parent star.</div>
+  </div>
+</div>`;
+}
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function goPart(p) {
+  if (p<1||p>3) return;
+  curPart = p;
+  document.getElementById('pbar-title').textContent = 'Passage '+p;
+  document.getElementById('pbar-desc').textContent = '\u00a0\u00a0'+pbarDescs[p];
+  document.getElementById('ppane').innerHTML = PASSAGES[p];
+  document.getElementById('qpane').innerHTML = renderQ(p);
+  renderPills();
+  document.getElementById('ppane').scrollTop = 0;
+  document.getElementById('qpane').scrollTop = 0;
+  applyFontSizes();
+}
+
+function setAns(n,v){ans[n]=v.trim();renderPills();}
+
+function renderPills(){
+  const[s,e]=pRanges[curPart];
+  for(let p=1;p<=3;p++){
+    const[ps,pe]=pRanges[p];let c=0;
+    for(let i=ps;i<=pe;i++)if(ans[i]&&ans[i].trim()!=='')c++;
+    if(p!==curPart){const el=document.getElementById('pts'+p);if(el)el.textContent=`${c} of ${pe-ps+1}`;}
+  }
+  if(curPart===1){
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-pills').innerHTML=h;
+    document.getElementById('bnav-lbl1').style.color='#222';
+    const l2=document.getElementById('bnav-lbl2');if(l2)l2.style.color='#666';
+    const l3=document.getElementById('bnav-lbl3');if(l3)l3.style.color='#666';
+  } else if(curPart===2){
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#222;font-weight:700">Passage 2</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+    const[ps3,pe3]=pRanges[3];let c3=0;for(let i=ps3;i<=pe3;i++)if(ans[i]&&ans[i]!=='')c3++;
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#666">Passage 3</span><span class="bnav-pscore" id="pts3">${c3} of ${pe3-ps3+1}</span>`;
+  } else {
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    const[ps2,pe2]=pRanges[2];let c2=0;for(let i=ps2;i<=pe2;i++)if(ans[i]&&ans[i]!=='')c2++;
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#666">Passage 2</span><span class="bnav-pscore" id="pts2">${c2} of ${pe2-ps2+1}</span>`;
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#222;font-weight:700">Passage 3</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+  }
+}
+
+function scrollToQ(n){const el=document.getElementById('qi'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+// ============================================================
+//  HIGHLIGHT
+// ============================================================
+const hlTip=document.getElementById('hl-tip');
+let hlRange=null;
+function isInPane(node){const pp=document.getElementById('ppane');const qp=document.getElementById('qpane');return pp.contains(node)||qp.contains(node);}
+document.addEventListener('mouseup',e=>{
+  if(e.target===hlTip)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hlTip.style.display='none';return;}
+  const range=sel.getRangeAt(0);
+  if(!isInPane(range.commonAncestorContainer)){hlTip.style.display='none';return;}
+  hlRange=range.cloneRange();
+  const r=range.getBoundingClientRect();
+  hlTip.style.left=(r.left+r.width/2-38)+'px';
+  hlTip.style.top=(r.top+window.scrollY-34)+'px';
+  hlTip.style.display='block';
+});
+document.addEventListener('mousedown',e=>{if(e.target!==hlTip)hlTip.style.display='none';});
+hlTip.addEventListener('click',()=>{
+  if(!hlRange)return;
+  const sp=document.createElement('span');sp.className='hl';sp.onclick=function(){this.outerHTML=this.innerHTML;};sp.title='Click to remove';
+  try{hlRange.surroundContents(sp);}catch(ex){const f=hlRange.extractContents();sp.appendChild(f);hlRange.insertNode(sp);}
+  hlTip.style.display='none';window.getSelection().removeAllRanges();
+});
+
+// ============================================================
+//  RESIZABLE DIVIDER
+// ============================================================
+let drag=false,dStartX,dStartW;
+const divEl=document.getElementById('divider'),ppEl=document.getElementById('ppane');
+divEl.addEventListener('mousedown',e=>{drag=true;dStartX=e.clientX;dStartW=ppEl.offsetWidth;document.body.style.cursor='col-resize';document.body.style.userSelect='none';});
+document.addEventListener('mousemove',e=>{if(!drag)return;const tot=document.getElementById('main').offsetWidth-10;ppEl.style.width=Math.max(240,Math.min(tot-240,dStartW+(e.clientX-dStartX)))+'px';});
+document.addEventListener('mouseup',()=>{drag=false;document.body.style.cursor='';document.body.style.userSelect='';});
+
+// ============================================================
+//  RESULTS
+// ============================================================
+function normalizeAns(v){
+  const s=v.trim().toLowerCase();
+  if(s==='true')return 'true';
+  if(s==='false')return 'false';
+  if(s==='not given')return 'not given';
+  return s;
+}
+
+function isCorrect(n){
+  if(n===21)return ct2.has('B');
+  if(n===22)return ct2.has('D');
+  return normalizeAns(ans[n]||'')===normalizeAns(AK[n].toString());
+}
+
+function getUserAns(n){
+  if(n===21||n===22)return[...ct2].sort().join(', ')||'—';
+  return(ans[n]||'').trim()||'—';
+}
+
+function showResults(){
+  const partNames={
+    1:'Passage 1 – The history of the Pencil (Q1–13)',
+    2:'Passage 2 – What is an unfair advantage in sport? (Q14–26)',
+    3:'Passage 3 – Theories of planet formation questioned (Q27–40)'
+  };
+  let total=0,html='';
+  for(let p=1;p<=3;p++){
+    const[s,e]=pRanges[p];let pc=0,rows='';
+    for(let i=s;i<=e;i++){
+      const ok=isCorrect(i);if(ok){pc++;total++;}
+      const ua=getUserAns(i);
+      rows+=`<tr class="${ok?'rr-ok':'rr-no'}">
+        <td><strong>${i}</strong></td>
+        <td>${ua}</td>
+        <td class="mc">${AK[i]}</td>
+        <td class="${ok?'mc':'mw'}">${ok?'✓':'✗'}</td>
+      </tr>`;
+    }
+    const tot2=e-s+1,pct=Math.round(pc/tot2*100),bc=pct>=70?'good':(pct>=50?'ok':'bad');
+    html+=`<div class="rm-part"><div class="rm-ph">${partNames[p]}<span class="rm-badge ${bc}">${pc}/${tot2} (${pct}%)</span></div>
+      <table class="rm-tbl"><thead><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  }
+  const pct=Math.round(total/40*100);
+  const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':total>=15?'5.0':total>=13?'4.5':'4.0';
+  html+=`<div class="total-strip"><span class="ts-lbl">Total Score</span><div><div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div><div class="ts-band">Estimated Band Score: <strong>${band}</strong></div></div></div>`;
+  document.getElementById('res-body').innerHTML=html;
+  document.getElementById('res-overlay').style.display='flex';
+}
+
+function closeResults(){document.getElementById('res-overlay').style.display='none';}
+
+// ============================================================
+//  FONT SIZE
+// ============================================================
+let fsPass=14,fsQ=13;
+const FS_MIN=10,FS_MAX=22;
+function changeFontSize(which,delta){
+  if(which==='pass'){fsPass=Math.max(FS_MIN,Math.min(FS_MAX,fsPass+delta));document.getElementById('fsz-pass-val').textContent=fsPass+'px';}
+  else{fsQ=Math.max(FS_MIN,Math.min(FS_MAX,fsQ+delta));document.getElementById('fsz-q-val').textContent=fsQ+'px';}
+  applyFontSizes();
+}
+function applyFontSizes(){
+  const pp=document.getElementById('ppane');if(pp)pp.querySelectorAll('p').forEach(el=>el.style.fontSize=fsPass+'px');
+  const qp=document.getElementById('qpane');if(qp)qp.style.fontSize=fsQ+'px';
+}
+function toggleMenu(){document.getElementById('menu-dropdown').classList.toggle('open');}
+document.addEventListener('click',e=>{const w=document.getElementById('menu-wrap');if(w&&!w.contains(e.target))document.getElementById('menu-dropdown').classList.remove('open');});
+
+// ============================================================
+//  INIT
+// ============================================================
+goPart(1);
+</script>
+</body>
+</html>

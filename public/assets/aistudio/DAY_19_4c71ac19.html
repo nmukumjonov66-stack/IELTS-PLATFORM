@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Day 29</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#222}
+#hdr{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1.5px solid #d0d0d0;background:#fff;flex-shrink:0}
+#hdr-left{display:flex;align-items:center;gap:14px}
+.ielts-badge{background:#c41230;color:#fff;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:19px;padding:3px 10px 4px;letter-spacing:0.5px;border-radius:2px;user-select:none;line-height:1.3}
+#tg-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222;font-size:13px;font-weight:600;font-family:Arial,sans-serif;background:#fff;border:1.5px solid #d0d0d0;border-radius:22px;padding:5px 14px 5px 6px;transition:border-color .15s,box-shadow .15s}
+#tg-link:hover{border-color:#0088cc;box-shadow:0 0 0 2px rgba(0,136,204,.12);color:#0088cc}
+#tg-link .tg-circle{width:28px;height:28px;border-radius:50%;background:linear-gradient(to bottom,#2aabee,#229ed9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tg-link .tg-circle svg{width:16px;height:16px}
+#hdr-right{display:flex;align-items:center;gap:14px}
+#menu-wrap{position:relative}
+#menu-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:4px;border-radius:4px}
+#menu-btn:hover{background:#f0f0f0}
+#menu-btn span{display:block;width:20px;height:2px;background:#444;border-radius:2px}
+#menu-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #d0d0d0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:12px 16px;min-width:180px;z-index:1000;display:none}
+#menu-dropdown.open{display:block}
+#menu-dropdown .md-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+#menu-dropdown .md-row{display:flex;align-items:center;gap:8px}
+#menu-dropdown .md-lbl{font-size:13px;color:#333;min-width:60px}
+.fsz-btn{width:30px;height:30px;border:1px solid #ccc;background:#f8f8f8;border-radius:4px;cursor:pointer;font-size:14px;font-weight:700;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;color:#333;flex-shrink:0}
+.fsz-btn:hover{background:#eee;border-color:#999}
+#pbar{background:#f5f5f5;border-bottom:1px solid #d5d5d5;padding:7px 18px;font-size:13px;flex-shrink:0;color:#222;line-height:1.4}
+#pbar-title{font-weight:700}
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+#ppane{width:50%;overflow-y:auto;padding:22px 26px;background:#fff;user-select:text;flex-shrink:0}
+#ppane::-webkit-scrollbar{width:6px}
+#ppane::-webkit-scrollbar-track{background:#f2f2f2}
+#ppane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+#divider{width:10px;background:#e8e8e8;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
+#div-btn{width:26px;height:26px;background:#888;border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:absolute;line-height:1}
+#div-btn:hover{background:#666}
+#qpane{flex:1;overflow-y:auto;padding:16px 20px;background:#fff;min-width:0;user-select:text}
+#qpane::-webkit-scrollbar{width:6px}
+#qpane::-webkit-scrollbar-track{background:#f2f2f2}
+#qpane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+.pass-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:4px;font-family:Arial,sans-serif}
+.pass-sub{font-size:12.5px;text-align:center;margin-bottom:14px;color:#444;font-family:Arial,sans-serif;font-style:italic;line-height:1.5}
+.pass-body p{font-size:14px;line-height:1.68;margin-bottom:13px;font-family:Arial,sans-serif;color:#111;text-align:left}
+.para-letter{font-weight:700;margin-right:5px;color:#111}
+.hl{background:#FFE066;border-radius:1px}
+#hl-tip{position:fixed;display:none;background:#111;color:#fff;padding:5px 13px;border-radius:18px;font-size:12px;font-family:Arial,sans-serif;cursor:pointer;z-index:9999;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#hl-tip:hover{background:#333}
+.qs{font-size:13px;color:#222;margin-bottom:18px}
+.qs-instr{margin-bottom:10px;line-height:1.6;font-size:13px;color:#222}
+.qs-instr strong{font-weight:700}
+.qs-instr em{font-style:italic}
+.qitem{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #efefef}
+.qitem:last-child{border-bottom:none}
+.qrow{display:flex;gap:6px;font-size:13px;line-height:1.55;margin-bottom:6px}
+.qno{font-weight:700;min-width:22px;flex-shrink:0}
+.tfn-opts{display:flex;flex-direction:column;gap:5px;padding-left:28px}
+.tfn-opt{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#222}
+.tfn-opt input[type=radio]{cursor:pointer;width:15px;height:15px;flex-shrink:0}
+.notes-wrap{border:1px solid #bbb;background:#fafafa;padding:12px 14px;margin-top:4px;border-radius:2px}
+.notes-head{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.notes-sec-title{font-weight:700;font-size:13px;margin:10px 0 5px;color:#111}
+.notes-li{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:13px;line-height:1.8;margin-bottom:5px;padding-left:10px}
+.notes-li::before{content:"•";margin-right:4px;flex-shrink:0}
+.fill-field{display:inline-flex;align-items:center;border:1px solid #888;border-radius:2px;padding:1px 5px;background:#fff;vertical-align:middle;margin:0 2px}
+.fill-field .fqn{font-size:11px;font-weight:700;color:#555;margin-right:3px;flex-shrink:0}
+.fill-field input{border:none;outline:none;font-size:13px;font-family:Arial,sans-serif;width:90px;background:transparent;color:#111}
+.hbox{border:1px solid #aaa;margin-bottom:12px;border-radius:2px}
+.hbox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.hbox-body{padding:8px 12px}
+.hrow{display:flex;gap:8px;font-size:13px;margin-bottom:4px;align-items:flex-start}
+.hrn{font-weight:700;min-width:28px;flex-shrink:0}
+.abox{border:1px solid #aaa;margin-bottom:12px;border-radius:2px}
+.abox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.abox-body{padding:8px 12px}
+.arow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.arl{font-weight:700;min-width:20px;flex-shrink:0}
+.ph-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:13px}
+.ph-no{font-weight:700;min-width:24px;flex-shrink:0}
+.ph-para-label{font-size:13px;color:#333;min-width:90px}
+.qsel{border:1px solid #888;border-radius:2px;padding:3px 6px;font-size:12.5px;font-family:Arial,sans-serif;background:#fff;cursor:pointer;outline:none;color:#111}
+.qsel:focus{border-color:#444}
+.sum-body{padding:6px 0}
+.sum-title{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.sum-text{font-size:13px;line-height:2.5}
+.ex-box{font-size:13px;margin:8px 0 12px;padding:6px 10px;background:#f5f5f5;border:1px solid #e0e0e0;border-radius:3px}
+#bnav{background:#f0f0f0;border-top:1px solid #ccc;flex-shrink:0;padding:0;min-height:44px;display:flex;align-items:stretch}
+#bnav-inner{display:flex;align-items:center;width:100%;padding:0 10px;gap:0;min-height:44px}
+#bnav-p1{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bnav-plabel{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#222;white-space:nowrap;cursor:pointer}
+.bnav-plabel:hover{text-decoration:underline}
+#bnav-pills{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}
+.qpill{min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:Arial,sans-serif;color:#444;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none;background:transparent}
+.qpill:hover{border-color:#999;background:#e6e6e6}
+.qpill.ans{color:#222;font-weight:600}
+.bnav-sep{width:1px;background:#ccc;height:24px;margin:0 12px;flex-shrink:0}
+.bnav-pother{display:flex;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;padding:0 4px}
+.bnav-pother:hover .bnav-plabel2{text-decoration:underline}
+.bnav-plabel2{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#666}
+.bnav-pscore{font-size:12px;color:#666;font-family:Arial,sans-serif}
+#bnav-spacer{flex:1}
+#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
+#sub-btn:hover{background:#c41230;color:#fff}
+#res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
+#res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#res-modal::-webkit-scrollbar{width:6px}
+#res-modal::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.rm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rm-title{font-size:18px;font-weight:700}
+.rm-close{background:none;border:none;font-size:24px;cursor:pointer;color:#666;line-height:1;padding:0}
+.rm-close:hover{color:#000}
+.rm-part{margin-bottom:20px;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.rm-ph{background:#f2f2f2;padding:8px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.rm-badge{font-size:12px;color:#fff;padding:2px 11px;border-radius:10px;font-weight:700}
+.rm-badge.good{background:#2e7d32}.rm-badge.ok{background:#e65100}.rm-badge.bad{background:#c41230}
+.rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rm-tbl th{background:#f8f8f8;padding:5px 10px;text-align:left;font-weight:700;border-bottom:1px solid #ddd;color:#333}
+.rm-tbl td{padding:5px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.rm-tbl tr:last-child td{border-bottom:none}
+tr.rr-ok{background:#f1fff4}
+tr.rr-no{background:#fff5f5}
+.mc{color:#2e7d32;font-weight:700}
+.mw{color:#c41230;font-weight:700}
+.total-strip{margin-top:16px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.ts-lbl{font-size:15px;font-weight:700}
+.ts-num{font-size:26px;font-weight:900;color:#c41230;text-align:right;line-height:1.1}
+.ts-band{font-size:12px;color:#666;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="hl-tip">✏ Highlight</div>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <div class="ielts-badge">IELTS</div>
+    <a id="tg-link" href="https://t.me/alisher_abduvohobov" target="_blank">
+      <span class="tg-circle">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M54 117.9c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.2-16.3 44.7-16.4 1 0 3.2.2 4.6 1.5 1.2 1 1.5 2.5 1.7 3.5.2 1 .4 3.2.2 4.9-1.9 19.9-10 68.2-14.1 90.5-1.7 9.4-5.1 12.6-8.4 12.9-7.1.7-12.5-4.7-19.4-9.2-10.8-7.1-16.9-11.5-27.4-18.4-12.1-8-4.3-12.4 2.6-19.6 1.8-1.9 33.2-30.4 33.8-33 .1-.3.1-.6-.2-.9-.3-.2-.7-.1-1.1 0-.5.1-7.9 5-22.4 14.9-21.2 14.3-28.6 14.6-37 11.1-3.1-1.3-8.8-3.7-8.8-3.7s-3.2-2 2.2-4.9z" fill="#fff"/>
+        </svg>
+      </span>
+      Alisher's IELTS | 9.0
+    </a>
+  </div>
+  <div id="hdr-right">
+    <div id="menu-wrap">
+      <button id="menu-btn" onclick="toggleMenu()" title="Settings">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="menu-dropdown">
+        <div class="md-title">Text Size</div>
+        <div class="md-row">
+          <span class="md-lbl">Passage</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',-1)">A−</button>
+          <span id="fsz-pass-val" style="font-size:13px;min-width:30px;text-align:center">14px</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',1)">A+</button>
+        </div>
+        <div class="md-row" style="margin-top:8px">
+          <span class="md-lbl">Questions</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',-1)">A−</button>
+          <span id="fsz-q-val" style="font-size:13px;min-width:30px;text-align:center">13px</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',1)">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pbar">
+  <span id="pbar-title">Passage 1</span><span id="pbar-desc">&nbsp;&nbsp;Read the text and answer questions 1–13.</span>
+</div>
+
+<div id="main">
+  <div id="ppane"></div>
+  <div id="divider"><div id="div-btn">↔</div></div>
+  <div id="qpane"></div>
+</div>
+
+<div id="bnav">
+  <div id="bnav-inner">
+    <div id="bnav-p1">
+      <span class="bnav-plabel" onclick="goPart(1)" id="bnav-lbl1">Passage 1</span>
+      <div id="bnav-pills"></div>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po2" onclick="goPart(2)">
+      <span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span>
+      <span class="bnav-pscore" id="pts2">0 of 13</span>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po3" onclick="goPart(3)">
+      <span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span>
+      <span class="bnav-pscore" id="pts3">0 of 14</span>
+    </div>
+    <div id="bnav-spacer"></div>
+    <button id="sub-btn" onclick="showResults()" title="Submit & Check Answers">✓</button>
+  </div>
+</div>
+
+<div id="res-overlay">
+  <div id="res-modal">
+    <div class="rm-hdr">
+      <div class="rm-title">Test Results</div>
+      <button class="rm-close" onclick="closeResults()">✕</button>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</div>
+
+<script>
+// ======================================================
+// PASSAGE CONTENT
+// ======================================================
+const PASSAGES = {
+
+1:`<div class="pass-title">Sorry – Who Are You?</div>
+<div class="pass-sub"><em>Prosopagnosia is a medical condition that stops people from recognising people's faces –<br>but how common is it and why does it happen?</em></div>
+<div class="pass-body">
+<p>It was Jacob Hodes' first day at college. He can still recall spending an enjoyable afternoon being shown around campus by a second-year student named Daniel Byrne, who happened to be from his home town. Jacob then spent the rest of the year ignoring him. "I never saw him again," he says. "Well, I'm sure I walked past him plenty of times, but I just didn't see him." This behaviour wasn't intentional. Jacob just couldn't recollect what his fellow student looked like. He had had the same trouble all his life. Friends and relatives would greet him and he would have no idea who they were.</p>
+<p>It wasn't until five years ago that it all made sense. That was when Hodes was diagnosed with prosopagnosia, a condition that means he is unable to recognise faces. According to researchers, he is far from alone. In fact the condition is not that uncommon, but until a few years ago only a few dozen cases had ever been described, and all of these had been caused by brain injury. Recently, though, researchers identified a second form of face blindness – developmental prosopagnosia, which is either present from birth or develops very early in life.</p>
+<p>In May, a team from Harvard University in the US and University College London (UCL) announced the results of a web survey of 1,600 people, suggesting that up to 2 per cent of people have some degree of face blindness. Then in August, Martina Gruter and colleagues at the Institute for Human Genetics in Munster, Germany, similarly reported that 2.5 per cent of 700 secondary school pupils they had tested had trouble recognising faces. The results of the survey took everyone by surprise.</p>
+<p>It seems that if you have never known what it is to recognise a face, you don't necessarily know that you are supposed to be able to. Prosopagnosics almost always know that they have trouble recognising people, but they often don't realise that other people have better recognition skills than they do, says Brad Duchaine, a researcher at UCL.</p>
+<p>Despite these issues, the majority of developmental prosopagnosics possess strategies that allow them to get around their difficulty – for instance, by recognising hair, clothing or a person's way of speaking. So, unless they see a familiar person out of context, with a new hairstyle or in different clothes, they can recognise people just fine. Even so, the discovery of developmental prosopagnosia has attracted attention from neuroscientists keen to discover what is different about the brain of face-blind people. This difference, they believe, could help solve the problem of how the brain deals with information in general: not just visual data. In other words, it may show whether the brain has specialised parts for specific tasks or is more of a general-purpose information processor.</p>
+<p>One issue, however, that will present challenges for researchers is that no two prosopagnosics are the same. Some have problems only with faces, while others have trouble with ordinary everyday objects and, so it turns out, animals which would normally be familiar as well. Some prosopagnosics can train themselves to recognise specific faces; others can't even recognise their own in a mirror. When some have been tested they could identify the emotion which was conveyed on another's face, even though the face itself seemed unfamiliar, while for other subjects this was an impossibility. Some cannot recognise the faces of old friends or fellow students but have no trouble telling whether a particular face from such groups would be attractive to most people. Because of this diversity, working out the cause of prosopagnosia will not be easy.</p>
+<p>In Martina Gruter's study, the prosopagnosics who agreed to have their parents and relatives tested reported at least one with the condition. Having looked at 38 cases in seven families, the German team believe they have good evidence that a single gene could be responsible. Duchaine also has some evidence that face blindness could be inherited but thinks other factors might be more significant. He refers to studies of babies born with a condition which means the eye's lens is not clear, and when it's the left one, being unable to see through this eye during the first two months of life is a major risk factor for prosopagnosia.</p>
+<p>Whatever the cause, what most prosopagnosics want to know is whether they can do anything to improve their face recognition skills. Joseph Degutis, a graduate student at the University of California, recently reported successfully training a severe developmental prosopagnosic to recognise faces during tests carried out in the laboratory. The subject also reported that recognising faces in everyday life became easier due to the training. Duchaine now plans to attempt to train sufferers to recognise the five people that they most need to know – maybe their immediate family, for example, and essential colleagues. Thomas Gruter, Martina Gruter's husband, who also works on her team, however, is not convinced it will work. "I don't know how you can have more training than you have already had," he says. "Humans already spend all day looking at faces." He also points out that cheating is a possibility during tests and provides an example. One person we studied said that when she was doing the face-recognition test, she memorised the distance between nose and upper lip. She wasn't the only one. So you can perform well in the test and not do so well in real life.</p>
+</div>`,
+
+2:`<div class="pass-title">Mammoth Kill</div>
+<div class="pass-sub">What led to the disappearance of the giant mammals? Kate Wong examines the theories</div>
+<div class="pass-body">
+<p>Although it's hard to imagine in this age of urban sprawl and automobiles, North America once belonged to huge, elephant-like mammoths, camels, bear-sized beavers and other giant beasts, collectively known as 'megafauna'. Some 11,000 years ago, however, these large-bodied mammals – about 70 species in all – disappeared. Their demise coincided roughly with the arrival of humans in this continent and dramatic climate change – factors that have inspired several theories about the die-off. Yet despite decades of scientific investigation, the exact cause remains a mystery. Now new findings offer support to one of these controversial hypotheses: that human hunting drove these huge 'megafauna' species to extinction.</p>
+<p>This belief resulted in the overkill model which emerged in the 1960s, when it was put forth by Paul S Martin of the University of Arizona. Since then, critics have charged that no archaeological remains exist to support the idea that the first Americans hunted to the extent necessary to cause these extinctions. But at the annual meeting of the Society of Vertebrate Paleontology in Mexico City in October 1999, specialist John Alroy of the University of California at Santa Barbara argued that in fact, hunting-driven extinction is not only plausible, it was unavoidable. He has determined, using a computer simulation, that even a very modest amount of hunting would have wiped out these animals.</p>
+<p>Assuming an initial human population of 100 people that grew no more than two per cent annually, Alroy determined that, if each band of, say, 50 people killed 15 to 20 large animals a year, humans could have eliminated the animal populations within 1,000 years. Large mammals in particular would have been vulnerable to the pressure because they have longer gestation periods than smaller mammals and their young require extended care.</p>
+<p>However, not everyone agrees with Alroy's assessment. For one thing, the results depend on population size estimates for the extinct animals – estimates that are not necessarily reliable. But a more specific criticism comes from mammal expert Ross DE Macphee of the American Museum of Natural History in New York City, who points out that the relevant archaeological record contains barely a dozen examples of stone points embedded in mammoth bones (and none, it should be noted, are known from other megafaunal remains) – hardly what one might expect if hunting drove these animals to extinction. Furthermore, some of these species had a vast range, covering the whole continent – the Jefferson's Ground Sloth, for example, lived as far north as the Yukon and as far south as Mexico – which would have made hunting them in numbers sufficient to cause their extinction rather unlikely, he says.</p>
+<p>Macphee agrees that humans most likely brought about these extinctions (as well as others around the world that coincided with human arrival), but not directly. Rather than through hunting, he suggests that people may have introduced a deadly disease, perhaps through their dogs or accompanying vermin, which then spread wildly among the native species because of their low resistance to the new introductions. Repeated outbreaks of a deadly disease could thus quickly drive them to the point of no return. So far, Macphee does not have empirical evidence for this theory, and it will not be easy to come by: such disease would kill far too quickly to leave its signature on the bones themselves. But he hopes that analyses of tissue and DNA from the most recent animal remains will eventually reveal the microbes responsible.</p>
+<p>The third explanation for what brought on this North American extinction does not involve human beings. Instead, its proponents blame the loss on the climate. The Pleistocene epoch in question witnessed considerable climate instability, explains Russell W Graham of the Denver Museum of Nature and Science. As a result, their regular habitats disappeared, and species that had once formed communities split apart. For some animals, this brought opportunity. For much of the megafauna, however, the increasingly uniform terrain left them with shrinking geographical ranges – a death sentence for large animals, which need correspondingly large ranges. Although these creatures managed to maintain viable populations through most of the Pleistocene period, the final major climate fluctuation pushed them over the edge, Graham says.</p>
+<p>For his part, Alroy is still convinced that human hunters were the destroyers of the giant animals. The overkill model explains everything the disease and climate scenarios explain, he asserts, and in addition makes accurate predictions about which species would eventually become extinct.</p>
+</div>`,
+
+3:`<div class="pass-title">Keeping the Fun in Funfairs</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>Fun is becoming a tricky issue for ride designers. In order to increase excitement, they have been ramping up the accelerations to create the most dizzying forces possible. But getting it right is far from easy. Err on the side of caution and people won't bother with a second ride. Go too far, however, and they may not be able to. Experts realise we are now at the limits of how much acceleration a human body can take, and designers are finding it hard to think up ways of keeping the public coming back for more. The problem is that true innovation has been lacking for a while, and fairground rides have become more about survival than actual enjoyment. So if our thrill-seeking bodies can rally take no more, what's going to keep dragging us back to amusement parks? Creating something new and exciting, yet safe, is going to take some careful thought.</p>
+<p><span class="para-letter">B</span>When the Disney Corporation asked German designer Walter Stengel to design a giant loop ride for them in the 1970s, he went to NASA, the aeronautics and space foundation, to discover the effects of sustained acceleration on the pilots. NASA's research suggests that the maximum level we can endure is 9 g – g being the standard unit of acceleration due to gravity. Go much beyond that and pilots pass out. Go further still and they suffer serious internal damage. So Stengel decided that the maximum vertical acceleration for the public should be 6, and then only for a second or so. What's more, he put firm restrictions on the rate at which acceleration can increase – you'll never go down a 45-degree ramp into a tight circular loop, for instance.</p>
+<p><span class="para-letter">C</span>But stricter safety limits only intensify the need to search for novel ways to thrill customers. Part of the problem is that no matter how exciting an attraction is, after a few rides the passengers will have some idea of what to expect. The next stage in designing rides, however, could throw predictability out of the window. This step has already been taken in the most recent waltzer or tea-cup rides. Ride a waltzer and you sit in a car that spins on its own axis. The car is on a huge platform that also rotates. In the past you could take comfort from the fact that the spin was tightly controlled by gears that turned your car at a rate determined by the rotation speed of the whole ride. But the latest generation of waltzer cars spin freely, at a rate determined by the weight and position of the people in them. So you never have the same experience twice. "People seem to like these 'chaotic rides'," says Stengel.</p>
+<p><span class="para-letter">D</span>Although seemingly a passport to endless thrills, chaos does have one rather obvious drawback – it's unpredictable. Despite complex calculations, designers can never be completely sure that something odd won't happen, especially since freely turning systems occasionally hit a resonance frequency. For example, if pushed at a particular frequency, a child on a swing would go over the top of the swing's frame. Similarly, if you drive a revolving waltzer car at its resonance frequency it could speed up uncontrollably. This could be very hazardous, according to Stengel. If a ride is subjected to unforeseen stresses, no one can guarantee that it will be able to cope.</p>
+<p><span class="para-letter">E</span>No one even knows what the safe limits of rotational force are, let alone its effect on the human body. Stengel has worked with the German Air Force, rotating volunteers head over heels while also making them cartwheel or pirouette like a ballet dancer. It emerged that if the pilots were turned on all three axes simultaneously, they became so nauseous they almost blacked out, and when they got off they couldn't walk. But what Stengel found particularly puzzling was that they also developed headaches and other problems about two days later. Since these effects aren't understood, he tries to limit how people on his rides are rotated. "We want to provide fun, not pain."</p>
+<p><span class="para-letter">F</span>With that goal in mind, Stengel feels that flinging people around in ever more chaotic machines is no longer the way forward. He believes that the sequence of accelerations, not their size, is what counts, and that the way to make rides more fun is to put people through a carefully designed succession of relatively small accelerations. Other experts in this field agree, and it seems likely that designers could formulate profiles even for existing attractions that would lead to higher amusement value. Recent experiments testing the tolerances of Dutch military pilots on a range of accelerations have shown that tumbling around in machines doesn't have to be unpleasant. When the force is kept low, the subjects actually enjoy the experience.</p>
+<p><span class="para-letter">G</span>The fun seems to come from the unforeseen, particularly when an effect called the Coriolis illusion comes into play. This is an agreeable tumbling feeling which occurs, for example, when the head is suddenly tilted while the subject is spinning with eyes closed. It appears that a roll which includes, for instance, an unexpected change of acceleration from a small negative g – a feeling of weightlessness – to a small positive – a slight crushing sensation – has an extraordinary effect on people. If the theories of Stengel and other experts really do work, fairground fun might one day be measured in smiles, not screams.</p>
+</div>`
+
+};
+
+// ======================================================
+// ANSWER KEY
+// ======================================================
+const AK = {
+  // Passage 1: T/F/NG
+  1:'f', 2:'t', 3:'ngv', 4:'t', 5:'f', 6:'t', 7:'ngv',
+  // Passage 1: Note completion (one word)
+  8:'animals', 9:'emotion', 10:'gene', 11:'left', 12:'laboratory', 13:'cheating',
+  // Passage 2: Summary completion (max two words)
+  14:'north america', 15:'overkill model', 16:'hunting', 17:'deadly disease',
+  18:'empirical evidence', 19:'climate instability', 20:'communities',
+  // Passage 2: Matching people
+  21:'B', 22:'C', 23:'B', 24:'A', 25:'B', 26:'C',
+  // Passage 3: Paragraph headings
+  27:'iv', 28:'viii', 29:'ii', 30:'iii', 31:'i', 32:'vi',
+  // Passage 3: Sentence completion
+  33:'weight position', 34:'resonance frequency', 35:'three axes', 36:'headaches', 37:'coriolis illusion',
+  // Passage 3: Y/N/NG
+  38:'n', 39:'ngv', 40:'y'
+};
+
+// ======================================================
+// STATE
+// ======================================================
+let curPart = 1;
+let ans = {};
+const pRanges = {1:[1,13], 2:[14,26], 3:[27,40]};
+const pbarDescs = {
+  1:'Read the text and answer questions 1–13.',
+  2:'Read the text and answer questions 14–26.',
+  3:'Read the text and answer questions 27–40.'
+};
+
+// ======================================================
+// HELPER FUNCTIONS
+// ======================================================
+function sv(n){ return ans[n] || ''; }
+
+function tfnBlock(n, text){
+  const v = sv(n);
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      <label class="tfn-opt"><input type="radio" name="r${n}" value="true"  ${v==='true' ?'checked':''} onchange="setAns(${n},this.value)"><span>TRUE</span></label>
+      <label class="tfn-opt"><input type="radio" name="r${n}" value="false" ${v==='false'?'checked':''} onchange="setAns(${n},this.value)"><span>FALSE</span></label>
+      <label class="tfn-opt"><input type="radio" name="r${n}" value="not given" ${v==='not given'?'checked':''} onchange="setAns(${n},this.value)"><span>NOT GIVEN</span></label>
+    </div>
+  </div>`;
+}
+
+function ynnBlock(n, text){
+  const v = sv(n);
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      <label class="tfn-opt"><input type="radio" name="r${n}" value="yes" ${v==='yes'?'checked':''} onchange="setAns(${n},this.value)"><span>YES</span></label>
+      <label class="tfn-opt"><input type="radio" name="r${n}" value="no"  ${v==='no' ?'checked':''} onchange="setAns(${n},this.value)"><span>NO</span></label>
+      <label class="tfn-opt"><input type="radio" name="r${n}" value="not given" ${v==='not given'?'checked':''} onchange="setAns(${n},this.value)"><span>NOT GIVEN</span></label>
+    </div>
+  </div>`;
+}
+
+function fillBox(n, w=90){
+  const v = sv(n);
+  return `<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input id="fi${n}" style="width:${w}px" value="${v}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>`;
+}
+
+function headingRow(n, para, opts){
+  const v = sv(n);
+  return `<div class="ph-row" id="qi${n}">
+    <span class="ph-no">${n}</span>
+    <span class="ph-para-label">Paragraph ${para}</span>
+    <select class="qsel" onchange="setAns(${n},this.value)">
+      <option value="">– select –</option>
+      ${opts.map(o=>`<option value="${o.v}" ${v===o.v?'selected':''}>${o.v} &nbsp;&nbsp; ${o.t}</option>`).join('')}
+    </select>
+  </div>`;
+}
+
+function matchRow(n, text, opts){
+  const v = sv(n);
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div style="padding-left:28px;margin-top:5px">
+      <select class="qsel" onchange="setAns(${n},this.value)">
+        <option value="">– select –</option>
+        ${opts.map(o=>`<option value="${o.v}" ${v===o.v?'selected':''}>${o.v} – ${o.t}</option>`).join('')}
+      </select>
+    </div>
+  </div>`;
+}
+
+// ======================================================
+// RENDER QUESTIONS
+// ======================================================
+function renderQ1(){
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 1–7<br>Do the following statements agree with the information given in Reading Passage 1?<br>In boxes 1–7 on your answer sheet, write<br><br>
+    <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+    <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+    <strong>NOT GIVEN</strong> &nbsp; if there is no information on this</div>
+    ${tfnBlock(1,'Before attending college, Jacob was capable of recognising people he knew well.')}
+    ${tfnBlock(2,'Researchers believe that prosopagnosia may be a growing problem.')}
+    ${tfnBlock(3,'It is harder to identify developmental prosopagnosia in babies than in young children.')}
+    ${tfnBlock(4,'A German study seems to support the Harvard and UCL research findings.')}
+    ${tfnBlock(5,'In general, prosopagnosics are aware that other people can recognise faces more easily than they can.')}
+    ${tfnBlock(6,'In most cases, prosopagnosics have developed ways to deal with their problem.')}
+    ${tfnBlock(7,'The study of prosopagnosia may help neuroscientists to treat different kinds of brain injury.')}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 8–13<br>Complete the notes below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>Write your answers in boxes 8–13 on your answer sheet.</div>
+    <div class="notes-wrap">
+      <div class="notes-head">The challenges for prosopagnosia researchers</div>
+      <div class="notes-sec-title">Differences in prosopagnosics</div>
+      <div style="font-size:13px;line-height:1.8;margin-bottom:7px">As well as being unable to recognise facial features, prosopagnosics may also have problems recognising:</div>
+      <div class="notes-li">commonly seen ${fillBox(8)} and objects.</div>
+      <div class="notes-li">The ${fillBox(9)} on someone else's face.</div>
+      <div style="font-size:13px;margin:8px 0 10px;padding-left:12px">Some prosopagnosics can recognise that people are regarded as attractive by others.</div>
+      <div class="notes-sec-title">Causes of prosopagnosia</div>
+      <div style="font-size:13px;margin-bottom:6px">Prosopagnosia may be caused by:</div>
+      <div class="notes-li">just one ${fillBox(10)} according to Martina Gruter</div>
+      <div class="notes-li">a defect in the ${fillBox(11)} eye according to Brad Duchaine</div>
+      <div class="notes-sec-title">Treatment for prosopagnosia</div>
+      <div style="font-size:13px;line-height:1.8;margin-bottom:7px">Joseph Degutis' patient proved he had been successfully trained to recognise faces inside the ${fillBox(12,105)} and in the outside world.</div>
+      <div style="font-size:13px;line-height:1.8;margin-bottom:7px">Duchaine's training may allow prosopagnosics to recognise faces belonging to family and workmates.</div>
+      <div style="font-size:13px;line-height:1.8">Thomas Gruter doubts that training will work and mentions that ${fillBox(13)} by some subjects can affect research results.</div>
+    </div>
+  </div>`;
+}
+
+function renderQ2(){
+  const PEOPLE = [
+    {v:'A', t:'John Alroy'},
+    {v:'B', t:'Ross DE Macphee'},
+    {v:'C', t:'Russell W Graham'}
+  ];
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 14–20<br>Complete the summary below.<br>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.<br>Write your answers in boxes 14–20 on your answer sheet.</div>
+    <div class="sum-body">
+      <div class="sum-title">Theories about the extinction of megafauna</div>
+      <div class="sum-text">
+        Three theories have been put forward to explain the disappearance of the different species of large mammals that inhabited ${fillBox(14,120)} 11,000 years ago. The ${fillBox(15,125)} proposed around fifty years ago by Paul S Martin, blames ${fillBox(16,88)} by people for mass extinction. Computer calculations seem to support this explanation, but critics question the reliability of the figures they are based on.<br><br>
+        The second theory suggests that humans introduced a ${fillBox(17,118)} which wiped out the large mammals. However, so far this theory also lacks any ${fillBox(18,145)}.<br><br>
+        The final theory suggests that this period experienced significant ${fillBox(19,152)} which eventually led to the loss of habitat and to the division of the ${fillBox(20,108)} that some of the large mammals had organised.
+      </div>
+    </div>
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 21–26<br>Look at the following statements and the list of people below.<br>Match each statement with the correct person, <strong>A, B</strong> or <strong>C</strong>.<br>Write the correct letter in boxes 21–26 on your answer sheet.<br><em>NB You may use any letter more than once.</em></div>
+    <div class="abox">
+      <div class="abox-title">List of People</div>
+      <div class="abox-body">
+        ${PEOPLE.map(p=>`<div class="arow"><span class="arl">${p.v}</span><span>${p.t}</span></div>`).join('')}
+      </div>
+    </div>
+    ${matchRow(21,'Too little evidence exists to support the hunting theory.',PEOPLE)}
+    ${matchRow(22,'The bigger the animal, the bigger the territory it requires for survival.',PEOPLE)}
+    ${matchRow(23,'Globally, humans have been indirectly responsible for the elimination of many species.',PEOPLE)}
+    ${matchRow(24,'Population estimates can be used to understand how large mammals become extinct.',PEOPLE)}
+    ${matchRow(25,'Scientific examination of fossil remains may provide some proof for one of the theories.',PEOPLE)}
+    ${matchRow(26,'Environmental changes negatively affected the social groupings of some large species.',PEOPLE)}
+  </div>`;
+}
+
+function renderQ3(){
+  const HOPTS = [
+    {v:'i',    t:'Less is more'},
+    {v:'ii',   t:"Research can't guarantee safety"},
+    {v:'iii',  t:'Unexplained symptoms'},
+    {v:'iv',   t:'Setting the limits of acceleration'},
+    {v:'v',    t:'The irresistible appeal of speed'},
+    {v:'vi',   t:'Gentle surprises'},
+    {v:'vii',  t:'A difficult task'},
+    {v:'viii', t:'A different ride every time'}
+  ];
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 27–32<br>Reading Passage 3 has seven paragraphs, <strong>A–G</strong>.<br>Choose the correct heading for paragraphs <strong>B–G</strong> from the list of headings below.<br>Write the correct number, <strong>i–viii</strong>, in boxes 27–32 on your answer sheet.</div>
+    <div class="hbox">
+      <div class="hbox-title">List of Headings</div>
+      <div class="hbox-body">
+        ${HOPTS.map(o=>`<div class="hrow"><span class="hrn">${o.v}</span><span>${o.t}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="ex-box"><strong>Example:</strong> &nbsp;&nbsp; Paragraph A &nbsp;&rarr;&nbsp; <strong>vii</strong></div>
+    ${headingRow(27,'B',HOPTS)}
+    ${headingRow(28,'C',HOPTS)}
+    ${headingRow(29,'D',HOPTS)}
+    ${headingRow(30,'E',HOPTS)}
+    ${headingRow(31,'F',HOPTS)}
+    ${headingRow(32,'G',HOPTS)}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 33–37<br>Complete the sentences below.<br>Choose <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> from the passage for each answer.<br>Write your answers in boxes 33–37 on your answer sheet.</div>
+    <div class="qitem" id="qi33">
+      <div class="qrow"><span class="qno">33</span><span>Some attractions, such as the new type of waltzer, depend on both the ${fillBox(33,158)} of their passengers in order to create a variety of ride experiences. <em style="color:#999;font-size:11px">(two words)</em></span></div>
+    </div>
+    <div class="qitem" id="qi34">
+      <div class="qrow"><span class="qno">34</span><span>Designers need to be aware that a "chaotic" ride could accelerate at a violent rate if it reaches its ${fillBox(34,165)}.</span></div>
+    </div>
+    <div class="qitem" id="qi35">
+      <div class="qrow"><span class="qno">35</span><span>Research has shown that people will begin to feel ill if they are subjected to movement on all ${fillBox(35,100)} at the same time.</span></div>
+    </div>
+    <div class="qitem" id="qi36">
+      <div class="qrow"><span class="qno">36</span><span>Volunteers in Stengel's rotation tests suffered delayed reactions such as ${fillBox(36,105)}.</span></div>
+    </div>
+    <div class="qitem" id="qi37">
+      <div class="qrow"><span class="qno">37</span><span>A phenomenon known as the ${fillBox(37,148)} produced a pleasurable sensation in test subjects.</span></div>
+    </div>
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 38–40<br>Do the following statements agree with the claims of the writer of Reading Passage 3?<br>In boxes 38–40 on your answer sheet, write<br><br>
+    <strong>YES</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the claims of the writer<br>
+    <strong>NO</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if the statement contradicts the claims of the writer<br>
+    <strong>NOT GIVEN</strong> &nbsp; if it is impossible to say what the writer thinks about this</div>
+    ${ynnBlock(38,'There is still a lot to be learnt about the rates of acceleration which people can withstand.')}
+    ${ynnBlock(39,'Children enjoy funfairs more than adults.')}
+    ${ynnBlock(40,'Current rides could probably be adapted to become more enjoyable.')}
+  </div>`;
+}
+
+function renderQ(p){
+  if(p===1) return renderQ1();
+  if(p===2) return renderQ2();
+  return renderQ3();
+}
+
+// ======================================================
+// NAVIGATION
+// ======================================================
+function goPart(p){
+  if(p<1||p>3) return;
+  curPart = p;
+  document.getElementById('pbar-title').textContent = 'Passage '+p;
+  document.getElementById('pbar-desc').textContent = '\u00a0\u00a0' + pbarDescs[p];
+  document.getElementById('ppane').innerHTML = PASSAGES[p];
+  document.getElementById('qpane').innerHTML = renderQ(p);
+  renderPills();
+  document.getElementById('ppane').scrollTop = 0;
+  document.getElementById('qpane').scrollTop = 0;
+  applyFontSizes();
+}
+
+function setAns(n, v){
+  ans[n] = v.trim();
+  renderPills();
+}
+
+function countAns(p){
+  const [ps,pe] = pRanges[p];
+  let c = 0;
+  for(let i=ps;i<=pe;i++) if(ans[i]&&ans[i].trim()!=='') c++;
+  return c;
+}
+
+function renderPills(){
+  const [s,e] = pRanges[curPart];
+  const c2 = countAns(2), c3 = countAns(3);
+  const n2 = pRanges[2][1]-pRanges[2][0]+1;
+  const n3 = pRanges[3][1]-pRanges[3][0]+1;
+
+  if(curPart===1){
+    let h='';
+    for(let i=s;i<=e;i++){
+      const a = ans[i]&&ans[i]!=='';
+      h += `<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;
+    }
+    document.getElementById('bnav-pills').innerHTML = h;
+    document.getElementById('bnav-lbl1').style.color = '#222';
+    document.getElementById('bnav-po2').innerHTML = `<span class="bnav-plabel2" id="bnav-lbl2" style="color:#666">Passage 2</span><span class="bnav-pscore" id="pts2">${c2} of ${n2}</span>`;
+    document.getElementById('bnav-po3').innerHTML = `<span class="bnav-plabel2" id="bnav-lbl3" style="color:#666">Passage 3</span><span class="bnav-pscore" id="pts3">${c3} of ${n3}</span>`;
+  } else if(curPart===2){
+    document.getElementById('bnav-pills').innerHTML = '';
+    document.getElementById('bnav-lbl1').style.color = '#666';
+    let h='';
+    for(let i=s;i<=e;i++){
+      const a = ans[i]&&ans[i]!=='';
+      h += `<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;
+    }
+    document.getElementById('bnav-po2').innerHTML = `<span class="bnav-plabel2" id="bnav-lbl2" style="color:#222;font-weight:700">Passage 2</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+    document.getElementById('bnav-po3').innerHTML = `<span class="bnav-plabel2" id="bnav-lbl3" style="color:#666">Passage 3</span><span class="bnav-pscore" id="pts3">${c3} of ${n3}</span>`;
+  } else {
+    document.getElementById('bnav-pills').innerHTML = '';
+    document.getElementById('bnav-lbl1').style.color = '#666';
+    document.getElementById('bnav-po2').innerHTML = `<span class="bnav-plabel2" id="bnav-lbl2" style="color:#666">Passage 2</span><span class="bnav-pscore" id="pts2">${c2} of ${n2}</span>`;
+    let h='';
+    for(let i=s;i<=e;i++){
+      const a = ans[i]&&ans[i]!=='';
+      h += `<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;
+    }
+    document.getElementById('bnav-po3').innerHTML = `<span class="bnav-plabel2" id="bnav-lbl3" style="color:#222;font-weight:700">Passage 3</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+  }
+}
+
+function scrollToQ(n){
+  const el = document.getElementById('qi'+n);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+// ======================================================
+// HIGHLIGHT
+// ======================================================
+const hlTip = document.getElementById('hl-tip');
+let hlRange = null;
+function isInPane(node){
+  const pp=document.getElementById('ppane');
+  const qp=document.getElementById('qpane');
+  return pp.contains(node)||qp.contains(node);
+}
+document.addEventListener('mouseup', e=>{
+  if(e.target===hlTip) return;
+  const sel = window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hlTip.style.display='none';return;}
+  const range = sel.getRangeAt(0);
+  if(!isInPane(range.commonAncestorContainer)){hlTip.style.display='none';return;}
+  hlRange = range.cloneRange();
+  const r = range.getBoundingClientRect();
+  hlTip.style.left = (r.left+r.width/2-38)+'px';
+  hlTip.style.top  = (r.top+window.scrollY-34)+'px';
+  hlTip.style.display = 'block';
+});
+document.addEventListener('mousedown', e=>{if(e.target!==hlTip) hlTip.style.display='none';});
+hlTip.addEventListener('click', ()=>{
+  if(!hlRange) return;
+  const sp = document.createElement('span');
+  sp.className='hl';
+  sp.onclick = function(){this.outerHTML=this.innerHTML;};
+  sp.title = 'Click to remove highlight';
+  try{ hlRange.surroundContents(sp); }
+  catch(ex){ const f=hlRange.extractContents(); sp.appendChild(f); hlRange.insertNode(sp); }
+  hlTip.style.display='none';
+  window.getSelection().removeAllRanges();
+});
+
+// ======================================================
+// RESIZABLE DIVIDER
+// ======================================================
+let drag=false, dStartX, dStartW;
+const divEl = document.getElementById('divider');
+const ppEl  = document.getElementById('ppane');
+divEl.addEventListener('mousedown', e=>{
+  drag=true; dStartX=e.clientX; dStartW=ppEl.offsetWidth;
+  document.body.style.cursor='col-resize';
+  document.body.style.userSelect='none';
+});
+document.addEventListener('mousemove', e=>{
+  if(!drag) return;
+  const tot = document.getElementById('main').offsetWidth-10;
+  ppEl.style.width = Math.max(240,Math.min(tot-240, dStartW+(e.clientX-dStartX)))+'px';
+});
+document.addEventListener('mouseup', ()=>{
+  drag=false;
+  document.body.style.cursor='';
+  document.body.style.userSelect='';
+});
+
+// ======================================================
+// RESULTS & SCORING
+// ======================================================
+function normalizeAns(v){
+  const s = v.trim().toLowerCase();
+  if(s==='true')  return 't';
+  if(s==='false') return 'f';
+  if(s==='yes')   return 'y';
+  if(s==='no')    return 'n';
+  if(s==='not given'||s==='not-given'||s==='ng') return 'ngv';
+  // Normalize commas and multiple spaces → single space
+  return s.replace(/[,]+/g,' ').replace(/\s+/g,' ').trim();
+}
+
+function isCorrect(n){
+  return normalizeAns(ans[n]||'') === normalizeAns(AK[n].toString());
+}
+
+function displayUA(v){
+  const s = (v||'').trim();
+  if(!s) return '—';
+  if(s==='true')      return 'TRUE';
+  if(s==='false')     return 'FALSE';
+  if(s==='yes')       return 'YES';
+  if(s==='no')        return 'NO';
+  if(s==='not given') return 'NOT GIVEN';
+  return s;
+}
+
+function displayAK(n){
+  const v = AK[n].toString();
+  if(v==='t')   return 'TRUE';
+  if(v==='f')   return 'FALSE';
+  if(v==='ngv') return 'NOT GIVEN';
+  if(v==='y')   return 'YES';
+  if(v==='n')   return 'NO';
+  // Title-case for text answers
+  return v.replace(/\b\w/g, c=>c.toUpperCase());
+}
+
+function showResults(){
+  const partNames = {
+    1: 'Passage 1 – Sorry, Who Are You? (Q1–13)',
+    2: 'Passage 2 – Mammoth Kill (Q14–26)',
+    3: 'Passage 3 – Keeping the Fun in Funfairs (Q27–40)'
+  };
+  let total=0, html='';
+  for(let p=1;p<=3;p++){
+    const [s,e] = pRanges[p];
+    let pc=0, rows='';
+    for(let i=s;i<=e;i++){
+      const ok = isCorrect(i);
+      if(ok){pc++;total++;}
+      rows += `<tr class="${ok?'rr-ok':'rr-no'}">
+        <td><strong>${i}</strong></td>
+        <td>${displayUA(ans[i])}</td>
+        <td class="mc">${displayAK(i)}</td>
+        <td class="${ok?'mc':'mw'}">${ok?'✓':'✗'}</td>
+      </tr>`;
+    }
+    const tot2 = e-s+1;
+    const pct  = Math.round(pc/tot2*100);
+    const bc   = pct>=70?'good':(pct>=50?'ok':'bad');
+    html += `<div class="rm-part">
+      <div class="rm-ph">${partNames[p]}<span class="rm-badge ${bc}">${pc}/${tot2} (${pct}%)</span></div>
+      <table class="rm-tbl"><thead><tr><th>Q</th><th>Your Answer</th><th>Correct Answer</th><th></th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>`;
+  }
+  const pct  = Math.round(total/40*100);
+  const band = total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':
+               total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':
+               total>=15?'5.0':total>=13?'4.5':'4.0';
+  html += `<div class="total-strip">
+    <span class="ts-lbl">Total Score</span>
+    <div>
+      <div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div>
+      <div class="ts-band">Estimated Band Score: <strong>${band}</strong></div>
+    </div>
+  </div>`;
+  document.getElementById('res-body').innerHTML = html;
+  document.getElementById('res-overlay').style.display = 'flex';
+}
+
+function closeResults(){
+  document.getElementById('res-overlay').style.display = 'none';
+}
+
+// ======================================================
+// FONT SIZE
+// ======================================================
+let fsPass=14, fsQ=13;
+const FS_MIN=10, FS_MAX=22;
+
+function changeFontSize(which, delta){
+  if(which==='pass'){
+    fsPass = Math.max(FS_MIN, Math.min(FS_MAX, fsPass+delta));
+    document.getElementById('fsz-pass-val').textContent = fsPass+'px';
+  } else {
+    fsQ = Math.max(FS_MIN, Math.min(FS_MAX, fsQ+delta));
+    document.getElementById('fsz-q-val').textContent = fsQ+'px';
+  }
+  applyFontSizes();
+}
+
+function applyFontSizes(){
+  const pp = document.getElementById('ppane');
+  if(pp) pp.querySelectorAll('p').forEach(el=>el.style.fontSize=fsPass+'px');
+  const qp = document.getElementById('qpane');
+  if(qp) qp.style.fontSize = fsQ+'px';
+}
+
+function toggleMenu(){
+  document.getElementById('menu-dropdown').classList.toggle('open');
+}
+document.addEventListener('click', e=>{
+  const w = document.getElementById('menu-wrap');
+  if(w&&!w.contains(e.target)) document.getElementById('menu-dropdown').classList.remove('open');
+});
+
+// ======================================================
+// INIT
+// ======================================================
+goPart(1);
+</script>
+</body>
+</html>

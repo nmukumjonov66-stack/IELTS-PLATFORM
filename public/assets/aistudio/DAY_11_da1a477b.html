@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Day 21</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#222}
+#hdr{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1.5px solid #d0d0d0;background:#fff;flex-shrink:0}
+#hdr-left{display:flex;align-items:center;gap:14px}
+.ielts-badge{background:#c41230;color:#fff;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:19px;padding:3px 10px 4px;letter-spacing:0.5px;border-radius:2px;user-select:none;line-height:1.3}
+#tg-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222;font-size:13px;font-weight:600;font-family:Arial,sans-serif;background:#fff;border:1.5px solid #d0d0d0;border-radius:22px;padding:5px 14px 5px 6px;transition:border-color .15s,box-shadow .15s}
+#tg-link:hover{border-color:#0088cc;box-shadow:0 0 0 2px rgba(0,136,204,.12);color:#0088cc}
+#tg-link .tg-circle{width:28px;height:28px;border-radius:50%;background:linear-gradient(to bottom,#2aabee,#229ed9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tg-link .tg-circle svg{width:16px;height:16px}
+#hdr-right{display:flex;align-items:center;gap:14px}
+#menu-wrap{position:relative}
+#menu-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:4px;border-radius:4px}
+#menu-btn:hover{background:#f0f0f0}
+#menu-btn span{display:block;width:20px;height:2px;background:#444;border-radius:2px}
+#menu-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #d0d0d0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:12px 16px;min-width:180px;z-index:1000;display:none}
+#menu-dropdown.open{display:block}
+#menu-dropdown .md-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+#menu-dropdown .md-row{display:flex;align-items:center;gap:8px}
+#menu-dropdown .md-lbl{font-size:13px;color:#333;min-width:60px}
+.fsz-btn{width:30px;height:30px;border:1px solid #ccc;background:#f8f8f8;border-radius:4px;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#333;flex-shrink:0}
+.fsz-btn:hover{background:#eee;border-color:#999}
+#pbar{background:#f5f5f5;border-bottom:1px solid #d5d5d5;padding:7px 18px;font-size:13px;flex-shrink:0;color:#222;line-height:1.4}
+#pbar-title{font-weight:700}
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+#ppane{width:50%;overflow-y:auto;padding:22px 26px;background:#fff;user-select:text;flex-shrink:0}
+#ppane::-webkit-scrollbar{width:6px}
+#ppane::-webkit-scrollbar-track{background:#f2f2f2}
+#ppane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+#divider{width:10px;background:#e8e8e8;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
+#div-btn{width:26px;height:26px;background:#888;border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:absolute;line-height:1}
+#div-btn:hover{background:#666}
+#qpane{flex:1;overflow-y:auto;padding:16px 20px;background:#fff;min-width:0;user-select:text}
+#qpane::-webkit-scrollbar{width:6px}
+#qpane::-webkit-scrollbar-track{background:#f2f2f2}
+#qpane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+.pass-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:3px}
+.pass-sub{font-size:12.5px;font-style:italic;text-align:center;margin-bottom:14px;color:#333}
+.pass-body p{font-size:14px;line-height:1.65;margin-bottom:13px;color:#111;text-align:left}
+.para-letter{font-weight:700;margin-right:6px;color:#111}
+.hl{background:#FFE066;border-radius:1px}
+#hl-tip{position:fixed;display:none;background:#111;color:#fff;padding:5px 13px;border-radius:18px;font-size:12px;cursor:pointer;z-index:9999;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#hl-tip:hover{background:#333}
+.qs{font-size:13px;color:#222;margin-bottom:16px}
+.qs-instr{margin-bottom:10px;line-height:1.55;font-size:13px}
+.qs-instr strong{font-weight:700}
+.qs-instr em{font-style:italic}
+.qitem{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #efefef}
+.qitem:last-child{border-bottom:none}
+.qrow{display:flex;gap:6px;font-size:13px;line-height:1.5;margin-bottom:6px}
+.qno{font-weight:700;min-width:20px;flex-shrink:0}
+.tfn-opts{display:flex;flex-direction:column;gap:5px;padding-left:26px}
+.tfn-opt{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#222}
+.tfn-opt input[type=radio]{cursor:pointer;width:15px;height:15px;flex-shrink:0}
+.notes-wrap{border:1px solid #bbb;background:#fafafa;padding:12px 14px;margin-top:4px}
+.notes-head{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.notes-sec-title{font-weight:700;font-size:13px;margin:8px 0 5px}
+.notes-li{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:13px;line-height:1.7;margin-bottom:5px;padding-left:10px}
+.notes-li::before{content:"–";margin-right:5px;flex-shrink:0;color:#666}
+.fill-field{display:inline-flex;align-items:center;border:1px solid #888;border-radius:2px;padding:1px 5px;background:#fff;vertical-align:middle}
+.fill-field .fqn{font-size:11px;font-weight:700;color:#555;margin-right:3px;flex-shrink:0}
+.fill-field input{border:none;outline:none;font-size:13px;font-family:Arial,sans-serif;width:110px;background:transparent;color:#111}
+.hbox{border:1px solid #aaa;margin-bottom:12px}
+.hbox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.hbox-body{padding:8px 12px}
+.hrow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.hrn{font-weight:700;min-width:24px;flex-shrink:0}
+.abox{border:1px solid #aaa;margin-bottom:12px}
+.abox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.abox-body{padding:8px 12px}
+.arow{display:flex;gap:8px;font-size:13px;margin-bottom:5px}
+.arl{font-weight:700;min-width:20px;flex-shrink:0}
+.ph-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:13px}
+.ph-no{font-weight:700;min-width:24px;flex-shrink:0}
+.ph-label{font-size:13px;color:#333;flex:1}
+.qsel{border:1px solid #888;border-radius:2px;padding:3px 6px;font-size:12.5px;font-family:Arial,sans-serif;background:#fff;cursor:pointer;outline:none;color:#111}
+.qsel:focus{border-color:#444}
+.sum-body{padding:6px 0}
+.sum-title{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.sum-text{font-size:13px;line-height:2.3}
+.kelman-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.kelman-tbl td{border:1px solid #bbb;padding:7px 10px;vertical-align:top}
+.kelman-tbl td:first-child{font-weight:700;width:150px;background:#f5f5f5}
+.kelman-tbl ul{list-style:none;padding:0;margin:0}
+.kelman-tbl ul li{margin-bottom:4px;padding-left:12px;position:relative}
+.kelman-tbl ul li::before{content:"–";position:absolute;left:0;color:#666}
+#bnav{background:#f0f0f0;border-top:1px solid #ccc;flex-shrink:0;padding:0;min-height:44px;display:flex;align-items:stretch}
+#bnav-inner{display:flex;align-items:center;width:100%;padding:0 10px;gap:0;min-height:44px}
+#bnav-p1{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bnav-plabel{font-size:13px;font-weight:700;color:#222;white-space:nowrap;cursor:pointer}
+.bnav-plabel:hover{text-decoration:underline}
+#bnav-pills{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}
+.qpill{min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#444;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none;background:transparent}
+.qpill:hover{border-color:#999;background:#e6e6e6}
+.qpill.ans{color:#222;font-weight:600}
+.bnav-sep{width:1px;background:#ccc;height:24px;margin:0 12px;flex-shrink:0}
+.bnav-pother{display:flex;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;padding:0 4px}
+.bnav-pother:hover .bnav-plabel2{text-decoration:underline}
+.bnav-plabel2{font-size:13px;font-weight:700;color:#666}
+.bnav-pother.active .bnav-plabel2{color:#222}
+.bnav-pscore{font-size:12px;color:#666}
+#bnav-spacer{flex:1}
+#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
+#sub-btn:hover{background:#d0d0d0;color:#111}
+#res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
+#res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#res-modal::-webkit-scrollbar{width:6px}
+#res-modal::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.rm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rm-title{font-size:18px;font-weight:700}
+.rm-close{background:none;border:none;font-size:24px;cursor:pointer;color:#666;line-height:1;padding:0}
+.rm-close:hover{color:#000}
+.rm-part{margin-bottom:20px;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.rm-ph{background:#f2f2f2;padding:8px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.rm-badge{font-size:12px;color:#fff;padding:2px 11px;border-radius:10px;font-weight:700}
+.rm-badge.good{background:#2e7d32}.rm-badge.ok{background:#e65100}.rm-badge.bad{background:#c41230}
+.rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rm-tbl th{background:#f8f8f8;padding:5px 10px;text-align:left;font-weight:700;border-bottom:1px solid #ddd;color:#333}
+.rm-tbl td{padding:5px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.rm-tbl tr:last-child td{border-bottom:none}
+tr.rr-ok{background:#f1fff4}
+tr.rr-no{background:#fff5f5}
+.mc{color:#2e7d32;font-weight:700}
+.mw{color:#c41230;font-weight:700}
+.total-strip{margin-top:16px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.ts-lbl{font-size:15px;font-weight:700}
+.ts-num{font-size:26px;font-weight:900;color:#c41230;text-align:right;line-height:1.1}
+.ts-band{font-size:12px;color:#666;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="hl-tip">✏ Highlight</div>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <div class="ielts-badge">IELTS</div>
+    <a id="tg-link" href="https://t.me/alisher_abduvohobov" target="_blank">
+      <span class="tg-circle">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M54 117.9c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.2-16.3 44.7-16.4 1 0 3.2.2 4.6 1.5 1.2 1 1.5 2.5 1.7 3.5.2 1 .4 3.2.2 4.9-1.9 19.9-10 68.2-14.1 90.5-1.7 9.4-5.1 12.6-8.4 12.9-7.1.7-12.5-4.7-19.4-9.2-10.8-7.1-16.9-11.5-27.4-18.4-12.1-8-4.3-12.4 2.6-19.6 1.8-1.9 33.2-30.4 33.8-33 .1-.3.1-.6-.2-.9-.3-.2-.7-.1-1.1 0-.5.1-7.9 5-22.4 14.9-21.2 14.3-28.6 14.6-37 11.1-3.1-1.3-8.8-3.7-8.8-3.7s-3.2-2 2.2-4.9z" fill="#fff"/>
+        </svg>
+      </span>
+      Alisher's IELTS | 9.0
+    </a>
+  </div>
+  <div id="hdr-right">
+    <div id="menu-wrap">
+      <button id="menu-btn" onclick="toggleMenu()" title="Settings">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="menu-dropdown">
+        <div class="md-title">Text Size</div>
+        <div class="md-row">
+          <span class="md-lbl">Passage</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',-1)">A−</button>
+          <span id="fsz-pass-val">14px</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',1)">A+</button>
+        </div>
+        <div class="md-row" style="margin-top:8px">
+          <span class="md-lbl">Questions</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',-1)">A−</button>
+          <span id="fsz-q-val">13px</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',1)">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pbar">
+  <span id="pbar-title">Passage 1</span><span id="pbar-desc">&nbsp;&nbsp;Read the text and answer questions 1–13.</span>
+</div>
+
+<div id="main">
+  <div id="ppane"></div>
+  <div id="divider"><div id="div-btn">↔</div></div>
+  <div id="qpane"></div>
+</div>
+
+<div id="bnav">
+  <div id="bnav-inner">
+    <div id="bnav-p1">
+      <span class="bnav-plabel" onclick="goPart(1)" id="bnav-lbl1">Passage 1</span>
+      <div id="bnav-pills"></div>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po2" onclick="goPart(2)">
+      <span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span>
+      <span class="bnav-pscore" id="pts2">0 of 13</span>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po3" onclick="goPart(3)">
+      <span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span>
+      <span class="bnav-pscore" id="pts3">0 of 14</span>
+    </div>
+    <div id="bnav-spacer"></div>
+    <button id="sub-btn" onclick="showResults()" title="Submit & Check Answers">✓</button>
+  </div>
+</div>
+
+<div id="res-overlay">
+  <div id="res-modal">
+    <div class="rm-hdr">
+      <div class="rm-title">Test Results – Day 21</div>
+      <button class="rm-close" onclick="closeResults()">✕</button>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</div>
+
+<script>
+/* ───── PASSAGES ───── */
+const PASSAGES = {
+1:`<div class="pass-title">A survivor's story</div>
+<div class="pass-sub">One native bird in New Zealand that has managed to survive the introduction of non-native species</div>
+<div class="pass-body">
+<p>As an island country with a fauna dominated by birds, New Zealand was once home to an owl species which is now extinct, the laughing owl, named for its distinctive cry. This bird was widespread throughout the islands when European settlers arrived in the middle of the 19th century and it remained in good numbers for some years thereafter. Where other native birds suffered from predation by the Polynesian rat, the laughing owl turned the tables and adapted its diet to include the rodent. It was also capable of catching and killing the other New Zealand owl, the morepork, and even larger birds, such as the weka. However, the laughing owl was wiped out around the beginning of the 20th century. Its demise was caused by specimen collectors, habitat changes, and non-native predators including cats and stoats. Surprisingly, it is the smaller owl, the morepork, that has managed to survive until this day.</p>
+<p>Speckled dark brown, with yellow eyes and long tails, they are around 29 centimeters long from head to tail and 175 grams in weight. Moreporks have fringes on the edge of their feathers, so they can fly almost silently and not alert potential prey. They have acute hearing and their large eyes are very sensitive to light.</p>
+<p>Moreporks nest in tree hollows, in clumps of plants, or in cavities among rocks and roots. In the wild, moreporks usually start nesting in October, although zoo specimens have been recorded nesting in midwinter, possibly stimulated by an ample food supply. The female lays up to three white eggs, which she incubates for 20 to 30 days. During this time, she rarely hunts, and the male brings food to her. Once the chicks hatch, she stays mainly on the nest until the young owls are fully feathered. When hatched, chicks are covered in light grey down, and have their eyes closed. The eyes do not open until the eighth day after hatching. They can fly at around 35 days.</p>
+<p>By day, moreporks sleep in roosts. By night, they hunt a variety of animals — mainly large invertebrates including scarab and huhu beetles, moths, caterpillars and spiders. They also take small birds and mice. They can find suitable food in pine forests as well as native forest. A morepork uses its sharp talons to catch or stun its prey, which it then carries away in its bill. Moreporks are clever hunters, and birds such as robins, grey warblers and fantails can end up as their prey. In the day, these small birds sometimes mob drowsy moreporks and chase them away from their roosts. They force the sleepy predators to search for a more peaceful spot.</p>
+<p>Moreporks have proved to be ungracious hosts. Scientists trying to establish a population of plovers on Motuora island in New Zealand's Hauraki Gulf were mystified as to why only two birds survived out of 75 placed there. The culprits turned out to be five pairs of moreporks that ate or chased away the new arrivals.</p>
+<p>Although moreporks are still considered to be relatively common, it is likely that numbers are in gradual decline due to predation and loss of habitat. As the female is a hole-nester, she is vulnerable to predators such as stoats and possums during the breeding season, and eggs and chicks will also be at risk from rats. The use of pesticides is another possible threat to the owls, though not a direct one. As moreporks are at the top of the food chain, they could be affected by an accumulative poison by consuming prey that has ingested poison.</p>
+<p>The New Zealand Department of Conservation is taking steps to ensure the preservation of New Zealand's only native owl. The department is involved in measuring the population of moreporks and has put transmitters on a number of birds to determine survival and mortality. As well as being New Zealand's only native owl, the morepork has symbolic and spiritual importance, so in monitoring the birds it is hoped that the morepork will continue to survive and thrive.</p>
+<p>At dusk, the melancholy sound of the morepork can be heard in forests and parks as it calls to other moreporks and claims territory. Its Maori name (ruru) echoes its two-part cry. In the tradition of the Maori people of New Zealand, the morepork, or ruru, was often seen as a careful guardian. A number of sayings referred to the bird's alertness. As a bird of the night, it was associated with the spirit world. Moreporks were believed to act as messengers to the gods in the heavens, flying along spiritual paths in the sky. They were the mediums used to communicate with the gods. The occasional high, piercing call of the morepork signified bad news, but the lower-pitched and more common 'ruru' call heralded good news.</p>
+</div>`,
+
+2:`<div class="pass-title">Ideal Homes</div>
+<div class="pass-sub">New ideas and some old ones</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>The traditional kampung houses of Malaysia do not need air-conditioning. Built on stilts and with steep roofs, they have year-round ventilation. The raised structure ensures a cooling breeze comes up through the floorboards, while the high roof acts as a chimney to release hot air. The airtight, concrete boxes of modern city construction, in contrast, are heat traps, says Muhammad Peter Davis of University Putra Malaysia. He has calculated that typical modern Malaysian houses are 5°C hotter than the air outside. The builders of kampung houses "had no knowledge of modern science or engineering but they came up with the perfect design," says Davis.</p>
+<p><span class="para-letter">B</span>This story of ancient architectural sophistication and modern insanity is repeated around the world. In the name of modernism, people have thrown away architecture designed to cope with the environment in which they live, and adopted house designs originating from cold, northern environments, where the idea is to keep heat in.</p>
+<p><span class="para-letter">C</span>Once, the aim of architectural modernists was to build structures that kept nature out and to replace it with air-conditioning. Now they are learning that they cannot do that effectively. Slowly, they are seeing the benefit of working with nature, rather than against it. In California, they probably use more power for air-conditioning than anywhere else on Earth. According to Arthur Rosenfeld from the University of California, what California needs is white paint. If Los Angeles painted its roofs white, planted trees to shade buildings, and chose lighter-colored paving, it could reduce city temperatures by 3°C and cut the annual air-conditioning bill by $US 170 million a year.</p>
+<p><span class="para-letter">D</span>Modern buildings are greedy in their use of energy. Much is made of the contribution of transportation to global warming, through its emissions of greenhouse gases. But, globally, transportation is responsible for just 22 per cent of carbon dioxide emissions. The building sector is responsible for 31 per cent, mostly the result of heating and air-conditioning systems. In developing countries, where demand for electricity for buildings is rising by 5 per cent a year, the biggest demand is for air-conditioning in modern buildings which are often designed to cope with every different climatic condition.</p>
+<p><span class="para-letter">E</span>Before air-conditioning, much of the Arab world kept cool through thoughtful building design. Many buildings were built according to the principles of the wind tower, a tall structure with vertical vents at the top that open in all directions to catch any passing breeze. Typically, these wind-tower buildings were made of local materials such as stone, mud brick, wood and palm-tree fronds. The buildings were inward-looking, which served the dual function of focusing attention on the courtyard, where family members spend time together, and protecting living areas from the rays of the sun.</p>
+<p><span class="para-letter">F</span>Throughout the Middle East today, wind towers are often little more than museum pieces. But there are exceptions. Jordan has won awards for the architecture of a village on the shores of the Red Sea, which is designed to conserve energy. Made of rough, local stone in a traditional style, it combines the ventilation system of the wind towers for summer coolness with up-to-date heating and floor insulation to protect against the desert cold in winter.</p>
+<p><span class="para-letter">G</span>Traditional building materials, like traditional building designs, are being rediscovered by those looking for low-energy solutions to the current construction needs. Clay is one such material: As the Dutch housing contractor R van der Ley has argued in promoting a series of clay housing projects in developing countries, clay has many benefits over its industrialized version, brick. Clay blocks cost only half as much as ordinary bricks. Clay also generates work because people can find it, mould it, bake it and work it themselves. Two hundred clay bricks can be made with the fuel oil that makes just one ordinary brick. Moreover, clay is an excellent insulator against both cold and heat outside, and can easily be recycled.</p>
+<p><span class="para-letter">H</span>But although traditional methods and materials can be revived in appropriate settings, new green, low-energy technologies are needed, especially in urban environments. The thermal insulation of homes in cold countries is an example. In 1983, Sweden adopted a national standard, requiring the country's homes to use no more than 60 kilowatt-hours per square metre over the year. To meet that standard, windows were double-glazed, and walls and roofs insulated. Every home became a fortress against the cold air outside. Unfortunately, the rest of Europe has not followed the lead.</p>
+<p><span class="para-letter">I</span>In the United States, Amory Lovins has promoted a range of low-energy technologies: 'superwindows', for example, which let in invisible light but can be 'tuned' to either allow in, or reflect away, infrared solar radiation — the stuff that heats. Buildings with large expanses of window (and big energy bills) can be designed to achieve optimum temperatures.</p>
+<p><span class="para-letter">J</span>As well as more efficient use of energy, the world also needs new sources of renewable power. Solar energy is being tried out in the developing world, in villages often far from electricity grids. The world's biggest solar power installation got underway in the Philippines, in 2001, where a project commenced to install solar panels for 400,000 people in 150 villages. Such projects are demonstrating that countries, whether developing or developed, no longer need huge national grids to supply electricity. Every home can do its own thing with the help of a solar panel and a storage battery.</p>
+<p><span class="para-letter">K</span>Houses, of course, are more than machines for living in. They are social and psychological spaces, too. Future houses may not look exactly like kampungs or wind towers or any other traditional models. But to work for us and for our environment, they will have to suit us as well as these traditional forms did.</p>
+</div>`,
+
+3:`<div class="pass-title">Conformity</div>
+<div class="pass-sub">A review of conformity and some of the studies that have been done on it</div>
+<div class="pass-body">
+<p>During your childhood, there will have been some kind of craze which affected all the people in your school. It may have been to do with a particular toy or possibly a must-have item of clothing. It may have been something as simple as a type of pen or as expensive as an electronic games console. Fashion designers, toy manufacturers and anyone else involved in the retail trade love conformity. Set up a craze, especially in the young and everyone will go for it. In fact, it's an ideal way to sell huge quantities of merchandise. The levels of conformity in consumerism are phenomenal. When you actually stand back and consider how easily we are persuaded that having certain items is the only way we can ensure peace of mind, you see what an important concept conformity is.</p>
+<p>Conformity has been described as "yielding to group pressure" (Crutchfield 1962). However, this implies that other people put pressure on us to make us conform and this is not always the case. A better definition is given by Aronson (1976) who said it was a "change in a person's behaviour or opinions as a result of real or imagined pressure from a person or group of people." This would make more sense, as often the pressure we feel is imagined. The person or group he refers to would have to be important to us at the time, regardless of their status.</p>
+<p>There has been considerable research on conformity. One of the first studies looked at the answers people gave when asked to estimate the number of beans in a bottle (Jennes, 1932). If you have ever entered a 'guess the number' competition, you probably looked at the previous estimates made and based your judgment on what other people had guessed. This is more or less what happened in the Jennes study. First of all, he asked the respondents to give their own estimates, and then he asked them to decide a group estimate. Finally, he asked them alone again and discovered that they had stayed with the group answer.</p>
+<p>Probably the most famous study on conformity was undertaken by Asch (1951) when he created a situation where many of his subjects gave answers which were blatantly untrue, rather than contradict the people they were with. He did this by getting his subject to sit round a table with six stooges (colleagues of the experimenter) so that the subject was second to last. He showed them all a large card which had three lines of different lengths drawn on it, labelled A, B and C. He then gave them a card with a single line and asked them to match this in terms of length to one of the lines A, B or C.</p>
+<p>The stooges gave untrue responses in a number of the trials and the subjects were left in the situation where they either reported what they saw with their own eyes or conformed to the norm of the group. When the results were assessed, Asch found that in one out of every three trials where the wrong answer was given, the subject gave the same wrong answer as the stooges. This led to an average level of conformity of 32 per cent. Asch interviewed his subjects after the trials to try to find out why they conformed to an answer which was so obviously wrong. Most of them said that they did not want to cause problems within the group, although they falsely believed that when they did give wrong answers it made them anxious. (Asch found that when there was just one other person present who did not go along with the majority, no matter how many others there were, it was sufficient to make the subject give the right answer.)</p>
+<p>Kelman (1953) outlined three processes which can explain social conformity. The first is compliance where subjects go along with the crowd to prevent any in-group hostility or bad feeling and to maintain group harmony. However, they do not change their own private belief. If we look back to the Asch study, we can see that the subjects were simply complying with the demands of the experimental situation but hadn't actually internalized the group's norms. They agreed in public, but dissented in private. In a process known as internalization, however, subjects do actually see the view of the group as the more valid one. They may be able to do this, for example, by convincing themselves that their eyesight is poor. Sometimes, however, subjects actually seem to change their beliefs because they want to become more like their heroes. If they really want to become part of an in-group, they will start to identify with that group and take on the group's values and beliefs, even if they are different to their own. Kelman calls this identification. It frequently happens with teenagers who want to become more like a peer group in order to be accepted, and suddenly seem to go against all the values and beliefs of their parents.</p>
+<p>So why is it that we have to conform? Some people feel confident most of the time, have high self-esteem and do not have to go along with the majority. For most of us, though, how confident we feel varies from day to day, depending on the situation we are in, and this can influence behaviour.</p>
+</div>`
+};
+
+/* ───── ANSWER KEY ───── */
+const AK = {
+  1:'not given', 2:'false',  3:'true',  4:'true',  5:'false',
+  6:'not given', 7:'false',
+  8:'29 centimeters', 9:'rocks', 10:'bill', 11:'day', 12:'plovers', 13:'poison',
+  14:'g', 15:'e', 16:'a', 17:'j', 18:'c',
+  19:'d', 20:'g', 21:'a', 22:'e',
+  23:'false', 24:'true', 25:'false', 26:'not given',
+  27:'yes', 28:'not given', 29:'not given', 30:'no',
+  31:'beans', 32:'group', 33:'match', 34:'untrue', 35:'anxious',
+  36:'asch', 37:'internalization', 38:'valid', 39:'identification', 40:'teenagers'
+};
+
+const pRanges   = {1:[1,13], 2:[14,26], 3:[27,40]};
+const pbarDescs = {
+  1:'Read the text and answer questions 1–13.',
+  2:'Read the text and answer questions 14–26.',
+  3:'Read the text and answer questions 27–40.'
+};
+
+let curPart=1, ans={};
+
+/* ───── HELPERS ───── */
+function tfnBlock(n, text){
+  const sv=ans[n]||'';
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="true" ${sv==='true'?'checked':''} onchange="setAns(${n},this.value)"> TRUE</label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="false" ${sv==='false'?'checked':''} onchange="setAns(${n},this.value)"> FALSE</label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="not given" ${sv==='not given'?'checked':''} onchange="setAns(${n},this.value)"> NOT GIVEN</label>
+    </div>
+  </div>`;
+}
+
+function ynnBlock(n, text){
+  const sv=ans[n]||'';
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="yes" ${sv==='yes'?'checked':''} onchange="setAns(${n},this.value)"> YES</label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="no" ${sv==='no'?'checked':''} onchange="setAns(${n},this.value)"> NO</label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="not given" ${sv==='not given'?'checked':''} onchange="setAns(${n},this.value)"> NOT GIVEN</label>
+    </div>
+  </div>`;
+}
+
+function fillFieldNotes(n, pre, suf){
+  const sv=ans[n]||'';
+  return `<div class="notes-li" id="qi${n}">${pre}&nbsp;<span class="fill-field"><span class="fqn">${n}</span><input value="${sv}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>&nbsp;${suf}</div>`;
+}
+
+function selectRow(n, text, opts, labelWidth){
+  const sv=ans[n]||'';
+  const optsHtml=opts.map(o=>`<option value="${o.v.toLowerCase()}" ${sv===o.v.toLowerCase()?'selected':''}>${o.v}</option>`).join('');
+  return `<div class="ph-row" id="qi${n}">
+    <span class="ph-no">${n}</span>
+    <span class="ph-label" style="${labelWidth?'min-width:'+labelWidth+'px;':''}font-size:13px">${text}</span>
+    <select class="qsel" onchange="setAns(${n},this.value)">
+      <option value="">—</option>${optsHtml}
+    </select>
+  </div>`;
+}
+
+function inlineFill(n, sv){
+  return `<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input value="${sv}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>`;
+}
+
+/* ───── RENDER Q1 ───── */
+function renderQ1(){
+  const sv=n=>ans[n]||'';
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 1–7<br>
+    Do the following statements agree with the information given in Reading Passage 1?<br>
+    In boxes 1–7 on your answer sheet, write:<br>
+    <strong>TRUE</strong> &nbsp; if the statement agrees with the information<br>
+    <strong>FALSE</strong> &nbsp; if the statement contradicts the information<br>
+    <strong>NOT GIVEN</strong> &nbsp; if there is no information on this</div>
+    ${tfnBlock(1,'Early European settlers made detailed studies of the morepork.')}
+    ${tfnBlock(2,'The Polynesian rat had a negative effect on the number of laughing owls.')}
+    ${tfnBlock(3,'The laughing owl was larger than the morepork.')}
+    ${tfnBlock(4,'Rats pose a risk to young moreporks.')}
+    ${tfnBlock(5,'The New Zealand Department of Conservation is hoping to limit the population of moreporks.')}
+    ${tfnBlock(6,'Other bird species are frightened away when they hear the morepork\'s cry.')}
+    ${tfnBlock(7,'In Maori tradition, the low call of the morepork had negative associations.')}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 8–13<br>
+    Complete the notes below.<br>
+    Choose <strong>ONE WORD AND/OR A NUMBER</strong> from the passage for each answer.</div>
+    <div class="notes-wrap">
+      <div class="notes-head">The Morepork</div>
+      <div class="notes-sec-title">Appearance</div>
+      ${fillFieldNotes(8,'approximately','in length')}
+      <div class="notes-li">large yellow eyes</div>
+      <div class="notes-li">feathers with fringes to enable quiet flight</div>
+      <div class="notes-sec-title">Nesting</div>
+      ${fillFieldNotes(9,'nests in trees, plants or spaces in roots and','')}
+      <div class="notes-li">after about 35 days, baby moreporks are capable of leaving the nest</div>
+      <div class="notes-sec-title">Hunting</div>
+      ${fillFieldNotes(10,'transports its prey using its','')}
+      ${fillFieldNotes(11,'can be chased away by other birds during the','')}
+      ${fillFieldNotes(12,'attacked','that had been introduced to Motuora island')}
+      <div class="notes-sec-title">Threats</div>
+      ${fillFieldNotes(13,'may be exposed to','in their prey')}
+    </div>
+  </div>`;
+}
+
+/* ───── RENDER Q2 ───── */
+function renderQ2(){
+  const PARAS=[{v:'A'},{v:'B'},{v:'C'},{v:'D'},{v:'E'},{v:'F'},{v:'G'},{v:'H'},{v:'I'},{v:'J'},{v:'K'}];
+  const IDEAS=[
+    {v:'A',t:'The choice of a certain construction material can have a socio-economic impact'},
+    {v:'B',t:'Throughout the world, people are rejecting traditional housing design in order to appear modern'},
+    {v:'C',t:'Houses should not only meet people\'s physical needs but also their social and psychological needs'},
+    {v:'D',t:'Traditional knowledge can be superior to modern knowledge'},
+    {v:'E',t:'There is an innovation that can save costs on both air-conditioning and heating'},
+    {v:'F',t:'Solar energy can meet the energy needs of people living in villages in developing countries'},
+    {v:'G',t:'There is a very simple solution that can save on the cost of air-conditioning'}
+  ];
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 14–18<br>
+    Reading Passage 2 has eleven paragraphs, <strong>A–K</strong>.<br>
+    Which paragraph contains the following information?<br>
+    Write the correct letter, <strong>A–K</strong>, in boxes 14–18 on your answer sheet.</div>
+    ${selectRow(14,'reasons why a particular construction material is advantageous',PARAS)}
+    ${selectRow(15,'an example of a construction design which benefits domestic interaction',PARAS)}
+    ${selectRow(16,'a description of a house that is ventilated from below',PARAS)}
+    ${selectRow(17,'an example of self-sufficient energy supply',PARAS)}
+    ${selectRow(18,'suggested methods of reducing temperatures in a city',PARAS)}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 19–22<br>
+    Look at the following people (Questions 19–22) and the list of ideas below.<br>
+    Match each person with the correct idea, <strong>A–G</strong>.<br>
+    Write the correct letter, <strong>A–G</strong>, in boxes 19–22 on your answer sheet.</div>
+    <div class="abox">
+      <div class="abox-title">List of Ideas</div>
+      <div class="abox-body">${IDEAS.map(o=>`<div class="arow"><span class="arl">${o.v}</span><span>${o.t}</span></div>`).join('')}</div>
+    </div>
+    ${selectRow(19,'Muhammad Peter Davis',IDEAS)}
+    ${selectRow(20,'Arthur Rosenfeld',IDEAS)}
+    ${selectRow(21,'R van der Ley',IDEAS)}
+    ${selectRow(22,'Amory Lovins',IDEAS)}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 23–26<br>
+    Do the following statements agree with the information given in Reading Passage 2?<br>
+    In boxes 23–26 on your answer sheet, write:<br>
+    <strong>TRUE</strong> &nbsp; if the statement agrees with the information<br>
+    <strong>FALSE</strong> &nbsp; if the statement contradicts the information<br>
+    <strong>NOT GIVEN</strong> &nbsp; if there is no information on this</div>
+    ${tfnBlock(23,'The air temperature in modern Malaysian houses is lower than the air temperature outside.')}
+    ${tfnBlock(24,'The construction industry is more to blame than transport for global warming.')}
+    ${tfnBlock(25,'The use of wind towers for cooling is widespread in the Middle East today.')}
+    ${tfnBlock(26,'The \'super-windows\' promoted by Amory Lovins can be installed at low cost.')}
+  </div>`;
+}
+
+/* ───── RENDER Q3 ───── */
+function renderQ3(){
+  const sv=n=>ans[n]||'';
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 27–30<br>
+    Do the following statements agree with the <em>claims of the writer</em> in Reading Passage 3?<br>
+    In boxes 27–30 on your answer sheet, write:<br>
+    <strong>YES</strong> &nbsp;&nbsp;&nbsp; if the statement agrees with the claims of the writer<br>
+    <strong>NO</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement contradicts the claims of the writer<br>
+    <strong>NOT GIVEN</strong> &nbsp; if it is impossible to say what the writer thinks about this</div>
+    ${ynnBlock(27,'Childhood crazes can center on items of any value.')}
+    ${ynnBlock(28,'Children are more vulnerable to crazes now than they used to be.')}
+    ${ynnBlock(29,'Consumers make too many quick decisions in shops.')}
+    ${ynnBlock(30,'Crutchfield\'s definition of conformity is the most reliable.')}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 31–35<br>
+    Complete the summary below.<br>
+    Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div>
+    <div class="notes-wrap">
+      <div class="notes-head">Studies on Conformity</div>
+      <div class="sum-text">
+        In the Jennes study, people had to guess how many ${inlineFill(31,sv(31))} were in a container.
+        Jennes found that, in most cases, people opted for an estimate given by a ${inlineFill(32,sv(32))}.
+        <br><br>
+        Asch asked his subjects to ${inlineFill(33,sv(33))} line lengths. To test the extent to which people
+        would conform, he placed his subjects with colleagues who gave ${inlineFill(34,sv(34))} responses.
+        He found that his subjects agreed with his colleagues 32% of the time, although they admitted to
+        feeling ${inlineFill(35,sv(35))} about giving their answer.
+      </div>
+    </div>
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 36–40<br>
+    Complete the notes below.<br>
+    Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div>
+    <div class="notes-wrap">
+      <div class="notes-head">Kelman's Processes of Social Conformity</div>
+      <table class="kelman-tbl">
+        <tr>
+          <td><strong>Compliance</strong></td>
+          <td>
+            <ul>
+              <li>people support the majority view despite their own ideas</li>
+              <li>social harmony is maintained</li>
+              <li>illustrated by the results of research conducted by
+                <span class="fill-field" id="qi36"><span class="fqn">36</span><input value="${sv(36)}" onchange="setAns(36,this.value)" onkeyup="setAns(36,this.value)" placeholder="…"></span>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="fill-field" id="qi37"><span class="fqn">37</span><input value="${sv(37)}" onchange="setAns(37,this.value)" onkeyup="setAns(37,this.value)" placeholder="…" style="width:120px"></span>
+          </td>
+          <td>
+            <ul>
+              <li>majority view is considered most
+                <span class="fill-field" id="qi38"><span class="fqn">38</span><input value="${sv(38)}" onchange="setAns(38,this.value)" onkeyup="setAns(38,this.value)" placeholder="…"></span>
+              </li>
+              <li>people persuade themselves despite their own ideas</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="fill-field" id="qi39"><span class="fqn">39</span><input value="${sv(39)}" onchange="setAns(39,this.value)" onkeyup="setAns(39,this.value)" placeholder="…" style="width:120px"></span>
+          </td>
+          <td>
+            <ul>
+              <li>people change their ideas to those of the majority</li>
+              <li>typical of
+                <span class="fill-field" id="qi40"><span class="fqn">40</span><input value="${sv(40)}" onchange="setAns(40,this.value)" onkeyup="setAns(40,this.value)" placeholder="…"></span>
+              </li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>`;
+}
+
+/* ───── CORE LOGIC ───── */
+function renderQ(p){ return p===1?renderQ1():p===2?renderQ2():renderQ3(); }
+
+function goPart(p){
+  if(p<1||p>3)return;
+  curPart=p;
+  document.getElementById('pbar-title').textContent='Passage '+p;
+  document.getElementById('pbar-desc').textContent='\u00a0\u00a0'+pbarDescs[p];
+  document.getElementById('ppane').innerHTML=PASSAGES[p];
+  document.getElementById('qpane').innerHTML=renderQ(p);
+  renderPills();
+  document.getElementById('ppane').scrollTop=0;
+  document.getElementById('qpane').scrollTop=0;
+  applyFontSizes();
+}
+
+function setAns(n,v){ans[n]=v.trim();renderPills();}
+
+function renderPills(){
+  const[s,e]=pRanges[curPart];
+  // update other passage scores
+  for(let p=1;p<=3;p++){
+    if(p===curPart)continue;
+    const[ps,pe]=pRanges[p];
+    let c=0;for(let i=ps;i<=pe;i++)if(ans[i]&&ans[i].trim()!=='')c++;
+    const el=document.getElementById('pts'+p);
+    if(el)el.textContent=`${c} of ${pe-ps+1}`;
+  }
+  // active passage pills
+  let h='';
+  for(let i=s;i<=e;i++){
+    const a=ans[i]&&ans[i]!=='';
+    h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;
+  }
+  document.getElementById('bnav-pills').innerHTML=h;
+  // label colours
+  for(let p=1;p<=3;p++){
+    const lbl=document.getElementById('bnav-lbl'+p);
+    if(lbl)lbl.style.color=p===curPart?'#222':'#666';
+  }
+}
+
+function scrollToQ(n){
+  const el=document.getElementById('qi'+n);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ───── RESULTS ───── */
+function normalizeAns(v){return v.trim().toLowerCase();}
+
+function isCorrect(n){
+  return normalizeAns(ans[n]||'')===normalizeAns(AK[n].toString());
+}
+
+function displayAK(n){
+  const v=AK[n];
+  if(!v)return '—';
+  const map={'not given':'NOT GIVEN','true':'TRUE','false':'FALSE','yes':'YES','no':'NO'};
+  if(map[v])return map[v];
+  return v.charAt(0).toUpperCase()+v.slice(1);
+}
+
+function showResults(){
+  const partNames={
+    1:'Passage 1 – A Survivor\'s Story (Q1–13)',
+    2:'Passage 2 – Ideal Homes (Q14–26)',
+    3:'Passage 3 – Conformity (Q27–40)'
+  };
+  let total=0,html='';
+  for(let p=1;p<=3;p++){
+    const[s,e]=pRanges[p];let pc=0,rows='';
+    for(let i=s;i<=e;i++){
+      const ok=isCorrect(i);if(ok){pc++;total++;}
+      const ua=(ans[i]||'').trim()||'—';
+      rows+=`<tr class="${ok?'rr-ok':'rr-no'}">
+        <td><strong>${i}</strong></td>
+        <td>${ua}</td>
+        <td class="mc">${displayAK(i)}</td>
+        <td class="${ok?'mc':'mw'}">${ok?'✓':'✗'}</td>
+      </tr>`;
+    }
+    const tot2=e-s+1,pct=Math.round(pc/tot2*100),bc=pct>=70?'good':(pct>=50?'ok':'bad');
+    html+=`<div class="rm-part"><div class="rm-ph">${partNames[p]}<span class="rm-badge ${bc}">${pc}/${tot2} (${pct}%)</span></div>
+      <table class="rm-tbl"><thead><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  }
+  const pct=Math.round(total/40*100);
+  const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':total>=15?'5.0':total>=13?'4.5':'4.0';
+  html+=`<div class="total-strip"><span class="ts-lbl">Total Score</span><div><div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div><div class="ts-band">Estimated Band Score: <strong>${band}</strong></div></div></div>`;
+  document.getElementById('res-body').innerHTML=html;
+  document.getElementById('res-overlay').style.display='flex';
+}
+
+function closeResults(){document.getElementById('res-overlay').style.display='none';}
+
+/* ───── FONT SIZE ───── */
+let fsPass=14,fsQ=13;
+const FS_MIN=10,FS_MAX=22;
+function changeFontSize(which,delta){
+  if(which==='pass'){fsPass=Math.max(FS_MIN,Math.min(FS_MAX,fsPass+delta));document.getElementById('fsz-pass-val').textContent=fsPass+'px';}
+  else{fsQ=Math.max(FS_MIN,Math.min(FS_MAX,fsQ+delta));document.getElementById('fsz-q-val').textContent=fsQ+'px';}
+  applyFontSizes();
+}
+function applyFontSizes(){
+  const pp=document.getElementById('ppane');
+  if(pp)pp.querySelectorAll('p').forEach(el=>el.style.fontSize=fsPass+'px');
+  const qp=document.getElementById('qpane');
+  if(qp)qp.style.fontSize=fsQ+'px';
+}
+function toggleMenu(){document.getElementById('menu-dropdown').classList.toggle('open');}
+document.addEventListener('click',e=>{
+  const w=document.getElementById('menu-wrap');
+  if(w&&!w.contains(e.target))document.getElementById('menu-dropdown').classList.remove('open');
+});
+
+/* ───── HIGHLIGHT ───── */
+const hlTip=document.getElementById('hl-tip');
+let hlRange=null;
+function isInPane(node){
+  const pp=document.getElementById('ppane'),qp=document.getElementById('qpane');
+  return pp.contains(node)||qp.contains(node);
+}
+document.addEventListener('mouseup',e=>{
+  if(e.target===hlTip)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hlTip.style.display='none';return;}
+  const range=sel.getRangeAt(0);
+  if(!isInPane(range.commonAncestorContainer)){hlTip.style.display='none';return;}
+  hlRange=range.cloneRange();
+  const r=range.getBoundingClientRect();
+  hlTip.style.left=(r.left+r.width/2-38)+'px';
+  hlTip.style.top=(r.top+window.scrollY-34)+'px';
+  hlTip.style.display='block';
+});
+document.addEventListener('mousedown',e=>{if(e.target!==hlTip)hlTip.style.display='none';});
+hlTip.addEventListener('click',()=>{
+  if(!hlRange)return;
+  const sp=document.createElement('span');sp.className='hl';
+  sp.onclick=function(){this.outerHTML=this.innerHTML;};
+  sp.title='Click to remove';
+  try{hlRange.surroundContents(sp);}catch(ex){const f=hlRange.extractContents();sp.appendChild(f);hlRange.insertNode(sp);}
+  hlTip.style.display='none';window.getSelection().removeAllRanges();
+});
+
+/* ───── RESIZABLE DIVIDER ───── */
+let drag=false,dStartX,dStartW;
+const divEl=document.getElementById('divider'),ppEl=document.getElementById('ppane');
+divEl.addEventListener('mousedown',e=>{drag=true;dStartX=e.clientX;dStartW=ppEl.offsetWidth;document.body.style.cursor='col-resize';document.body.style.userSelect='none';});
+document.addEventListener('mousemove',e=>{if(!drag)return;const tot=document.getElementById('main').offsetWidth-10;ppEl.style.width=Math.max(240,Math.min(tot-240,dStartW+(e.clientX-dStartX)))+'px';});
+document.addEventListener('mouseup',()=>{drag=false;document.body.style.cursor='';document.body.style.userSelect='';});
+
+/* ───── INIT ───── */
+goPart(1);
+</script>
+</body>
+</html>

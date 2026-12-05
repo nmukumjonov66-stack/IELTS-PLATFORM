@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Day 24</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#222}
+#hdr{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1.5px solid #d0d0d0;background:#fff;flex-shrink:0}
+#hdr-left{display:flex;align-items:center;gap:14px}
+.ielts-badge{background:#c41230;color:#fff;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:19px;padding:3px 10px 4px;letter-spacing:0.5px;border-radius:2px;user-select:none;line-height:1.3}
+#tg-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222;font-size:13px;font-weight:600;font-family:Arial,sans-serif;background:#fff;border:1.5px solid #d0d0d0;border-radius:22px;padding:5px 14px 5px 6px;transition:border-color .15s,box-shadow .15s}
+#tg-link:hover{border-color:#0088cc;box-shadow:0 0 0 2px rgba(0,136,204,.12);color:#0088cc}
+#tg-link .tg-circle{width:28px;height:28px;border-radius:50%;background:linear-gradient(to bottom,#2aabee,#229ed9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tg-link .tg-circle svg{width:16px;height:16px}
+#hdr-right{display:flex;align-items:center;gap:14px}
+#menu-wrap{position:relative}
+#menu-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:4px;border-radius:4px}
+#menu-btn:hover{background:#f0f0f0}
+#menu-btn span{display:block;width:20px;height:2px;background:#444;border-radius:2px}
+#menu-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #d0d0d0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:12px 16px;min-width:180px;z-index:1000;display:none}
+#menu-dropdown.open{display:block}
+#menu-dropdown .md-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;font-family:Arial,sans-serif}
+#menu-dropdown .md-row{display:flex;align-items:center;gap:8px}
+#menu-dropdown .md-lbl{font-size:13px;font-family:Arial,sans-serif;color:#333;min-width:60px}
+.fsz-btn{width:30px;height:30px;border:1px solid #ccc;background:#f8f8f8;border-radius:4px;cursor:pointer;font-size:14px;font-weight:700;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;color:#333;flex-shrink:0}
+.fsz-btn:hover{background:#eee;border-color:#999}
+#pbar{background:#f5f5f5;border-bottom:1px solid #d5d5d5;padding:7px 18px;font-size:13px;flex-shrink:0;color:#222;line-height:1.4}
+#pbar-title{font-weight:700}
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+#ppane{width:50%;overflow-y:auto;padding:22px 26px;background:#fff;user-select:text;flex-shrink:0}
+#ppane::-webkit-scrollbar{width:6px}
+#ppane::-webkit-scrollbar-track{background:#f2f2f2}
+#ppane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+#divider{width:10px;background:#e8e8e8;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
+#div-btn{width:26px;height:26px;background:#888;border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:absolute;line-height:1}
+#div-btn:hover{background:#666}
+#qpane{flex:1;overflow-y:auto;padding:16px 20px;background:#fff;min-width:0;user-select:text}
+#qpane::-webkit-scrollbar{width:6px}
+#qpane::-webkit-scrollbar-track{background:#f2f2f2}
+#qpane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+.pass-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:3px;font-family:Arial,sans-serif}
+.pass-sub{font-size:12.5px;text-align:center;margin-bottom:10px;color:#333;font-style:italic;font-family:Arial,sans-serif}
+.pass-sec{font-size:13.5px;font-weight:700;margin:12px 0 6px;font-family:Arial,sans-serif}
+.pass-body p{font-size:14px;line-height:1.65;margin-bottom:13px;font-family:Arial,sans-serif;color:#111;text-align:left}
+.para-letter{font-weight:700;margin-right:6px;color:#111}
+.hl{background:#FFE066;border-radius:1px}
+#hl-tip{position:fixed;display:none;background:#111;color:#fff;padding:5px 13px;border-radius:18px;font-size:12px;font-family:Arial,sans-serif;cursor:pointer;z-index:9999;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#hl-tip:hover{background:#333}
+.qs{font-size:13px;color:#222;margin-bottom:16px}
+.qs-instr{margin-bottom:10px;line-height:1.55;font-size:13px}
+.qs-instr strong{font-weight:700}
+.qs-instr em{font-style:italic}
+.qitem{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #efefef}
+.qitem:last-child{border-bottom:none}
+.qrow{display:flex;gap:6px;font-size:13px;line-height:1.5;margin-bottom:6px}
+.qno{font-weight:700;min-width:20px;flex-shrink:0}
+.tfn-opts{display:flex;flex-direction:column;gap:5px;padding-left:26px}
+.tfn-opt{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#222}
+.tfn-opt input[type=radio]{cursor:pointer;width:15px;height:15px;flex-shrink:0}
+.notes-wrap{border:1px solid #bbb;background:#fafafa;padding:12px 14px;margin-top:4px}
+.notes-head{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.notes-sec-title{font-weight:700;font-size:13px;margin:8px 0 5px}
+.notes-li{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-size:13px;line-height:1.7;margin-bottom:5px;padding-left:10px}
+.notes-li::before{content:"•";margin-right:5px;flex-shrink:0}
+.notes-plain{font-size:13px;line-height:1.7;margin-bottom:6px}
+.fill-field{display:inline-flex;align-items:center;border:1px solid #888;border-radius:2px;padding:1px 5px;background:#fff;vertical-align:middle}
+.fill-field .fqn{font-size:11px;font-weight:700;color:#555;margin-right:3px;flex-shrink:0}
+.fill-field input{border:none;outline:none;font-size:13px;font-family:Arial,sans-serif;width:90px;background:transparent;color:#111}
+.hbox{border:1px solid #aaa;margin-bottom:12px}
+.hbox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.hbox-body{padding:8px 12px}
+.hrow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.hrn{font-weight:700;min-width:24px;flex-shrink:0}
+.abox{border:1px solid #aaa;margin-bottom:12px}
+.abox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.abox-body{padding:8px 12px}
+.arow{display:flex;gap:8px;font-size:13px;margin-bottom:3px}
+.arl{font-weight:700;min-width:20px}
+.ph-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:13px}
+.ph-no{font-weight:700;min-width:24px;flex-shrink:0}
+.qsel{border:1px solid #888;border-radius:2px;padding:3px 6px;font-size:12.5px;font-family:Arial,sans-serif;background:#fff;cursor:pointer;outline:none;color:#111}
+.qsel:focus{border-color:#444}
+.sum-body{padding:6px 0}
+.sum-title{font-weight:700;font-size:14px;text-align:center;margin-bottom:10px}
+.sum-text{font-size:13px;line-height:2.3}
+.mcq-opts{display:flex;flex-direction:column;gap:5px;padding-left:10px}
+.mcq-opt{display:flex;align-items:flex-start;gap:7px;font-size:13px;cursor:default;user-select:none}
+.mcq-opt input{cursor:pointer;width:17px;height:17px;flex-shrink:0;margin-top:1px}
+.mcq-opt .mcq-let{pointer-events:none}
+.mcq-opt span:last-child{pointer-events:none}
+.mcq-let{font-weight:700;flex-shrink:0;min-width:16px}
+#bnav{background:#f0f0f0;border-top:1px solid #ccc;flex-shrink:0;padding:0;min-height:44px;display:flex;align-items:stretch}
+#bnav-inner{display:flex;align-items:center;width:100%;padding:0 10px;gap:0;min-height:44px}
+#bnav-p1{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bnav-plabel{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#222;white-space:nowrap;cursor:pointer}
+.bnav-plabel:hover{text-decoration:underline}
+#bnav-pills{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}
+.qpill{min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-family:Arial,sans-serif;color:#444;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none;background:transparent}
+.qpill:hover{border-color:#999;background:#e6e6e6}
+.qpill.ans{color:#222;font-weight:600}
+.bnav-sep{width:1px;background:#ccc;height:24px;margin:0 12px;flex-shrink:0}
+.bnav-pother{display:flex;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;padding:0 4px}
+.bnav-pother:hover .bnav-plabel2{text-decoration:underline}
+.bnav-plabel2{font-size:13px;font-weight:700;font-family:Arial,sans-serif;color:#666}
+.bnav-pother.active .bnav-plabel2{color:#222}
+.bnav-pscore{font-size:12px;color:#666;font-family:Arial,sans-serif}
+#bnav-spacer{flex:1}
+#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
+#sub-btn:hover{background:#d0d0d0;color:#111}
+#res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
+#res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#res-modal::-webkit-scrollbar{width:6px}
+#res-modal::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.rm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rm-title{font-size:18px;font-weight:700}
+.rm-close{background:none;border:none;font-size:24px;cursor:pointer;color:#666;line-height:1;padding:0}
+.rm-close:hover{color:#000}
+.rm-part{margin-bottom:20px;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.rm-ph{background:#f2f2f2;padding:8px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.rm-badge{font-size:12px;color:#fff;padding:2px 11px;border-radius:10px;font-weight:700}
+.rm-badge.good{background:#2e7d32}.rm-badge.ok{background:#e65100}.rm-badge.bad{background:#c41230}
+.rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rm-tbl th{background:#f8f8f8;padding:5px 10px;text-align:left;font-weight:700;border-bottom:1px solid #ddd;color:#333}
+.rm-tbl td{padding:5px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.rm-tbl tr:last-child td{border-bottom:none}
+tr.rr-ok{background:#f1fff4}
+tr.rr-no{background:#fff5f5}
+.mc{color:#2e7d32;font-weight:700}
+.mw{color:#c41230;font-weight:700}
+.total-strip{margin-top:16px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.ts-lbl{font-size:15px;font-weight:700}
+.ts-num{font-size:26px;font-weight:900;color:#c41230;text-align:right;line-height:1.1}
+.ts-band{font-size:12px;color:#666;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="hl-tip">✏ Highlight</div>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <div class="ielts-badge">IELTS</div>
+    <a id="tg-link" href="https://t.me/alisher_abduvohobov" target="_blank">
+      <span class="tg-circle">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M54 117.9c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.2-16.3 44.7-16.4 1 0 3.2.2 4.6 1.5 1.2 1 1.5 2.5 1.7 3.5.2 1 .4 3.2.2 4.9-1.9 19.9-10 68.2-14.1 90.5-1.7 9.4-5.1 12.6-8.4 12.9-7.1.7-12.5-4.7-19.4-9.2-10.8-7.1-16.9-11.5-27.4-18.4-12.1-8-4.3-12.4 2.6-19.6 1.8-1.9 33.2-30.4 33.8-33 .1-.3.1-.6-.2-.9-.3-.2-.7-.1-1.1 0-.5.1-7.9 5-22.4 14.9-21.2 14.3-28.6 14.6-37 11.1-3.1-1.3-8.8-3.7-8.8-3.7s-3.2-2 2.2-4.9z" fill="#fff"/>
+        </svg>
+      </span>
+      Alisher's IELTS | 9.0
+    </a>
+  </div>
+  <div id="hdr-right">
+    <div id="menu-wrap">
+      <button id="menu-btn" onclick="toggleMenu()" title="Settings">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="menu-dropdown">
+        <div class="md-title">Text Size</div>
+        <div class="md-row">
+          <span class="md-lbl">Passage</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',-1)">A−</button>
+          <span id="fsz-pass-val">14px</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',1)">A+</button>
+        </div>
+        <div class="md-row" style="margin-top:8px">
+          <span class="md-lbl">Questions</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',-1)">A−</button>
+          <span id="fsz-q-val">13px</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',1)">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pbar">
+  <span id="pbar-title">Passage 1</span><span id="pbar-desc">&nbsp;&nbsp;Read the text and answer questions 1–13.</span>
+</div>
+
+<div id="main">
+  <div id="ppane"></div>
+  <div id="divider"><div id="div-btn">↔</div></div>
+  <div id="qpane"></div>
+</div>
+
+<div id="bnav">
+  <div id="bnav-inner">
+    <div id="bnav-p1">
+      <span class="bnav-plabel" onclick="goPart(1)" id="bnav-lbl1">Passage 1</span>
+      <div id="bnav-pills"></div>
+    </div>
+    <div class="bnav-sep" id="bnav-sep1"></div>
+    <div class="bnav-pother" id="bnav-po2" onclick="goPart(2)">
+      <span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span>
+      <span class="bnav-pscore" id="pts2">0 of 13</span>
+    </div>
+    <div class="bnav-sep" id="bnav-sep2"></div>
+    <div class="bnav-pother" id="bnav-po3" onclick="goPart(3)">
+      <span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span>
+      <span class="bnav-pscore" id="pts3">0 of 14</span>
+    </div>
+    <div id="bnav-spacer"></div>
+    <button id="sub-btn" onclick="showResults()" title="Submit">✓</button>
+  </div>
+</div>
+
+<div id="res-overlay">
+  <div id="res-modal">
+    <div class="rm-hdr">
+      <div class="rm-title">Test Results – Day 24</div>
+      <button class="rm-close" onclick="closeResults()">✕</button>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</div>
+
+<script>
+/* ── PASSAGE TEXTS ── */
+const PASSAGES = {
+1:`<div class="pass-title">New perspectives on food production</div>
+<div class="pass-sub">Solving the food problem requires scientific progress, but also an understanding of social context and cultures</div>
+<div class="pass-body">
+<div class="pass-sec">Is new technology needed for global food production?</div>
+<p>The Food and Agriculture Organization of the United Nations notes that domestic prices of staple food are continuing to increase, leading to a rise in the number of people worldwide who are chronically underfed. According to Erik Millstone, a food and agriculture researcher funded by the Economic and Social Research Council (ESRC), the natural science community tends to view world hunger as if it were a problem that could be solved simply by increasing total production. But, he says, 'Most people who are chronically hungry are so not because of the <strong>scarcity</strong> of food but because they are unable to <strong>afford</strong> what is available. In addition, the food trade is so globalised that food is often <strong>exported</strong> from areas where people are hungry and sent to countries where people already have sufficient.'</p>
+<p>Millstone believes the problem can only be solved by changing the conditions for poor subsistence farmers and providing the support they need to grow more food. And that is not enough on its own – they also have to have facilities for <strong>storing</strong> it so that their food can be kept safe and in good condition until it is needed. But, he adds, increasing productivity through <strong>technology</strong> is not the answer. An example is the new <strong>genetically-engineered</strong> varieties of high-performance maize. The problem with these new varieties is that if you save seed and plant it again next year, its vigour has diminished. Most North American and European farmers can afford to get new seed every year; poor farmers cannot, so they need traditional varieties whose seed can be saved and replanted. Giving farmers access to <strong>credit</strong> also doesn't help; it adds risk. 'Poor farmers should not be thought of as entrepreneurs looking to invest their money. They are looking to diminish their risk.' Ultimately, he concludes, 'Instead of devoting resources to research for intensifying commercial farming, we should devote them to enhancing the techniques available to subsistence farmers, and to developing appropriate <strong>tools</strong> for them to use, because their need is the greatest. Increasing their productivity will do more to enhance food security for those who are hungry than anything else we can do.'</p>
+<div class="pass-sec">Looking for local solutions in the UK</div>
+<p>In contrast to Millstone, Gareth Edwards-Jones, a professor of agriculture and land use at the University of Bangor in Wales, focuses on food production in the UK. In recent years 'local food' has become fashionable in the UK without any real understanding of the issues involved. First and foremost, it is necessary to define more precisely what is meant by 'local'. Is bread bought in England from an English bakery 'local' if the wheat it is made from was grown in Canada? Funded through the Rural Economy and Land Use Programme, Edwards Jones is studying people's perceptions of 'localness' and seeking to establish whether there is any science behind the popular belief that 'local is better'.</p>
+<p>His work involves studying the carbon footprint of foods grown in different areas of the UK, as well as such common sources of supply as Spain, Kenya and Uganda. He has made some surprising discoveries. Which has the lower carbon footprint: sugar made from sugar cane grown in Africa, or from sugar beet flown in from Europe? The answer is sugar from sugar cane in Africa. Similarly, trucking vegetables in from Spain may have a smaller carbon footprint than growing them locally in the UK – because growing them locally requires adding all the emissions of running a heated greenhouse.</p>
+<p>And, he asks, how far down the life cycle should you go? He discovered early in his research that the methods used to prepare foods to be eaten can have a huge impact; boiling potatoes accounts for fully half their carbon footprint. Ultimately, it's a mistake to look at just one part of the food chain. You could have a policy where you're going to really pressurise farmers to try to get emissions down, but decarbonising fuel and electricity is a much more effective method of protecting the environment, he says.</p>
+<p>Another of Edwards-Jones's research projects involved visiting farm workers in each of the above countries to assess their health and well-being. 'We found that farm workers in Kenya had better physical and mental health than the average Kenyan,' he says, attributing the difference to both better income and to the benefits – housing, schools, medical care – provided by their large corporate employers. He finds it ironic that after years of 'trade not aid' all of a sudden people are starting to say the UK shouldn't be importing food from Africa.</p>
+<p>The other problem with insisting on locally grown food, he says, is that the UK is not suited to growing most fruits and vegetables – the key elements in a healthy diet. These crops need our best land – which means demoting other crops that do grow well in the UK to lower quality land. 'There's a domino effect so that increasing self sufficiency may, from an environmental perspective, be quite bad,' he says.</p>
+</div>`,
+
+2:`<div class="pass-title">Egypt's ancient boat-builders</div>
+<div class="pass-sub">Archaeological discoveries on Egypt's Red Sea coast indicate that the region's ancient inhabitants were a skilled seafaring people</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span>The scenes carved into a wall of an Egyptian <strong>temple</strong> dating from the 15th century BC, tell of a remarkable sea voyage from a mysterious land known as Punt, or 'Land of God'. They show a fleet of ships bearing exotic cargo, navigating through high-crested waves on a journey. The exact meaning of these detailed carvings has divided Egyptologists ever since they were discovered in the mid-19th century. Some people have argued that Punt was not on the sea, or a fictitious place altogether, 'says Oxford University Egyptologist John Baines. However, a series of remarkable discoveries on a desolate stretch of Egypt's Red Sea coast has settled the debate. 'These finds remove all doubt that you reach Punt by sea.' Baines says. 'The Egyptians must have had considerable seagoing experience.'</p>
+<p><span class="para-letter">B</span>The archaeologists behind these discoveries are Kathryn Bard of Boston University, USA, and Rodolfo Fattovich of Orientale University, Italy. From 2002 they spent several weeks each year examining a dried-up lagoon known in Egypt as Mersa Gawasis, and the coastal cliffs nearby. They were searching for signs of a <strong>harbour</strong> that might have sheltered merchant ships like those depicted in the wall carvings. Finally, in December 2004, Bard was clearing what she thought was the back wall of a rock shelter when she put her hand through the sand into an open space, and uncovered a hemispherical cave about 5 metres across and 2 metres high. The cave's <strong>entrance</strong> was carved into an exact rectangle and was clearly not a natural formation. Inside, the archaeologists found shattered storage jars, broken boxes made from cedar planks, and five grinding stones. A pottery fragment inscribed with the name of Amenemhat III, a pharaoh who ruled Egypt around 1800 BC, helped the team pinpoint the cave's age.</p>
+<p><span class="para-letter">C</span>Not long afterwards, Bard and Fattovich came across a larger cave, reinforced with old wooden timbers and stone anchors, the first conclusive evidence of large-scale Egyptian seafaring ever discovered. Over the next few years, they uncovered the hidden remnants of an ancient boat-building and seafaring community. Many of the artefacts found were full of <strong>holes</strong> – the work of tiny marine animals known as shipworms. In addition to eight caves, Bard and Fattovich found remains of five mud-brick ramps that might have been used to ease ships into the water. One cave contained hundreds of metres of rope, expertly coiled and stacked.</p>
+<p><span class="para-letter">D</span>Material connecting Mersa Gawasis to Punt accumulated both inside and outside the caves. A few hundred metres from the cliffs lie piles of crumbled stone and conch shells – most probable the remains of altars. Among these are stones carved with inscriptions that specifically mention missions to Punt. As if that weren't enough, among the remnants found outside one cave were two planks marked with directions for assembling a ship. One of them bore an inscription still partly legible after 3,800 years: 'Year 8 under his majesty the king of Upper and Lower Egypt……given life forever….of wonderful things of Punt.'</p>
+<p><span class="para-letter">E</span>While the Mersa Gawasis artefacts have answered some questions, they have raised others. For instance, how did the expeditions to Punt actually work, and how did the Egyptians construct vessels that could make a round-trip voyage of over 3,000 kilometres? Cheryl Ward, a maritime archaeologist at Coastal Carolina University in South Carolina, USA, has gone some way to answering these questions. She spent three years building a full-scale reconstruction of a ship that would have docked in the lagoon of Mersa Gawasis. Ward has determined that unlike modern vessels, the Egyptian ship was essentially one giant hull. The Egyptian ships were also unique in that they were held together with fittings that needed no metal fasteners, and could be taken apart and put back together again. 'From the very beginning, the Egyptians were building boats that could be disassembled, and that makes them different from anyone else,' Ward says.</p>
+<p><span class="para-letter">F</span>For all the skill and craftsmanship evident in the Mersa Gawasis caves, ancient Egypt's ocean voyages were most likely an exception to the usual modes of trade, born out of a necessity to obtain precious materials, such as incense and aromatic resins. For most of Egypt's history these goods had moved along established routes across the eastern desert and through modern-day Sudan. But around the time Mersa Gawasis came into use, it seems a hostile new kingdom to the south cut Egypt off from its supply of exotic materials. 'If they could have gone overland, it would have been much easier than bringing timbers from Lebanon, building ships on the upper Nile, taking them apart and carrying them across the desert,' Bard says. 'They weren't stupid – no one wants to do things the hard way. But geopolitically, they had no other choice.' Fattovich suggests that there were probably only 15 to 20 expeditions over some 400 years, about one every two decades. After that Mersa Gawasis fell out of use, probably because either there was no longer enough water in the lagoon to float ships, or overland links improved, or alternative sites were found. The last sailors to use the lagoon sealed up their equipment and shelters behind mud bricks and sand to await expeditions that never came.</p>
+</div>`,
+
+3:`<div class="pass-title">The communication of science</div>
+<div class="pass-body">
+<p>Science plays an increasingly significant role in peoples lives, making the communication by journalists in the popular media of scientific developments more important than ever. Yet such communication is fraught with challenges that can easily distort discussions and lead to unnecessary confusion.</p>
+<p>Some problems stem from the esoteric nature of current research and are the associated difficulty of coming up with sufficiently faithful terminology. Abstraction and complexity are not signs that a given scientific direction is wrong, but are instead a tribute to the success of human ingenuity in meeting the challenges that nature presents. They can, however, make communication more difficult.</p>
+<p>But many of the biggest challenges for scientific reporting arise because in areas of evolving research, scientists tend to be specialists, and often only partly realise the significance of any particular advance or development. Since that partial understanding applies to most of the scientific developments that directly affect people's lives, such as cancer research and diet studies, learning how to overcome it is critical to stimulating a more informed scientific debate among the broader public.</p>
+<p>Ambiguous word choices are the source of some misunderstandings. Scientists often employ common terminology, to which they then assign a specific meaning that is impossible to fathom without a precise definition. Take Einstein's famous theory of relativity. The term 'relativity' here is intrinsically misleading. Many interpret the theory to mean that everything is relative and there are no absolutes. Yet although the measurements any observer makes depend on his coordinates and reference frame, according to Einstein's theory, the physical phenomena he measures, in fact, have an invariant description that transcends that observer's particular coordinates. The physical phenomena are not relative. Even Einstein admitted that the term relativity was probably misleading.</p>
+<p>But not all communication problems stem solely from poor word choices. Some are inherent in the intrinsically complex nature of much of modern science. Science sometimes transcends this limitation: remarkably, chemists were able to detail the precise chemical processes involved in the destruction of the ozone layer, making the evidence that chlorofluorocarbon gases (Freon, for example) were destroying the ozone layer successfully conveyed to the public.</p>
+<p>How journalists report scientific developments on vital issues of the day that are less well understood, or in which the connection is less direct, is a more complicated question. Global warming patterns are a case in point. Even if we understand some effects of carbon dioxide in the atmosphere, it is difficult to predict the precise chain of events that a marked increase in carbon dioxide will cause. The distillation of results presented to the public in such cases should reflect at least some of the subtleties of the most current developments. Balanced reporting, of course, usually helps public understanding. Journalists should seek to offer balance by providing opposing or competitive views on any controversial issue. But almost all newly discovered results will have some supporters and some opponents, and only time and more evidence will sort out the true story. However, a real problem in the global warming debate was that the story was reported in the press in a way that suggested some scientists believed it was a legitimate issue and some didn't, even long after the bulk of the scientific community had recognized the seriousness of the problem.</p>
+<p>A better understanding by the general public of the mathematical significance of results would help to clarify many scientific discussions. Statistical analysis can show whether particular results are significant or could occur simply by chance. A few years ago, the Harvard University faculty was tortured by empty debates over the relative intrinsic differences in the scientific abilities of men and women. One of the more amusing aspects of the discussion was that those who believed in the differences and those who didn't used the same evidence in their opposing arguments about gender-specific scientific ability. How could that be? The answer is that the data did show gender differences, but no statistically significant differences in inherent scientific ability based on gender.</p>
+<p>There are steps we can take to improve public understanding of scientific developments. The first would be to inculcate greater understanding and acceptance of indirect scientific evidence not directly observable by human scientists. The information from an unmanned space mission is no less legitimate than the information from one in which people are on board. Second, we might need different standards for evaluating science with urgent policy implications as opposed to research with a purely theoretical value. Third, it would be better if scientists were more prepared to discuss the mathematical significance of their results, and if the public didn't treat maths as quite so scary: statistics, which tell us the uncertainty in a measurement, give us the tools to evaluate new developments fully.</p>
+<p>But fourth, and most important, people have to recognise that science can be complex. If we accept only straightforward stories, the description will necessarily be distorted. When advances are subtle or complicated, scientists should be willing to go the extra distance to give proper explanations, and the public should be more patient about the truth. Even so, some difficulties are unavoidable. Most developments reflect work in progress, so the story is complex because no one yet knows the big picture. Although the more involved story might not have the same immediate appeal, the truth in the end will always be far more interesting.</p>
+</div>`
+};
+
+/* ── ANSWER KEY ── */
+const AK={
+  1:'scarcity',2:'afford',3:'exported',4:'storing',5:'technology',
+  6:'genetically-engineered',7:'credit',8:'tools',
+  9:'false',10:'true',11:'not given',12:'not given',13:'not given',
+  14:'F',15:'A',16:'E',17:'F',
+  18:'temple',19:'harbour',20:'entrance',21:'holes',
+  22:'C',23:'B',24:'C',25:'A',26:'D',
+  27:'A',28:'B',29:'C',30:'D',
+  31:'no',32:'yes',33:'not given',34:'not given',
+  35:'F',36:'B',37:'I',38:'G',39:'C',40:'A'
+};
+
+const SUMWORDS={A:'complicated',B:'observable',C:'data',D:'proposals',E:'immediate',F:'misunderstandings',G:'open',H:'distorted',I:'implications',J:'miscalculations'};
+
+/* ── RENDER QUESTIONS ── */
+let ans={};
+const sv=(n)=>ans[n]||'';
+
+function fi(n){
+  return `<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input value="${sv(n)}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>`;
+}
+function tfnOpts(n,type){
+  const opts=type==='ynn'?[['yes','YES'],['no','NO'],['not given','NOT GIVEN']]:[['true','TRUE'],['false','FALSE'],['not given','NOT GIVEN']];
+  return `<div class="tfn-opts">${opts.map(([v,l])=>`<label class="tfn-opt"><input type="radio" name="q${n}" value="${v}" ${sv(n)===v?'checked':''} onchange="setAns(${n},this.value)"><span>${l}</span></label>`).join('')}</div>`;
+}
+function tfnBlock(n,text,type='tfn'){
+  return `<div class="qitem" id="qi${n}"><div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>${tfnOpts(n,type)}</div>`;
+}
+function mcqBlock(n,text,opts){
+  const entries=Object.entries(opts);
+  return `<div class="qitem" id="qi${n}"><div class="qrow"><span class="qno">${n}</span><span>${text}</span></div><div class="mcq-opts">${entries.map(([k,v])=>`<label class="mcq-opt"><input type="radio" name="q${n}" value="${k}" ${sv(n)===k?'checked':''} onchange="setAns(${n},this.value)"><span class="mcq-let">${k}</span><span>${v}</span></label>`).join('')}</div></div>`;
+}
+function paraMatchRow(n,text,opts){
+  return `<div class="ph-row" id="qi${n}"><span class="ph-no">${n}</span><span style="flex:1;font-size:13px;line-height:1.5">${text}</span><select class="qsel" onchange="setAns(${n},this.value)"><option value="">—</option>${opts.map(o=>`<option value="${o}"${sv(n)===o?' selected':''}>${o}</option>`).join('')}</select></div>`;
+}
+function archRow(n,text,archs){
+  return `<div class="ph-row" id="qi${n}"><span class="ph-no">${n}</span><span style="flex:1;font-size:13px;line-height:1.5">${text}</span><select class="qsel" onchange="setAns(${n},this.value)"><option value="">—</option>${archs.map(a=>`<option value="${a.v}"${sv(n)===a.v?' selected':''}>${a.v} – ${a.t}</option>`).join('')}</select></div>`;
+}
+function sumSel(n,wlist){
+  return `<select class="qsel" id="qi${n}" onchange="setAns(${n},this.value)"><option value="">—</option>${wlist.map(w=>`<option value="${w.v}"${sv(n)===w.v?' selected':''}>${w.v} – ${w.t}</option>`).join('')}</select>`;
+}
+
+function renderQ(p){if(p===1)return renderQ1();if(p===2)return renderQ2();return renderQ3();}
+
+function renderQ1(){
+  return `<div class="qs">
+  <div class="qs-instr">Questions 1–8<br>Complete the notes below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>Write your answers in boxes 1–8 on your answer sheet.</div>
+  <div class="notes-wrap">
+    <div class="notes-head">The problem of world hunger</div>
+    <div class="notes-sec-title">CAUSE</div>
+    <p class="notes-plain">Some scientists see world hunger as due to a general ${fi(1)} of food.</p>
+    <p class="notes-plain">But it may be because:</p>
+    <div class="notes-li">hungry people cannot ${fi(2)}</div>
+    <div class="notes-li">food is not available because it has been ${fi(3)}</div>
+    <div class="notes-sec-title">SOLUTION</div>
+    <div class="notes-li">provide support for subsistence farmers in growing and ${fi(4)} their food</div>
+    <div class="notes-sec-title">ADDITIONAL RECOMMENDATIONS</div>
+    <div class="notes-li">don't use ${fi(5)} to increase food production,<br><span style="padding-left:18px">e.g. ${fi(6)} varieties of maize are better for poor farmers as the seed can be replanted</span></div>
+    <div class="notes-li">don't provide opportunities for farmers to have ${fi(7)} – too risky</div>
+    <div class="notes-li">don't do research into intensifying commercial farming</div>
+    <div class="notes-li">do improve techniques and ${fi(8)} available to subsistence farmers</div>
+  </div>
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 9–13<br>Do the following statements agree with the information given in Reading Passage 1?<br>In boxes 9–13 on your answer sheet, write:<br><strong>TRUE</strong> &nbsp;&nbsp;if the statement agrees with the information<br><strong>FALSE</strong> &nbsp;&nbsp;if the statement contradicts the information<br><strong>NOT GIVEN</strong> &nbsp;&nbsp;if there is no information on this</div>
+  ${tfnBlock(9,'Importing sugar to the UK from other parts of Europe is less environmentally harmful than importing sugar from Africa.')}
+  ${tfnBlock(10,'The way in which some foods are cooked may affect their impact on the environment.')}
+  ${tfnBlock(11,'The best way to reduce harm to the environment is to oblige farmers to use more environmentally friendly farming methods.')}
+  ${tfnBlock(12,'Imports of food to the UK from African countries such as Kenya have fallen recently.')}
+  ${tfnBlock(13,'Growing fruit and vegetables is better for the environment than raising animals for food.')}
+  </div>`;
+}
+
+function renderQ2(){
+  const PARASOPTS=['A','B','C','D','E','F'];
+  const ARCHS=[{v:'A',t:'John Baines'},{v:'B',t:'Kathryn Bard'},{v:'C',t:'Rodolfo Fattovich'},{v:'D',t:'Cheryl Ward'}];
+  return `<div class="qs">
+  <div class="qs-instr">Questions 14–17<br>Reading Passage 2 has six paragraphs, <strong>A–F</strong>.<br>Which paragraph contains the following information?<br>Write the correct letter, <strong>A–F</strong> in boxes 14–17 on your answer sheet.<br><em><strong>NB</strong> You may use any letter more than once.</em></div>
+  ${paraMatchRow(14,'possible reasons why the site of Mersa Gawasis was abandoned',PARASOPTS)}
+  ${paraMatchRow(15,'mention of a lack of agreement about an archaeological discovery',PARASOPTS)}
+  ${paraMatchRow(16,'reference to a study which involved copying ancient Egyptian boat-building techniques',PARASOPTS)}
+  ${paraMatchRow(17,'a reason why the ancient Egyptians needed to import goods by sea',PARASOPTS)}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 18–21<br>Complete the sentences below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>Write your answers in boxes 18–21 on your answer sheet.</div>
+  <div class="qitem" id="qi18"><div class="qrow"><span class="qno">18</span><span style="flex:1">Illustrations of merchant ships sailing from Punt were found on wall carvings in an ancient ${fi(18)} in Egypt.</span></div></div>
+  <div class="qitem" id="qi19"><div class="qrow"><span class="qno">19</span><span style="flex:1">Bard and Fattovich hoped to find evidence of a ${fi(19)} in the area of Mersa Gawasis.</span></div></div>
+  <div class="qitem" id="qi20"><div class="qrow"><span class="qno">20</span><span style="flex:1">When Bard first discovered a cave at Mersa Gawasis, the shape of its ${fi(20)} indicated that it was man-made.</span></div></div>
+  <div class="qitem" id="qi21"><div class="qrow"><span class="qno">21</span><span style="flex:1">Bard and Fattovich discovered a considerable number of objects that had ${fi(21)} made by small sea creatures.</span></div></div>
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 22–26<br>Look at the following statements (Questions 22–26) and the list of archaeologists below.<br>Match each statement with the correct archaeologist <strong>A, B, C</strong> or <strong>D</strong>.<br>Write the correct letter, <strong>A, B, C</strong> or <strong>D</strong>, in boxes 22–26 on your answer sheet.<br><em><strong>NB</strong> You may use any letter more than once.</em></div>
+  <div class="abox"><div class="abox-title">List of archaeologists</div><div class="abox-body">${ARCHS.map(a=>`<div class="arow"><span class="arl">${a.v}</span>${a.t}</div>`).join('')}</div></div>
+  ${archRow(22,'Ancient Egyptian sea voyages were probably relatively infrequent.',ARCHS)}
+  ${archRow(23,'It is now certain that the ancient Egyptians sailed to Punt.',ARCHS)}
+  ${archRow(24,'During a certain period, Egyptians were forced to use sea rather than overland trade routes.',ARCHS)}
+  ${archRow(25,'It has been suggested that Punt never existed.',ARCHS)}
+  ${archRow(26,'The construction of ancient Egyptian ships was unlike any other.',ARCHS)}
+  </div>`;
+}
+
+function renderQ3(){
+  const WLIST=[{v:'A',t:'complicated'},{v:'B',t:'observable'},{v:'C',t:'data'},{v:'D',t:'proposals'},{v:'E',t:'immediate'},{v:'F',t:'misunderstandings'},{v:'G',t:'open'},{v:'H',t:'distorted'},{v:'I',t:'implications'},{v:'J',t:'miscalculations'}];
+  return `<div class="qs">
+  <div class="qs-instr">Questions 27–30<br>Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.<br>Write the correct letter in boxes 27–30 on your answer sheet.</div>
+  ${mcqBlock(27,'Why does the writer say we particularly need to pay attention to the communication of science?',{A:'Scientific developments are affecting everyone more and more.',B:'There is too little discussion of scientific research nowadays.',C:'There are now so many scientific research projects.',D:'Scientists need wider public support.'})}
+  ${mcqBlock(28,'In the second paragraph, the writer says it may be difficult to choose the appropriate terminology to describe scientific developments because',{A:'research findings can be interpreted very differently.',B:'the nature of modern science is inherently complicated.',C:'scientists are the only people who can understand their research.',D:'the public is so critical of the findings of scientists.'})}
+  ${mcqBlock(29,'The writer refers to the term <em>relativity</em> as an example of',{A:"Einstein's deliberate deception of the public.",B:'a scientific word used to describe a physical phenomenon.',C:'the use of a generally used word to describe a scientific concept.',D:'the absolute nature of scientific theories.'})}
+  ${mcqBlock(30,'What example does the writer cite as a successful scientific explanation of a complicated issue?',{A:'the results of diet studies',B:'the developments in cancer research',C:'the explanation of the theory of relativity',D:'the destruction of the ozone layer'})}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 31–34<br>Do the following statements agree with the <em>views of the writer</em> in Reading Passage 3?<br>In boxes 31–34 on your answer sheet, write:<br><strong>YES</strong> &nbsp;&nbsp;if the statement agrees with the views of the writer<br><strong>NO</strong> &nbsp;&nbsp;if the statement contradicts the views of the writer<br><strong>NOT GIVEN</strong> &nbsp;&nbsp;if it is impossible to say what the writer thinks about this</div>
+  ${tfnBlock(31,'Reporting of different viewpoints on global warming tends to lead to a fuller appreciation of the issues.','ynn')}
+  ${tfnBlock(32,"The media's attempt to present both sides of the global warming issue went on for too long.",'ynn')}
+  ${tfnBlock(33,'Explaining the mathematical significance of experimental results would confuse the public.','ynn')}
+  ${tfnBlock(34,'In the Harvard debate, it would have been better to pay more attention to the discoveries made by male and female scientists.','ynn')}
+  </div>
+  <div class="qs">
+  <div class="qs-instr">Questions 35–40<br>Complete the summary using the list of words, <strong>A–J</strong> below.<br>Write the correct letter, <strong>A–J</strong> in boxes 35–40 on your answer sheet.</div>
+  <div class="hbox"><div class="hbox-title">Word List</div><div class="hbox-body" style="display:grid;grid-template-columns:1fr 1fr;gap:3px 20px">${WLIST.map(w=>`<div class="hrow"><span class="arl">${w.v}</span>${w.t}</div>`).join('')}</div></div>
+  <div class="sum-body">
+    <div class="sum-text">
+      Several possible changes could reduce ${sumSel(35,WLIST)} in the reporting of science. The public needs to recognise that scientific evidence does not need to be ${sumSel(36,WLIST)} by people to be valid. The way theoretical research is judged may be different from the way research with practical ${sumSel(37,WLIST)} is. Scientists should be more ${sumSel(38,WLIST)} about the mathematical significance of their findings and the public should learn to be more comfortable with numerical ${sumSel(39,WLIST)}. Most importantly, scientists, journalists and the public must accept that science and science reporting is necessarily ${sumSel(40,WLIST)}.
+    </div>
+  </div>
+  </div>`;
+}
+
+/* ── STATE ── */
+let curPart=1;
+const pbarDescs={1:'Read the text and answer questions 1–13.',2:'Read the text and answer questions 14–26.',3:'Read the text and answer questions 27–40.'};
+const pRanges={1:[1,13],2:[14,26],3:[27,40]};
+
+function goPart(p){
+  if(p<1||p>3)return;
+  curPart=p;
+  document.getElementById('pbar-title').textContent='Passage '+p;
+  document.getElementById('pbar-desc').textContent='\u00a0\u00a0'+pbarDescs[p];
+  document.getElementById('ppane').innerHTML=PASSAGES[p];
+  document.getElementById('qpane').innerHTML=renderQ(p);
+  renderPills();
+  document.getElementById('ppane').scrollTop=0;
+  document.getElementById('qpane').scrollTop=0;
+  applyFontSizes();
+}
+
+function setAns(n,v){ans[n]=v.trim();renderPills();}
+
+function renderPills(){
+  const[s,e]=pRanges[curPart];
+  for(let p=1;p<=3;p++){
+    const[ps,pe]=pRanges[p];
+    let c=0;for(let i=ps;i<=pe;i++)if(ans[i]&&ans[i].trim()!=='')c++;
+    if(p!==curPart){const el=document.getElementById('pts'+p);if(el)el.textContent=`${c} of ${pe-ps+1}`;}
+  }
+  if(curPart===1){
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-pills').innerHTML=h;
+    document.getElementById('bnav-lbl1').style.color='#222';
+    const l2=document.getElementById('bnav-lbl2');if(l2)l2.style.color='#666';
+    const l3=document.getElementById('bnav-lbl3');if(l3)l3.style.color='#666';
+  } else if(curPart===2){
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#222;font-weight:700">Passage 2</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+    const[ps3,pe3]=pRanges[3];let c3=0;for(let i=ps3;i<=pe3;i++)if(ans[i]&&ans[i]!=='')c3++;
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#666">Passage 3</span><span class="bnav-pscore" id="pts3">${c3} of ${pe3-ps3+1}</span>`;
+  } else {
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    const[ps2,pe2]=pRanges[2];let c2=0;for(let i=ps2;i<=pe2;i++)if(ans[i]&&ans[i]!=='')c2++;
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#666">Passage 2</span><span class="bnav-pscore" id="pts2">${c2} of ${pe2-ps2+1}</span>`;
+    let h='';for(let i=s;i<=e;i++){const a=ans[i]&&ans[i]!=='';h+=`<div class="qpill${a?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;}
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#222;font-weight:700">Passage 3</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+  }
+}
+
+function scrollToQ(n){const el=document.getElementById('qi'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+/* ── HIGHLIGHT ── */
+const hlTip=document.getElementById('hl-tip');
+let hlRange=null;
+function isInPane(node){const pp=document.getElementById('ppane');const qp=document.getElementById('qpane');return pp.contains(node)||qp.contains(node);}
+document.addEventListener('mouseup',e=>{
+  if(e.target===hlTip)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hlTip.style.display='none';return;}
+  const range=sel.getRangeAt(0);
+  if(!isInPane(range.commonAncestorContainer)){hlTip.style.display='none';return;}
+  hlRange=range.cloneRange();
+  const r=range.getBoundingClientRect();
+  hlTip.style.left=(r.left+r.width/2-38)+'px';
+  hlTip.style.top=(r.top+window.scrollY-34)+'px';
+  hlTip.style.display='block';
+});
+document.addEventListener('mousedown',e=>{if(e.target!==hlTip)hlTip.style.display='none';});
+hlTip.addEventListener('click',()=>{
+  if(!hlRange)return;
+  const sp=document.createElement('span');sp.className='hl';sp.onclick=function(){this.outerHTML=this.innerHTML;};sp.title='Click to remove';
+  try{hlRange.surroundContents(sp);}catch(ex){const f=hlRange.extractContents();sp.appendChild(f);hlRange.insertNode(sp);}
+  hlTip.style.display='none';window.getSelection().removeAllRanges();
+});
+
+/* ── RESIZABLE DIVIDER ── */
+let drag=false,dStartX,dStartW;
+const divEl=document.getElementById('divider'),ppEl=document.getElementById('ppane');
+divEl.addEventListener('mousedown',e=>{drag=true;dStartX=e.clientX;dStartW=ppEl.offsetWidth;document.body.style.cursor='col-resize';document.body.style.userSelect='none';});
+document.addEventListener('mousemove',e=>{if(!drag)return;const tot=document.getElementById('main').offsetWidth-10;ppEl.style.width=Math.max(240,Math.min(tot-240,dStartW+(e.clientX-dStartX)))+'px';});
+document.addEventListener('mouseup',()=>{drag=false;document.body.style.cursor='';document.body.style.userSelect='';});
+
+/* ── RESULTS ── */
+function normalizeAns(v){
+  const s=v.trim().toLowerCase();
+  if(s==='true')return 'true';
+  if(s==='false')return 'false';
+  if(s==='not given')return 'not given';
+  if(s==='yes')return 'yes';
+  if(s==='no')return 'no';
+  return s;
+}
+function isCorrect(n){return normalizeAns(ans[n]||'')===normalizeAns(AK[n].toString());}
+
+function displayAK(n){
+  const k=AK[n].toString();
+  if(n>=35&&n<=40){const L=k.toUpperCase();return L+' ('+SUMWORDS[L]+')';}
+  if(k==='true')return 'TRUE';
+  if(k==='false')return 'FALSE';
+  if(k==='not given')return 'NOT GIVEN';
+  if(k==='yes')return 'YES';
+  if(k==='no')return 'NO';
+  if(k.length===1)return k.toUpperCase();
+  return k.charAt(0).toUpperCase()+k.slice(1);
+}
+
+function showResults(){
+  const partNames={1:'Passage 1 – New perspectives on food production (Q1–13)',2:"Passage 2 – Egypt's ancient boat-builders (Q14–26)",3:'Passage 3 – The communication of science (Q27–40)'};
+  let total=0,html='';
+  for(let p=1;p<=3;p++){
+    const[s,e]=pRanges[p];let pc=0,rows='';
+    for(let i=s;i<=e;i++){
+      const ok=isCorrect(i);if(ok){pc++;total++;}
+      const ua=(ans[i]||'').trim()||'—';
+      rows+=`<tr class="${ok?'rr-ok':'rr-no'}">
+        <td><strong>${i}</strong></td>
+        <td>${ua}</td>
+        <td class="mc">${displayAK(i)}</td>
+        <td class="${ok?'mc':'mw'}">${ok?'✓':'✗'}</td>
+      </tr>`;
+    }
+    const tot2=e-s+1,pct=Math.round(pc/tot2*100),bc=pct>=70?'good':(pct>=50?'ok':'bad');
+    html+=`<div class="rm-part"><div class="rm-ph">${partNames[p]}<span class="rm-badge ${bc}">${pc}/${tot2} (${pct}%)</span></div>
+      <table class="rm-tbl"><thead><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  }
+  const pct=Math.round(total/40*100);
+  const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':total>=15?'5.0':total>=13?'4.5':'4.0';
+  html+=`<div class="total-strip"><span class="ts-lbl">Total Score</span><div><div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div><div class="ts-band">Estimated Band Score: <strong>${band}</strong></div></div></div>`;
+  document.getElementById('res-body').innerHTML=html;
+  document.getElementById('res-overlay').style.display='flex';
+}
+function closeResults(){document.getElementById('res-overlay').style.display='none';}
+
+/* ── FONT SIZE ── */
+let fsPass=14,fsQ=13;
+const FS_MIN=10,FS_MAX=22;
+function changeFontSize(which,delta){
+  if(which==='pass'){fsPass=Math.max(FS_MIN,Math.min(FS_MAX,fsPass+delta));document.getElementById('fsz-pass-val').textContent=fsPass+'px';}
+  else{fsQ=Math.max(FS_MIN,Math.min(FS_MAX,fsQ+delta));document.getElementById('fsz-q-val').textContent=fsQ+'px';}
+  applyFontSizes();
+}
+function applyFontSizes(){
+  const pp=document.getElementById('ppane');if(pp)pp.querySelectorAll('p').forEach(el=>el.style.fontSize=fsPass+'px');
+  const qp=document.getElementById('qpane');if(qp)qp.style.fontSize=fsQ+'px';
+}
+function toggleMenu(){document.getElementById('menu-dropdown').classList.toggle('open');}
+document.addEventListener('click',e=>{const w=document.getElementById('menu-wrap');if(w&&!w.contains(e.target))document.getElementById('menu-dropdown').classList.remove('open');});
+
+goPart(1);
+</script>
+</body>
+</html>

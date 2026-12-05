@@ -1,0 +1,390 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, IELTS target configuration, and dashboard layout.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "targetBand": { "type": "number" },
+        "examDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "dailyStudyGoalMins": { "type": "integer" },
+        "dailyFocusGoalMins": { "type": "integer" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "widgetOrder": { "type": "array" },
+        "hiddenWidgets": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "targetBand", "examDate", "dailyStudyGoalMins", "dailyFocusGoalMins", "theme", "widgetOrder", "hiddenWidgets", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Logged IELTS study session across core skills.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "skill": { "type": "string", "enum": ["Listening", "Reading", "Writing", "Speaking", "Vocabulary", "Grammar"] },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "durationMins": { "type": "integer" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "quality": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "sourceFocusId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "skill", "topic", "durationMins", "date", "quality", "notes", "sourceFocusId", "createdAt", "updatedAt"]
+    },
+    "MockTest": {
+      "title": "MockTest",
+      "description": "Full or partial IELTS mock test band scores.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "listening": { "type": "number" },
+        "reading": { "type": "number" },
+        "writing": { "type": "number" },
+        "speaking": { "type": "number" },
+        "overall": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "date", "listening", "reading", "writing", "speaking", "overall", "notes", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Recurring daily discipline habit with completed date tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["IELTS", "Mindset", "Health", "Discipline"] },
+        "targetPerWeek": { "type": "integer" },
+        "completedDates": { "type": "array" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "category", "targetPerWeek", "completedDates", "archived", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Actionable study task or preparation milestone.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "skill": { "type": "string", "enum": ["Listening", "Reading", "Writing", "Speaking", "General"] },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+        "dueDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "completed"] },
+        "estimatedMins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "skill", "priority", "dueDate", "status", "estimatedMins", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Deep-work timer session linked to study skills and distractions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "skill": { "type": "string", "enum": ["Listening", "Reading", "Writing", "Speaking", "General"] },
+        "durationMins": { "type": "integer" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "completed": { "type": "boolean" },
+        "distractionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "label", "skill", "durationMins", "date", "completed", "distractionCount", "createdAt", "updatedAt"]
+    },
+    "DistractionLog": {
+      "title": "DistractionLog",
+      "description": "Self-control distraction and impulse resistance record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "trigger": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Social Media", "Notifications", "Procrastination", "Environment", "Fatigue"] },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "minutesLost": { "type": "integer" },
+        "resisted": { "type": "boolean" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "actionTaken": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "trigger", "category", "severity", "minutesLost", "resisted", "date", "actionTaken", "createdAt", "updatedAt"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Measurable IELTS or discipline milestone.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Band Target", "Vocabulary", "Practice Volume", "Discipline"] },
+        "currentValue": { "type": "number" },
+        "targetValue": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "deadline": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "category", "currentValue", "targetValue", "unit", "deadline", "status", "createdAt", "updatedAt"]
+    },
+    "WeeklyReview": {
+      "title": "WeeklyReview",
+      "description": "Weekly retrospective combining auto-aggregated metrics and reflections.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "weekStart": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "weekEnd": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "totalStudyMins": { "type": "integer" },
+        "totalFocusMins": { "type": "integer" },
+        "tasksCompleted": { "type": "integer" },
+        "habitRate": { "type": "integer" },
+        "distractionsCount": { "type": "integer" },
+        "wins": { "type": "string", "maxLength": 1000 },
+        "bottlenecks": { "type": "string", "maxLength": 1000 },
+        "nextWeekFocus": { "type": "string", "maxLength": 1000 },
+        "rating": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "weekStart", "weekEnd", "totalStudyMins", "totalFocusMins", "tasksCompleted", "habitRate", "distractionsCount", "wins", "bottlenecks", "nextWeekFocus", "rating", "createdAt", "updatedAt"]
+    },
+    "ReadingAttempt": {
+      "title": "ReadingAttempt",
+      "description": "Completed CDI IELTS Reading passage attempt with answers and wrong question IDs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "passageId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "passageTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "passagePart": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["practice", "exam"] },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "band": { "type": "number" },
+        "durationSecs": { "type": "integer" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "answers": { "type": "object" },
+        "wrongIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "passageId", "passageTitle", "passagePart", "mode", "score", "total", "band", "durationSecs", "date", "answers", "wrongIds", "createdAt", "updatedAt"]
+    },
+    "ReadingMockAttempt": {
+      "title": "ReadingMockAttempt",
+      "description": "Completed 40-question CDI IELTS Full Reading Mock attempt with per-passage breakdown and wrong question IDs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mockId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "mockTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mode": { "type": "string", "enum": ["practice", "exam"] },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "p1Score": { "type": "integer" },
+        "p2Score": { "type": "integer" },
+        "p3Score": { "type": "integer" },
+        "band": { "type": "number" },
+        "durationSecs": { "type": "integer" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "answers": { "type": "object" },
+        "wrongIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "mockId", "mockTitle", "mode", "score", "total", "p1Score", "p2Score", "p3Score", "band", "durationSecs", "date", "answers", "wrongIds", "createdAt", "updatedAt"]
+    },
+    "ListeningMockAttempt": {
+      "title": "ListeningMockAttempt",
+      "description": "Completed 40-to-49-question CDI IELTS Listening Mock attempt with per-part breakdown and wrong question IDs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mockId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "mockTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mode": { "type": "string", "enum": ["practice", "exam"] },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "p1Score": { "type": "integer" },
+        "p2Score": { "type": "integer" },
+        "p3Score": { "type": "integer" },
+        "p4Score": { "type": "integer" },
+        "band": { "type": "number" },
+        "durationSecs": { "type": "integer" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "answers": { "type": "object" },
+        "wrongIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "mockId", "mockTitle", "mode", "score", "total", "p1Score", "p2Score", "p3Score", "p4Score", "band", "durationSecs", "date", "answers", "wrongIds", "createdAt", "updatedAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Curated or uploaded IELTS/academic article with highlights, bookmarks, comprehension notes, and reading progress.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 260 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "level": { "type": "string", "enum": ["B1", "B2", "B2–C1", "C1", "C2", "IELTS"] },
+        "sourceType": { "type": "string", "enum": ["pdf", "docx", "txt", "manual"] },
+        "pdfUrl": { "type": "string", "maxLength": 300 },
+        "paragraphs": { "type": "array" },
+        "collocations": { "type": "array" },
+        "prompts": { "type": "array" },
+        "highlights": { "type": "array" },
+        "bookmarks": { "type": "array" },
+        "comprehension": { "type": "object" },
+        "wordCount": { "type": "integer" },
+        "estimatedMins": { "type": "integer" },
+        "readingProgress": { "type": "integer" },
+        "timeSpentMins": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "completed": { "type": "boolean" },
+        "isBuiltIn": { "type": "boolean" },
+        "addedDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "lastReadDate": { "type": "string", "maxLength": 10 },
+        "completedDate": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "subtitle", "category", "level", "sourceType", "pdfUrl", "paragraphs", "collocations", "prompts", "highlights", "bookmarks", "comprehension", "wordCount", "estimatedMins", "readingProgress", "timeSpentMins", "favorite", "completed", "isBuiltIn", "addedDate", "lastReadDate", "completedDate", "createdAt", "updatedAt"]
+    },
+    "VocabCard": {
+      "title": "VocabCard",
+      "description": "Saved English-Uzbek vocabulary card linked to an article or added manually.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "articleId": { "type": "string", "maxLength": 128 },
+        "articleTitle": { "type": "string", "maxLength": 180 },
+        "word": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "partOfSpeech": { "type": "string", "maxLength": 40 },
+        "phonetic": { "type": "string", "maxLength": 80 },
+        "uzbekMeaning": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "englishDefinition": { "type": "string", "maxLength": 600 },
+        "synonyms": { "type": "array" },
+        "exampleSentence": { "type": "string", "maxLength": 600 },
+        "mastery": { "type": "string", "enum": ["new", "learning", "mastered"] },
+        "reviewCount": { "type": "integer" },
+        "dateAdded": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "articleId", "articleTitle", "word", "partOfSpeech", "phonetic", "uzbekMeaning", "englishDefinition", "synonyms", "exampleSentence", "mastery", "reviewCount", "dateAdded", "createdAt", "updatedAt"]
+    },
+    "ArticleReadingLog": {
+      "title": "ArticleReadingLog",
+      "description": "Timed reading log for an article session powering Reading Analytics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "articleId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "articleTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "minutes": { "type": "integer" },
+        "progressAfter": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "articleId", "articleTitle", "category", "minutes", "progressAfter", "completed", "date", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, IELTS targets, and workspace preferences."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Study session records owned by the user."
+    },
+    "/users/{userId}/mockTests/{testId}": {
+      "schema": { "$ref": "#/entities/MockTest" },
+      "description": "IELTS mock test score records owned by the user."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "Daily discipline habits owned by the user."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Study tasks and milestones owned by the user."
+    },
+    "/users/{userId}/focusSessions/{focusId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Deep-work focus session records owned by the user."
+    },
+    "/users/{userId}/distractions/{distractionId}": {
+      "schema": { "$ref": "#/entities/DistractionLog" },
+      "description": "Self-control distraction and resistance logs owned by the user."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/Goal" },
+      "description": "Personal IELTS and discipline goals owned by the user."
+    },
+    "/users/{userId}/weeklyReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/WeeklyReview" },
+      "description": "Weekly retrospective records owned by the user."
+    },
+    "/users/{userId}/readingAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ReadingAttempt" },
+      "description": "Standalone CDI IELTS Reading passage attempts owned by the user."
+    },
+    "/users/{userId}/readingMockAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ReadingMockAttempt" },
+      "description": "Full 40-question CDI IELTS Reading Mock attempts owned by the user."
+    },
+    "/users/{userId}/listeningMockAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ListeningMockAttempt" },
+      "description": "Full 40-to-49-question CDI IELTS Listening Mock attempts owned by the user."
+    },
+    "/users/{userId}/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Curated and user-uploaded articles with highlights, bookmarks, and comprehension notes."
+    },
+    "/users/{userId}/vocabCards/{vocabId}": {
+      "schema": { "$ref": "#/entities/VocabCard" },
+      "description": "Vocabulary builder flashcards with English definitions and Uzbek meanings."
+    },
+    "/users/{userId}/articleLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ArticleReadingLog" },
+      "description": "Timed article reading logs powering Reading Analytics."
+    }
+  }
+}

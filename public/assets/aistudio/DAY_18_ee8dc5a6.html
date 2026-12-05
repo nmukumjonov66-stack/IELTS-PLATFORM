@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Test 9 (Day 28)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#222}
+#hdr{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1.5px solid #d0d0d0;background:#fff;flex-shrink:0}
+#hdr-left{display:flex;align-items:center;gap:14px}
+.ielts-badge{background:#c41230;color:#fff;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:19px;padding:3px 10px 4px;letter-spacing:0.5px;border-radius:2px;user-select:none;line-height:1.3}
+#tg-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#222;font-size:13px;font-weight:600;font-family:Arial,sans-serif;background:#fff;border:1.5px solid #d0d0d0;border-radius:22px;padding:5px 14px 5px 6px;transition:border-color .15s,box-shadow .15s}
+#tg-link:hover{border-color:#0088cc;box-shadow:0 0 0 2px rgba(0,136,204,.12);color:#0088cc}
+#tg-link .tg-circle{width:28px;height:28px;border-radius:50%;background:linear-gradient(to bottom,#2aabee,#229ed9);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#tg-link .tg-circle svg{width:16px;height:16px}
+#hdr-right{display:flex;align-items:center;gap:14px}
+#menu-wrap{position:relative}
+#menu-btn{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:4px;border-radius:4px}
+#menu-btn:hover{background:#f0f0f0}
+#menu-btn span{display:block;width:20px;height:2px;background:#444;border-radius:2px}
+#menu-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #d0d0d0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:12px 16px;min-width:180px;z-index:1000;display:none}
+#menu-dropdown.open{display:block}
+#menu-dropdown .md-title{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+#menu-dropdown .md-row{display:flex;align-items:center;gap:8px}
+#menu-dropdown .md-lbl{font-size:13px;color:#333;min-width:72px}
+.fsz-btn{width:30px;height:30px;border:1px solid #ccc;background:#f8f8f8;border-radius:4px;cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#333;flex-shrink:0}
+.fsz-btn:hover{background:#eee;border-color:#999}
+#pbar{background:#f5f5f5;border-bottom:1px solid #d5d5d5;padding:7px 18px;font-size:13px;flex-shrink:0;color:#222;line-height:1.4}
+#pbar-title{font-weight:700}
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+#ppane{width:50%;overflow-y:auto;padding:22px 26px;background:#fff;user-select:text;flex-shrink:0}
+#ppane::-webkit-scrollbar{width:6px}
+#ppane::-webkit-scrollbar-track{background:#f2f2f2}
+#ppane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+#divider{width:10px;background:#e8e8e8;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
+#div-btn{width:26px;height:26px;background:#888;border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:absolute;line-height:1}
+#div-btn:hover{background:#666}
+#qpane{flex:1;overflow-y:auto;padding:16px 20px;background:#fff;min-width:0;user-select:text}
+#qpane::-webkit-scrollbar{width:6px}
+#qpane::-webkit-scrollbar-track{background:#f2f2f2}
+#qpane::-webkit-scrollbar-thumb{background:#c8c8c8;border-radius:3px}
+.pass-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:4px}
+.pass-sub{font-size:12.5px;text-align:center;margin-bottom:14px;color:#444;font-style:italic}
+.pass-body p{font-size:14px;line-height:1.68;margin-bottom:13px;color:#111;text-align:justify}
+.para-letter{font-weight:700;margin-right:6px;color:#111}
+.hl{background:#FFE066;border-radius:1px}
+#hl-tip{position:fixed;display:none;background:#111;color:#fff;padding:5px 13px;border-radius:18px;font-size:12px;cursor:pointer;z-index:9999;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#hl-tip:hover{background:#333}
+.qs{font-size:13px;color:#222;margin-bottom:18px}
+.qs-instr{margin-bottom:10px;line-height:1.6;font-size:13px}
+.qs-instr strong{font-weight:700}
+.qs-instr em{font-style:italic}
+.qitem{margin-bottom:11px;padding-bottom:11px;border-bottom:1px solid #efefef}
+.qitem:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.qrow{display:flex;gap:6px;font-size:13px;line-height:1.55;margin-bottom:5px}
+.qno{font-weight:700;min-width:20px;flex-shrink:0}
+.tfn-opts{display:flex;flex-direction:column;gap:5px;padding-left:26px}
+.tfn-opt{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;color:#222}
+.tfn-opt input[type=radio]{cursor:pointer;width:15px;height:15px;flex-shrink:0}
+.hbox{border:1px solid #aaa;margin-bottom:12px}
+.hbox-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.hbox-body{padding:8px 12px}
+.hrow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.hrn{font-weight:700;min-width:32px;flex-shrink:0}
+.abox{border:1px solid #aaa;margin-bottom:10px}
+.abox-body{padding:8px 12px}
+.arow{display:flex;gap:8px;font-size:13px;margin-bottom:4px}
+.arow:last-child{margin-bottom:0}
+.arl{font-weight:700;min-width:20px;flex-shrink:0}
+.ph-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.ph-no{font-weight:700;min-width:24px;flex-shrink:0}
+.ph-para-label{font-size:13px;color:#333;min-width:88px;flex-shrink:0}
+.qsel{border:1px solid #888;border-radius:2px;padding:3px 6px;font-size:12.5px;font-family:Arial,sans-serif;background:#fff;cursor:pointer;outline:none;color:#111}
+.qsel:focus{border-color:#444}
+.fill-field{display:inline-flex;align-items:center;border:1px solid #888;border-radius:2px;padding:1px 5px;background:#fff;vertical-align:middle;margin:0 2px}
+.fill-field .fqn{font-size:11px;font-weight:700;color:#555;margin-right:3px;flex-shrink:0}
+.fill-field input{border:none;outline:none;font-size:13px;font-family:Arial,sans-serif;width:100px;background:transparent;color:#111}
+.mcq-opts{display:flex;flex-direction:column;gap:5px;padding-left:10px;margin-top:4px}
+.mcq-opt{display:flex;align-items:flex-start;gap:7px;font-size:13px;cursor:pointer;user-select:none}
+.mcq-opt input{cursor:pointer;width:15px;height:15px;flex-shrink:0;margin-top:1px}
+.mcq-let{font-weight:700;flex-shrink:0;min-width:16px}
+/* Multi-select checkboxes */
+.multi-check-opts{display:flex;flex-direction:column;gap:5px;padding-left:10px;margin-top:6px}
+.multi-check-opt{display:flex;align-items:flex-start;gap:8px;font-size:13px;cursor:pointer;user-select:none;padding:4px 8px;border-radius:3px;border:1px solid transparent;transition:background .1s,border-color .1s}
+.multi-check-opt:hover{background:#f0f4ff;border-color:#c5d5f0}
+.multi-check-opt.chk{background:#e8f2ff;border-color:#90baf9}
+.multi-check-opt.lim{opacity:0.4;pointer-events:none}
+.multi-check-opt input[type=checkbox]{cursor:pointer;width:15px;height:15px;flex-shrink:0;margin-top:1px}
+.mc-let{font-weight:700;flex-shrink:0;min-width:18px}
+.multi-counter{font-size:11.5px;color:#888;font-style:italic;margin-top:5px;padding-left:10px}
+/* Sentence endings */
+.send-box{border:1px solid #aaa;margin-bottom:12px}
+.send-box-title{font-weight:700;font-size:13px;text-align:center;background:#f0f0f0;border-bottom:1px solid #aaa;padding:6px 10px}
+.send-box-body{padding:8px 12px}
+.send-row{display:flex;align-items:baseline;gap:8px;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid #efefef;font-size:13px;line-height:1.6}
+.send-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.send-no{font-weight:700;min-width:22px;flex-shrink:0}
+.send-stem{flex:1}
+#bnav{background:#f0f0f0;border-top:1px solid #ccc;flex-shrink:0;min-height:44px;display:flex;align-items:stretch}
+#bnav-inner{display:flex;align-items:center;width:100%;padding:0 10px;min-height:44px;gap:0}
+#bnav-p1{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.bnav-plabel{font-size:13px;font-weight:700;color:#222;white-space:nowrap;cursor:pointer}
+.bnav-plabel:hover{text-decoration:underline}
+#bnav-pills{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}
+.qpill{min-width:26px;height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#444;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none}
+.qpill:hover{border-color:#999;background:#e6e6e6}
+.qpill.ans{color:#222;font-weight:600}
+.bnav-sep{width:1px;background:#ccc;height:24px;margin:0 12px;flex-shrink:0}
+.bnav-pother{display:flex;align-items:center;gap:6px;flex-shrink:0;cursor:pointer;padding:0 4px}
+.bnav-pother:hover .bnav-plabel2{text-decoration:underline}
+.bnav-plabel2{font-size:13px;font-weight:700;color:#666}
+.bnav-pscore{font-size:12px;color:#666}
+#bnav-spacer{flex:1}
+#sub-btn{width:44px;height:44px;background:#e0e0e0;border:none;border-left:1px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:#444}
+#sub-btn:hover{background:#d0d0d0;color:#111}
+#res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:none;align-items:center;justify-content:center}
+#res-modal{background:#fff;width:92vw;max-width:720px;max-height:88vh;overflow-y:auto;border-radius:5px;padding:24px 26px;box-shadow:0 6px 36px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#res-modal::-webkit-scrollbar{width:6px}
+#res-modal::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.rm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rm-title{font-size:18px;font-weight:700}
+.rm-close{background:none;border:none;font-size:24px;cursor:pointer;color:#666;line-height:1;padding:0}
+.rm-close:hover{color:#000}
+.rm-part{margin-bottom:20px;border:1px solid #ddd;border-radius:4px;overflow:hidden}
+.rm-ph{background:#f2f2f2;padding:8px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.rm-badge{font-size:12px;color:#fff;padding:2px 11px;border-radius:10px;font-weight:700}
+.rm-badge.good{background:#2e7d32}.rm-badge.ok{background:#e65100}.rm-badge.bad{background:#c41230}
+.rm-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rm-tbl th{background:#f8f8f8;padding:5px 10px;text-align:left;font-weight:700;border-bottom:1px solid #ddd;color:#333}
+.rm-tbl td{padding:5px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.rm-tbl tr:last-child td{border-bottom:none}
+tr.rr-ok{background:#f1fff4}
+tr.rr-no{background:#fff5f5}
+.mc{color:#2e7d32;font-weight:700}
+.mw{color:#c41230;font-weight:700}
+.total-strip{margin-top:16px;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.ts-lbl{font-size:15px;font-weight:700}
+.ts-num{font-size:26px;font-weight:900;color:#c41230;text-align:right;line-height:1.1}
+.ts-band{font-size:12px;color:#666;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="hl-tip">✏ Highlight</div>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <div class="ielts-badge">IELTS</div>
+    <a id="tg-link" href="https://t.me/alisher_abduvohobov" target="_blank">
+      <span class="tg-circle">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M54 117.9c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.2-16.3 44.7-16.4 1 0 3.2.2 4.6 1.5 1.2 1 1.5 2.5 1.7 3.5.2 1 .4 3.2.2 4.9-1.9 19.9-10 68.2-14.1 90.5-1.7 9.4-5.1 12.6-8.4 12.9-7.1.7-12.5-4.7-19.4-9.2-10.8-7.1-16.9-11.5-27.4-18.4-12.1-8-4.3-12.4 2.6-19.6 1.8-1.9 33.2-30.4 33.8-33 .1-.3.1-.6-.2-.9-.3-.2-.7-.1-1.1 0-.5.1-7.9 5-22.4 14.9-21.2 14.3-28.6 14.6-37 11.1-3.1-1.3-8.8-3.7-8.8-3.7s-3.2-2 2.2-4.9z" fill="#fff"/>
+        </svg>
+      </span>
+      Alisher's IELTS | 9.0
+    </a>
+  </div>
+  <div id="hdr-right">
+    <div id="menu-wrap">
+      <button id="menu-btn" onclick="toggleMenu()" title="Settings"><span></span><span></span><span></span></button>
+      <div id="menu-dropdown">
+        <div class="md-title">Text Size</div>
+        <div class="md-row">
+          <span class="md-lbl">Passage</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',-1)">A−</button>
+          <span id="fsz-pass-val">14px</span>
+          <button class="fsz-btn" onclick="changeFontSize('pass',1)">A+</button>
+        </div>
+        <div class="md-row" style="margin-top:8px">
+          <span class="md-lbl">Questions</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',-1)">A−</button>
+          <span id="fsz-q-val">13px</span>
+          <button class="fsz-btn" onclick="changeFontSize('q',1)">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pbar">
+  <span id="pbar-title">Passage 1</span><span id="pbar-desc">&nbsp;&nbsp;Read the text and answer questions 1–13.</span>
+</div>
+
+<div id="main">
+  <div id="ppane"></div>
+  <div id="divider"><div id="div-btn">↔</div></div>
+  <div id="qpane"></div>
+</div>
+
+<div id="bnav">
+  <div id="bnav-inner">
+    <div id="bnav-p1">
+      <span class="bnav-plabel" onclick="goPart(1)" id="bnav-lbl1">Passage 1</span>
+      <div id="bnav-pills"></div>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po2" onclick="goPart(2)">
+      <span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span>
+      <span class="bnav-pscore" id="pts2">0 of 13</span>
+    </div>
+    <div class="bnav-sep"></div>
+    <div class="bnav-pother" id="bnav-po3" onclick="goPart(3)">
+      <span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span>
+      <span class="bnav-pscore" id="pts3">0 of 14</span>
+    </div>
+    <div id="bnav-spacer"></div>
+    <button id="sub-btn" onclick="showResults()" title="Submit & Check">✓</button>
+  </div>
+</div>
+
+<div id="res-overlay">
+  <div id="res-modal">
+    <div class="rm-hdr">
+      <div class="rm-title">Test Results — Test 9 (Day 28)</div>
+      <button class="rm-close" onclick="closeResults()">✕</button>
+    </div>
+    <div id="res-body"></div>
+  </div>
+</div>
+
+<script>
+// ─── OPTION LISTS ────────────────────────────────────────────────────────────
+const ADV_OPTS = [
+  {v:'A',t:'Some of the money they raise can be used for structural repairs.'},
+  {v:'B',t:'They can provide funds to help support amateur artists.'},
+  {v:'C',t:'Local services benefit from the extra business they bring about.'},
+  {v:'D',t:'They encourage overseas workers into the local area.'},
+  {v:'E',t:'They raise employee performance levels.'}
+];
+const DIS_OPTS = [
+  {v:'A',t:'They do not suit museum management styles.'},
+  {v:'B',t:'Specialist business advice has to be paid for.'},
+  {v:'C',t:'They involve an increased workload for personnel.'},
+  {v:'D',t:'They do not increase overall annual visitor numbers.'},
+  {v:'E',t:'They are very tiring to put on.'},
+  {v:'F',t:'What is popular in one country may not be popular in another.'},
+  {v:'G',t:'The content can be weakened through financial pressure.'}
+];
+const HEADING_OPTS = [
+  {v:'i',  t:'Fluctuations in bittern numbers over time'},
+  {v:'ii', t:'Research findings on habitat needs of adult bitterns'},
+  {v:'iii',t:'Predators in the natural world'},
+  {v:'iv', t:'The importance in the natural world'},
+  {v:'v',  t:'Initial habitat investigation and decisions'},
+  {v:'vi', t:'The need for co-operation to ensure nature preservation'},
+  {v:'vii',t:'Impressive results of initial intervention'},
+  {v:'viii',t:'Determining how many bitterns there are'},
+  {v:'ix', t:'Education as the key to preserving wildlife'}
+];
+const ENDS = [
+  {v:'A',t:'should be easy to understand.'},
+  {v:'B',t:'can improve without treatment.'},
+  {v:'C',t:'can cost the patient less.'},
+  {v:'D',t:'ought to last a minimum length of time.'},
+  {v:'E',t:'can require a range of different products.'},
+  {v:'F',t:'can be described as serious.'},
+  {v:'G',t:'should give it greater recognition.'},
+  {v:'H',t:'should be able to get a high income.'}
+];
+
+// ─── ANSWER KEY ──────────────────────────────────────────────────────────────
+const AK = {
+  1:'C', 2:'A', 3:'D', 4:'C',
+  5:'customers', 6:'public relations skills', 7:'museology', 8:'tourist attractions',
+  9:'A', 10:'C', 11:'C', 12:'E', 13:'G',
+  14:'i', 15:'viii', 16:'v', 17:'ii', 18:'vii', 19:'iv', 20:'vi',
+  21:'1950', 22:'shy', 23:'starvation', 24:'fish', 25:'otters',
+  26:'D',
+  27:'D', 28:'A', 29:'H', 30:'B', 31:'G',
+  32:'D', 33:'A', 34:'C',
+  35:'no', 36:'not given', 37:'yes', 38:'yes', 39:'not given', 40:'yes'
+};
+// Alternate accepted phrasings
+const AK_ALT = {
+  6:['public relation skills','public relations skills']
+};
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let curPart = 1;
+const ans = {};
+const multiState = {'q9_10':new Set(),'q11_13':new Set()};
+const pRanges = {1:[1,13],2:[14,26],3:[27,40]};
+const pbarDescs = {
+  1:'Read the text and answer questions 1–13.',
+  2:'Read the text and answer questions 14–26.',
+  3:'Read the text and answer questions 27–40.'
+};
+
+// ─── PASSAGES ────────────────────────────────────────────────────────────────
+const PASSAGES = {
+1:`<div class="pass-title">The Blockbuster Phenomenon: A New Museum Trend</div>
+<div class="pass-sub">Museums in Australia, like other pleasure-giving public organizations, are adapting their activities so that they more closely reflect the marketplace</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span> Since the 1980s, the term "blockbuster" has become the fashionable word for spectacular, high-profile museum exhibitions that have the ability to attract large crowds. A blockbuster is a "large-scale loan exhibition that people who normally don't go to museums will stand in line for hours to see" (Elsen 1984). Once the museum that created the exhibition has shown it to their local market, it can be offered to other organizations for a fee. This means that you can boost your own door takings and make money from boosting someone else's door takings.</p>
+<p><span class="para-letter">B</span> While partaking of the excitement of the blockbuster, visitors thus lured are likely to stay longer at the museum. Betty Churcher, when Director of the Australian National Gallery, summed up the new blockbuster creed as follows: The bonus of the blockbuster exhibitions is that people come to see the blockbuster and they stay to look at the permanent collection, so you are getting broader exposure for your collection.</p>
+<p><span class="para-letter">C</span> Museums across the UK, USA, Canada and Australia currently operate under a system of plural funding: revenue raised through contributions by federal, state and/or local governments, combined with revenue raised through admission charges and other activities. Maintaining and increasing visitor levels is this paramount and involves not only creating or hiring blockbuster exhibitions, but providing regular exhibition changes and innovations. In addition, the visiting public have become known as customers rather than visitors, and the skills that are valued in museums to keep the new customers coming through the door have changed. Curators are now administrators and being a museum director no longer requires an Arts degree — but public relations skills are essential if the museum is going to compete with other museums to stage travelling exhibitions which draw huge crowds.</p>
+<p><span class="para-letter">D</span> The convergence of museums, the heritage industry, tourism, profit-making and pleasure-giving has resulted in the new "museology". This has given rise to much debate about whether it is appropriate to see museums primarily as tourist attractions. In literature from both UK and USA, the words that are starting to appear in some descriptions of blockbusters are "less scholarly", "non-elitist" and "popularist", while others extol the virtues encouraging scholars to co-operate on projects, and to provide exhibitions that cater for a broad selection of community rather than an elite sector. Whatever commentators may think, managers of museums worldwide are looking for artful ways to blend culture and commerce, and blockbuster exhibitions are at the top of the list.</p>
+<p><span class="para-letter">E</span> But do blockbusters held in public institutions really create a surplus to fund other activities? If the bottom line is profit, then according to the records of many major museums blockbusters do make money. For museums in some countries, it may be the money that they require to replace parts of their collections or to fix buildings that are in need of attention. For some museums in Australia, it may be the opportunity to illustrate that they are attempting to pay their way by recovering part of their operating costs. Also, creating or hiring a blockbuster has many positive spin-offs: blockbusters mean crowds, and crowds are good for the local economy, provide increased trade for shops, hotels, restaurants, the transport industry and retailers. The arrangement that the arts provide sustained economic benefits has been well illustrated in impact studies in the USA and UK.</p>
+<p><span class="para-letter">F</span> However, blockbusters require large capital expenditure, and draw on resources across all branches of an organization, and the costs don't end there. There is a Human Resource Management cost in addition to a measurable "real" dollar cost. Receiving a touring exhibition draws resources from across functional management structures in project management style. Everyone, from general labourers to building services, front of house, technical, promotional, educational and administrative staff, is required to perform additional tasks. Furthermore, as an increasing number of institutions try their hand at increasing visitor numbers and memberships (and therefore revenue) by staging blockbuster exhibitions, it may be less likely that blockbusters will continue to provide a surplus to subsidize other activities due to the competitive nature of the market.</p>
+<p><span class="para-letter">G</span> It has been illustrated in both the UK and USA that the blockbuster ideology has resulted in the false expectation that the momentum required to stage blockbusters can be maintained continually. Creating, mounting or hiring blockbusters is exhausting, with the real costs throughout an institution difficult to calculate. Secondly, as some analysts have argued, the "shop keeping" mentality and cost benefit analysis and a pure concentration on the bottom line can squeeze substance out of an exhibition. Taking out substance can be a recipe for blockbuster failure and therefore financial failure.</p>
+<p><span class="para-letter">H</span> Perhaps the best pathway to take is one that balances both blockbusters and regular exhibitions. However, this easy middle ground may only work if you have enough space, and have alternate sources of funding to continue to support the regular, less exciting fare. Perhaps the advice should be to make sure that you find out what your local community wants from you and make sure that your regular activities and exhibitions are more enduring.</p>
+</div>`,
+
+2:`<div class="pass-title">Saving the Bittern</div>
+<div class="pass-body">
+<p><span class="para-letter">A</span> The bittern, a British waterbird, does not have a good record as far as survival is concerned. By 1886, habitat destruction and other pressures had pushed it close to extinction. Fortunately, it recovered a few decades later, and in 1950 the numbers of nature male bitterns rose to a peak of about 70. By the 1980s, however, it was clear that the bird was in trouble again. The bittern needs extensive wet reedbeds to survive, and long periods of drainage, pollution and lack of management had destroyed most of its habitat. By 1997, it again faced imminent extinction. To prevent this, the British government set up a plan for the bittern, aiming to establish a population of 50 males by 2010. However, this target was reached six years early, a rate of recovery faster than anyone had dared hope for. We at the Royal Society for the Protection of Birds (RSPB) now claim the bittern as one of Britain's greatest wildlife success stories, since figures reveal that the number of these rare birds has increased fivefold in just seven years.</p>
+<p><span class="para-letter">B</span> Bitterns have feathers that help them to conceal themselves and a shy nature; they usually remain hidden within the cover of reedbed vegetation. Our first challenge was to develop standard methods to monitor their numbers. The booming call of the male bittern is its most distinctive feature during the breeding season, and we developed a method to count them using the sound patterns unique to each individual. This not only allowed us to be much more certain of the number of booming males in the UK, but also enabled us to estimate local survival of males from one year to the next.</p>
+<p><span class="para-letter">C</span> Our first direct understanding of what breeding bitterns require in their ideal habitat came from comparisons of reedbed sites that had lost their male birds with those that retained them. This research showed that bitterns had been retained in reedbeds where the natural process of drying out had been slowed through management. Based on this work, broad recommendations on how to manage and rehabilitate reedbeds for bitterns were made, and funding was provided through a European Union (EU) wildlife fund to manage 13 sites within the core breeding range.</p>
+<p><span class="para-letter">D</span> To refine these recommendations and provide fine-scale, quantitative habitat prescriptions on the bitterns' preferred feeding habitat, we started radio-tracking male bitterns on the RSPB's Minsmere and Leighton Moss reserves. This showed clear preferences for feeding in the wetter reedbed areas, particularly within reedbed next to larger open pools. The average home range sizes of the male bitterns we followed (about 20 hectares) provided a good indication of the area of reedbed necessary when managing or creating habitat for this species. Female bitterns undertake all the incubation and care of the young, so it was important to understand their requirements as well. Over the course of our research, we located 87 bittern nests and found that female bitterns preferred to nest in areas of continuous vegetation, well into the reedbed, but where water was still present during the driest part of the breeding season.</p>
+<p><span class="para-letter">E</span> The success of the habitat prescriptions developed from this research has been spectacular. For instance, at Minsmere, male bittern numbers gradually increased from one to ten following reedbed lowering, a management technique designed to halt the drying out process. After a low point of 11 mature males in 1997, bittern numbers in Britain responded to all the habitat management work and started to increase for the first time since 1950.</p>
+<p><span class="para-letter">F</span> The final phase of research involved understanding the diet, survival and dispersal of bittern chicks. To do this we fitted small radio tags to young bittern chicks in the nest, to determine their fate through to fledging, when they begin to fly, and beyond. Many chicks did not survive to this stage, and starvation was found to be the most likely reason for their demise. The fish prey fed to chicks was mainly those species penetrating into the reed edge. So, an important element of recent studies has been development of recommendations on habitat and water conditions to promote native fish populations. Once independent, radio-tagged young bitterns were found to seek out new sites during their first winter; a proportion of these would remain on new sites to breed if the conditions were suitable. A second EU-funded project aims to provide these suitable sites in new areas. A network of 19 sites developed through this partnership project will secure a more sustainable UK bittern population with successful breeding outside of the core area, less vulnerable to chance events and sea level rise.</p>
+<p><span class="para-letter">G</span> By 2004, the number of booming male bitterns in the UK had increased to 55. Almost all of the increase occurred on those sites undertaking management based on advice derived from our research. Whilst rescuing the bittern, the work has helped a range of other spectacular wetland species such as otters. Although science has been at the core of the bittern story, success has only been achieved through the trust, hard work and dedication of all the managers, owners and wardens of sites that have implemented, in some cases very drastic, management to secure the future of this wetland species in the UK.</p>
+</div>`,
+
+3:`<div class="pass-title">The Placebo Effect</div>
+<div class="pass-sub">With the right encouragement, your mind can convince the body to heal itself. What is the mysterious force that can do this?</div>
+<div class="pass-body">
+<p>Want to devise a new form of alternative medical treatment? No problem. Here's the recipe. As a practitioner, be warm, sympathetic, reassuring and enthusiastic. Your treatment should involve physical contact, and each session with your patients should take at least half an hour. Encourage your patients to take an active part in their treatment and understand how their disorders relate to the rest of their lives. Tell them that their own bodies possess the true power to heal. Get them to pay you well. Describe your treatment in familiar words, but embroidered with a hint of mysticism: energy fields, energy flows, energy blocks, meridians, forces, auras, rhythms and the like. Refer to the knowledge of an early age: wisdom carelessly swept aside by the rise of blind mechanistic science. Oh, come off it, you're saying. Something like that couldn't possibly work, could it?</p>
+<p>Well yes, it could — and often well enough to earn you a living. And a very good living if you are sufficiently convincing or, better still, really believe in your therapy. Many illnesses get better on their own, so if you are lucky and administer your treatment at just the right time you'll get the credit. But that's only part of it. Some of the improvement really would be down to you. Not necessarily because you'd recommended ginseng rather than chamomile tea or used this crystal as opposed to that pressure point. Nothing so specific. Your healing power would be the outcome of a paradoxical force that conventional medicine recognizes but remains oddly ambivalent about: the placebo effect.</p>
+<p>Placebos are treatments that have no direct effect on the body, yet still work because the patient has faith in their power to heal. Most often the term refers to a dummy pill, but it applies just as much to any device or procedure, from a sticking plaster to a crystal. The existence of the placebo effect implies that even a complete fraud could make a difference to someone's health, which is why some practitioners of alternative medicine are sensitive about any mention of the subject. In fact, the placebo is a powerful part of all medical care, orthodox or otherwise, though its role is often neglected and misunderstood.</p>
+<p>At one level, it should come as no surprise that our state of mind can influence our physiology: anger opens the superficial blood vessels of the face; sadness pumps the tear glands. But exactly how placebos work their medical magic is still largely unknown. Most of the scant research to date has focused on the control of pain, because it's one of the commonest complaints and lends itself to experimental study. Here, attention has turned to the endorphins, natural substances produced in the brain that are known to help control pain. Any of the neurochemicals involved in transmitting pain impulses or modulating them might also be involved in generating the placebo response, says Don Price, an oral surgeon at the University of Florida.</p>
+<p>That case has been strengthened by the recent work of Fabrizio Benedetti of the University of Turin, who showed that the placebo effect can be abolished by a drug, naloxone, which blocks the effects of endorphins. Benedetti induced pain using a pressure cuff on the forearm. He did this several times a day for several days, using morphine each time to control the pain. On the final day, without saying anything, he replaced the morphine with a saline solution. This still relieved the subjects' pain: a placebo effect. But when he added naloxone to the saline, and blocked the endorphins, the pain relief disappeared. Here was direct proof that the relief of pain by a placebo is carried out, at least in part, by these natural opiates.</p>
+<p>Though scientists don't know exactly how placebos work, they have accumulated a fair bit of knowledge about how to trigger the effect. A London rheumatologist found, for example, that red dummy capsules made more effective painkillers than blue, green or yellow ones. Research on American students revealed that blue pills make better tranquilisers than pink, a colour more suitable for stimulants. Even branding can make a difference: if Aspro or Tylenol are what you like to take for a headache, their chemically identical generic equivalents may be less effective.</p>
+<p>It matters too how the treatment is delivered. Decades ago, when the major tranquilliser chlorpromazine was being introduced, a doctor in Kansas categorized his colleagues according to whether they were keen on it, openly sceptical of its benefits, or took a "let's try and see" attitude. His conclusion: the more enthusiastic the doctor, the better the drug performed. A recent survey by Ernst on doctors' bedside manners turned up one consistent finding: physicians who adopt a warm, friendly, reassuring manner are more effective than those whose consultations are formal and do not offer reassurance.</p>
+<p>Warm, friendly and reassuring are precisely what alternative treatment is all about, of course. Many of the ingredients of that opening recipe — the physical contact, the generous swaths of time, the strong hints of supernormal healing power — are just the kind of thing likely to impress patients. It's hardly surprising then that complementary practitioners are generally best at mobilising the placebo effect, says Arthur Kleinman, professor of social anthropology at Harvard University.</p>
+</div>`
+};
+
+// ─── QUESTION HELPER FUNCTIONS ────────────────────────────────────────────────
+function paraRowAH(n, text) {
+  const sv = ans[n]||'';
+  return `<div class="ph-row" id="qi${n}">
+    <span class="ph-no">${n}</span>
+    <span style="flex:1;font-size:13px;line-height:1.4;color:#333;margin-right:8px">${text}</span>
+    <select class="qsel" onchange="setAns(${n},this.value)">
+      <option value=""></option>
+      ${'ABCDEFGH'.split('').map(o=>`<option value="${o}"${sv===o?' selected':''}>${o}</option>`).join('')}
+    </select>
+  </div>`;
+}
+
+function headingRow(n, paraLabel) {
+  const sv = ans[n]||'';
+  return `<div class="ph-row" id="qi${n}">
+    <span class="ph-no">${n}</span>
+    <span class="ph-para-label">${paraLabel}</span>
+    <select class="qsel" style="min-width:56px" onchange="setAns(${n},this.value)">
+      <option value=""></option>
+      ${HEADING_OPTS.map(o=>`<option value="${o.v}"${sv===o.v?' selected':''}>${o.v}</option>`).join('')}
+    </select>
+  </div>`;
+}
+
+function fillInline(n, prefix, suffix, w) {
+  const sv = ans[n]||'';
+  const wi = w ? `width:${w}px` : '';
+  return `${prefix}<span class="fill-field" id="qi${n}"><span class="fqn">${n}</span><input id="fi${n}" value="${sv}" style="${wi}" onchange="setAns(${n},this.value)" onkeyup="setAns(${n},this.value)" placeholder="…"></span>${suffix}`;
+}
+
+function mcqBlock(n, stem, opts) {
+  const sv = ans[n]||'';
+  const keys = Object.keys(opts);
+  return `<div class="qs"><div class="qitem" id="qi${n}" style="border-bottom:none;margin-bottom:0;padding-bottom:0">
+    <div class="qrow"><span class="qno">${n}</span><span>${stem}</span></div>
+    <div class="mcq-opts">${keys.map(k=>`<label class="mcq-opt"><input type="radio" name="q${n}" value="${k}"${sv===k?' checked':''} onchange="setAns(${n},'${k}')"><span class="mcq-let">${k}</span><span>${opts[k]}</span></label>`).join('')}</div>
+  </div></div>`;
+}
+
+function yngBlock(n, text) {
+  const sv = (ans[n]||'').toLowerCase();
+  return `<div class="qitem" id="qi${n}">
+    <div class="qrow"><span class="qno">${n}</span><span>${text}</span></div>
+    <div class="tfn-opts">
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="yes"${sv==='yes'?' checked':''} onchange="setAns(${n},'yes')"> YES</label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="no"${sv==='no'?' checked':''} onchange="setAns(${n},'no')"> NO</label>
+      <label class="tfn-opt"><input type="radio" name="q${n}" value="not given"${sv==='not given'?' checked':''} onchange="setAns(${n},'not given')"> NOT GIVEN</label>
+    </div>
+  </div>`;
+}
+
+function sentEndRow(n, stem) {
+  const sv = ans[n]||'';
+  return `<div class="send-row" id="qi${n}">
+    <span class="send-no">${n}</span>
+    <span class="send-stem">${stem}
+      <select class="qsel" style="margin-left:6px;margin-top:3px" onchange="setAns(${n},this.value)">
+        <option value=""></option>
+        ${ENDS.map(e=>`<option value="${e.v}"${sv===e.v?' selected':''}>${e.v}</option>`).join('')}
+      </select>
+    </span>
+  </div>`;
+}
+
+function multiCheckRender(groupId, opts, qNums) {
+  const max = qNums.length;
+  const sel = multiState[groupId];
+  let items = '';
+  for (const o of opts) {
+    const isChk = sel.has(o.v);
+    const atLim = !isChk && sel.size >= max;
+    items += `<label class="multi-check-opt${isChk?' chk':''}${atLim?' lim':''}">
+      <input type="checkbox"${isChk?' checked':''} onchange="toggleMulti('${groupId}','${o.v}',this)">
+      <span class="mc-let">${o.v}</span><span>${o.t}</span>
+    </label>`;
+  }
+  return `<div class="multi-check-opts" id="mco_${groupId}">${items}</div>
+  <div class="multi-counter" id="mcnt_${groupId}">${sel.size} of ${max} selected</div>`;
+}
+
+// ─── QUESTION RENDERERS ──────────────────────────────────────────────────────
+function renderQ1() {
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 1–4<br>Reading Passage 1 has eight paragraphs, <strong>A–H</strong>.<br>Which paragraph contains the following information?<br><em>Write the correct letter, A–H, in boxes 1–4.</em><br><strong>NB</strong> You may use any letter more than once.</div>
+    ${paraRowAH(1,'The reason why museum directors need to constantly alter and update their exhibits')}
+    ${paraRowAH(2,'Mention of the length of time people will queue up to see a blockbuster')}
+    ${paraRowAH(3,'Terms that people have used when referring to blockbusters')}
+    ${paraRowAH(4,'The various ways that institutions like museums get financial support')}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 5–8<br>Complete the sentences below.<br>Choose <strong>NO MORE THAN THREE WORDS</strong> from the passage for each answer.</div>
+    <div class="qitem" id="qi5"><div class="qrow"><span class="qno">5</span><span>${fillInline(5,'These days, museum visitors tend to be referred to as ','.',115)}</span></div></div>
+    <div class="qitem" id="qi6"><div class="qrow"><span class="qno">6</span><span>${fillInline(6,'Museum curators now need ',' rather than academic qualifications.',165)}</span></div></div>
+    <div class="qitem" id="qi7"><div class="qrow"><span class="qno">7</span><span>${fillInline(7,'The linking of a range of public institutions that entertain the public is known as ','.',105)}</span></div></div>
+    <div class="qitem" id="qi8"><div class="qrow"><span class="qno">8</span><span>${fillInline(8,'There is discussion about whether museums can be regarded in the same way as other ','.',145)}</span></div></div>
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 9–10<br>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.<br>Write the correct letters in boxes 9 and 10.<br>Which <strong>TWO</strong> of the following are mentioned as <strong>advantages</strong> of blockbusters?</div>
+    <div class="abox"><div class="abox-body">${ADV_OPTS.map(o=>`<div class="arow"><span class="arl">${o.v}</span><span>${o.t}</span></div>`).join('')}</div></div>
+    ${multiCheckRender('q9_10', ADV_OPTS, [9,10])}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 11–13<br>Choose <strong>THREE</strong> letters, <strong>A–G</strong>.<br>Write the correct letters in boxes 11–13.<br>Which <strong>THREE</strong> of the following are mentioned as <strong>disadvantages</strong> of blockbusters?</div>
+    <div class="abox"><div class="abox-body">${DIS_OPTS.map(o=>`<div class="arow"><span class="arl">${o.v}</span><span>${o.t}</span></div>`).join('')}</div></div>
+    ${multiCheckRender('q11_13', DIS_OPTS, [11,12,13])}
+  </div>`;
+}
+
+function renderQ2() {
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 14–20<br>Reading Passage 2 has seven paragraphs, <strong>A–G</strong>.<br>Choose the correct heading for each paragraph from the list below.<br>Write the correct number, <em>i–ix</em>, in boxes 14–20.</div>
+    <div class="hbox">
+      <div class="hbox-title">List of Headings</div>
+      <div class="hbox-body">${HEADING_OPTS.map(o=>`<div class="hrow"><span class="hrn">${o.v}</span><span>${o.t}</span></div>`).join('')}</div>
+    </div>
+    ${headingRow(14,'Paragraph A')}
+    ${headingRow(15,'Paragraph B')}
+    ${headingRow(16,'Paragraph C')}
+    ${headingRow(17,'Paragraph D')}
+    ${headingRow(18,'Paragraph E')}
+    ${headingRow(19,'Paragraph F')}
+    ${headingRow(20,'Paragraph G')}
+  </div>
+  <div class="qs">
+    <div class="qs-instr">Questions 21–25<br>Choose <strong>ONE WORD AND/OR A NUMBER</strong> from the passage for each answer.</div>
+    <div class="qitem" id="qi21"><div class="qrow"><span class="qno">21</span><span>${fillInline(21,'When was the bittern population largest? ','',78)}</span></div></div>
+    <div class="qitem" id="qi22"><div class="qrow"><span class="qno">22</span><span>${fillInline(22,'What word describes the bittern\'s character? ','',90)}</span></div></div>
+    <div class="qitem" id="qi23"><div class="qrow"><span class="qno">23</span><span>${fillInline(23,'What is probably the main cause of death of bittern chicks? ','',110)}</span></div></div>
+    <div class="qitem" id="qi24"><div class="qrow"><span class="qno">24</span><span>${fillInline(24,'What food supply do bittern chicks depend on? ','',85)}</span></div></div>
+    <div class="qitem" id="qi25"><div class="qrow"><span class="qno">25</span><span>${fillInline(25,'What other creature has also benefited from improvements to the bittern\'s habitat? ','',90)}</span></div></div>
+  </div>
+  ${mcqBlock(26,'What is the main theme of Reading Passage 2?',{
+    A:'How one species may be helped at the expense of another.',
+    B:'Disagreement among environmentalists on methods to protect species from extinction.',
+    C:'Fighting the destruction of wetland reedbeds.',
+    D:'How research and good management can save an endangered species.'
+  })}`;
+}
+
+function renderQ3() {
+  return `
+  <div class="qs">
+    <div class="qs-instr">Questions 27–31<br>Complete each sentence with the correct ending, <strong>A–H</strong>, below.<br>Write the correct letter, A–H, in boxes 27–31.</div>
+    <div class="send-box">
+      <div class="send-box-title">Sentence Endings</div>
+      <div class="send-box-body">${ENDS.map(e=>`<div class="arow"><span class="arl">${e.v}</span><span>${e.t}</span></div>`).join('')}</div>
+    </div>
+    ${sentEndRow(27,'An appointment with an alternative practitioner')}
+    ${sentEndRow(28,'An alternative practitioner\'s explanation of their treatment')}
+    ${sentEndRow(29,'If alternative practitioners have faith in their treatment, they')}
+    ${sentEndRow(30,'Quite often, a patient\'s illness')}
+    ${sentEndRow(31,'Conventional doctors are aware of the placebo effect and they')}
+  </div>
+  ${mcqBlock(32,'In the third paragraph, the writer says that the placebo effect',{
+    A:'works best in tablet form.',
+    B:'is a new type of medical treatment.',
+    C:'is trusted more by some patients than others.',
+    D:'has a significant role in both alternative and conventional medicine.'
+  })}
+  ${mcqBlock(33,'A reference is made to anger and sadness in order to show that',{
+    A:'personal feelings can alter our physical condition.',
+    B:'some human behaviour has no clear explanation.',
+    C:'placebos, like emotions, are experienced by everyone.',
+    D:'people find some physical reactions hard to control.'
+  })}
+  ${mcqBlock(34,"What did Benedetti's experiment demonstrate?",{
+    A:'Morphine is always more effective than a saline solution for controlling pain.',
+    B:'Naloxone can be used as a safe substitute for morphine.',
+    C:'Natural opiates in the body play a part in how placebos relieve pain.',
+    D:'The placebo effect only works if the patient is unaware of the substitution.'
+  })}
+  <div class="qs">
+    <div class="qs-instr">Questions 35–40<br>Do the following statements agree with the claims of the writer?<br>Write <strong>YES</strong>, <strong>NO</strong>, or <strong>NOT GIVEN</strong> in boxes 35–40.</div>
+    ${yngBlock(35,'Scientists now have enough information to understand how the placebo effect becomes active in people.')}
+    ${yngBlock(36,'As a result of experiments, some painkillers have been taken off the market.')}
+    ${yngBlock(37,'Individual preference can have an impact on the effectiveness of different brands of headache tablet.')}
+    ${yngBlock(38,'Doctors expressed a range of views on the drug chlorpromazine when it was first introduced.')}
+    ${yngBlock(39,"Ernst's study had a big influence on doctors' behaviour with patients.")}
+    ${yngBlock(40,'Alternative practitioners work in a way that is likely to trigger the placebo effect.')}
+  </div>`;
+}
+
+function renderQ(p){return p===1?renderQ1():p===2?renderQ2():renderQ3();}
+
+// ─── MULTI-SELECT ─────────────────────────────────────────────────────────────
+function toggleMulti(groupId, letter, chkEl) {
+  const max = groupId==='q9_10'?2:3;
+  const opts = groupId==='q9_10'?ADV_OPTS:DIS_OPTS;
+  const g = multiState[groupId];
+  if (chkEl.checked) {
+    if (g.size>=max){chkEl.checked=false;return;}
+    g.add(letter);
+  } else { g.delete(letter); }
+  // Sync to ans[]
+  const letters = [...g].sort().join(',');
+  const [s,e] = groupId==='q9_10'?[9,10]:[11,13];
+  for(let i=s;i<=e;i++) ans[i]=letters;
+  // Re-render checkboxes in place
+  const container = document.getElementById('mco_'+groupId);
+  const counter   = document.getElementById('mcnt_'+groupId);
+  if(container){
+    let items='';
+    for(const o of opts){
+      const isChk=g.has(o.v), atLim=!isChk&&g.size>=max;
+      items+=`<label class="multi-check-opt${isChk?' chk':''}${atLim?' lim':''}">
+        <input type="checkbox"${isChk?' checked':''} onchange="toggleMulti('${groupId}','${o.v}',this)">
+        <span class="mc-let">${o.v}</span><span>${o.t}</span>
+      </label>`;
+    }
+    container.innerHTML=items;
+  }
+  if(counter) counter.textContent=`${g.size} of ${max} selected`;
+  renderPills();
+}
+
+// ─── NAVIGATION & STATE ───────────────────────────────────────────────────────
+function setAns(n,v){ans[n]=v.trim();renderPills();}
+
+function isAnswered(n){
+  if(n===9||n===10) return multiState['q9_10'].size>(n-9);
+  if(n>=11&&n<=13)  return multiState['q11_13'].size>(n-11);
+  return !!(ans[n]&&ans[n].trim()!=='');
+}
+
+function goPart(p){
+  if(p<1||p>3)return;
+  curPart=p;
+  document.getElementById('pbar-title').textContent='Passage '+p;
+  document.getElementById('pbar-desc').textContent='\u00a0\u00a0'+pbarDescs[p];
+  document.getElementById('ppane').innerHTML=PASSAGES[p];
+  document.getElementById('qpane').innerHTML=renderQ(p);
+  document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2">Passage 2</span><span class="bnav-pscore" id="pts2">0 of 13</span>`;
+  document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3">Passage 3</span><span class="bnav-pscore" id="pts3">0 of 14</span>`;
+  renderPills();
+  document.getElementById('ppane').scrollTop=0;
+  document.getElementById('qpane').scrollTop=0;
+  applyFontSizes();
+}
+
+function renderPills(){
+  const[s,e]=pRanges[curPart];
+  for(let p=1;p<=3;p++){
+    if(p===curPart)continue;
+    const[ps,pe]=pRanges[p];let c=0;
+    for(let i=ps;i<=pe;i++)if(isAnswered(i))c++;
+    const el=document.getElementById('pts'+p);if(el)el.textContent=`${c} of ${pe-ps+1}`;
+  }
+  if(curPart===1){
+    let h='';for(let i=s;i<=e;i++)h+=`<div class="qpill${isAnswered(i)?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;
+    document.getElementById('bnav-pills').innerHTML=h;
+    document.getElementById('bnav-lbl1').style.color='#222';
+    const l2=document.getElementById('bnav-lbl2');if(l2)l2.style.color='#666';
+    const l3=document.getElementById('bnav-lbl3');if(l3)l3.style.color='#666';
+  } else if(curPart===2){
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    const[ps3,pe3]=pRanges[3];let c3=0;for(let i=ps3;i<=pe3;i++)if(isAnswered(i))c3++;
+    let h='';for(let i=s;i<=e;i++)h+=`<div class="qpill${isAnswered(i)?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#222;font-weight:700">Passage 2</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#666">Passage 3</span><span class="bnav-pscore" id="pts3">${c3} of ${pe3-ps3+1}</span>`;
+  } else {
+    document.getElementById('bnav-pills').innerHTML='';
+    document.getElementById('bnav-lbl1').style.color='#666';
+    const[ps2,pe2]=pRanges[2];let c2=0;for(let i=ps2;i<=pe2;i++)if(isAnswered(i))c2++;
+    let h='';for(let i=s;i<=e;i++)h+=`<div class="qpill${isAnswered(i)?' ans':''}" onclick="scrollToQ(${i})">${i}</div>`;
+    document.getElementById('bnav-po2').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl2" style="color:#666">Passage 2</span><span class="bnav-pscore" id="pts2">${c2} of ${pe2-ps2+1}</span>`;
+    document.getElementById('bnav-po3').innerHTML=`<span class="bnav-plabel2" id="bnav-lbl3" style="color:#222;font-weight:700">Passage 3</span><span style="display:flex;align-items:center;gap:3px">${h}</span>`;
+  }
+}
+
+function scrollToQ(n){const el=document.getElementById('qi'+n);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+// ─── HIGHLIGHT ────────────────────────────────────────────────────────────────
+const hlTip=document.getElementById('hl-tip');
+let hlRange=null;
+function isInPane(node){const pp=document.getElementById('ppane'),qp=document.getElementById('qpane');return pp.contains(node)||qp.contains(node);}
+document.addEventListener('mouseup',e=>{
+  if(e.target===hlTip)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hlTip.style.display='none';return;}
+  const range=sel.getRangeAt(0);
+  if(!isInPane(range.commonAncestorContainer)){hlTip.style.display='none';return;}
+  hlRange=range.cloneRange();
+  const r=range.getBoundingClientRect();
+  hlTip.style.left=(r.left+r.width/2-38)+'px';
+  hlTip.style.top=(r.top+window.scrollY-34)+'px';
+  hlTip.style.display='block';
+});
+document.addEventListener('mousedown',e=>{if(e.target!==hlTip)hlTip.style.display='none';});
+hlTip.addEventListener('click',()=>{
+  if(!hlRange)return;
+  const sp=document.createElement('span');sp.className='hl';sp.onclick=function(){this.outerHTML=this.innerHTML;};sp.title='Click to remove';
+  try{hlRange.surroundContents(sp);}catch(ex){const f=hlRange.extractContents();sp.appendChild(f);hlRange.insertNode(sp);}
+  hlTip.style.display='none';window.getSelection().removeAllRanges();
+});
+
+// ─── RESIZABLE DIVIDER ────────────────────────────────────────────────────────
+let drag=false,dStartX,dStartW;
+const divEl=document.getElementById('divider'),ppEl=document.getElementById('ppane');
+divEl.addEventListener('mousedown',e=>{drag=true;dStartX=e.clientX;dStartW=ppEl.offsetWidth;document.body.style.cursor='col-resize';document.body.style.userSelect='none';});
+document.addEventListener('mousemove',e=>{if(!drag)return;const tot=document.getElementById('main').offsetWidth-10;ppEl.style.width=Math.max(240,Math.min(tot-240,dStartW+(e.clientX-dStartX)))+'px';});
+document.addEventListener('mouseup',()=>{drag=false;document.body.style.cursor='';document.body.style.userSelect='';});
+
+// ─── RESULTS ─────────────────────────────────────────────────────────────────
+function normalizeAns(v){
+  const s=v.trim().toLowerCase();
+  if(s==='yes')return 'yes';
+  if(s==='no')return 'no';
+  if(s==='not given'||s==='ng'||s==='not-given')return 'not given';
+  return s;
+}
+
+function isCorrect(n){
+  if(n===9||n===10) return multiState['q9_10'].has(AK[n]);
+  if(n>=11&&n<=13)  return multiState['q11_13'].has(AK[n]);
+  if(AK_ALT[n]){const norm=normalizeAns(ans[n]||'');return AK_ALT[n].some(a=>normalizeAns(a)===norm);}
+  return normalizeAns(ans[n]||'')===normalizeAns(AK[n].toString());
+}
+
+function displayAK(n){return AK[n]!==undefined?AK[n].toString():'—';}
+
+function displayUserAns(n){
+  if(n===9||n===10){const s=[...multiState['q9_10']].sort();return s.length?s.join(', '):'—';}
+  if(n>=11&&n<=13) {const s=[...multiState['q11_13']].sort();return s.length?s.join(', '):'—';}
+  return (ans[n]||'').trim()||'—';
+}
+
+function showResults(){
+  const partNames={
+    1:'Passage 1 – The Blockbuster Phenomenon (Q1–13)',
+    2:'Passage 2 – Saving the Bittern (Q14–26)',
+    3:'Passage 3 – The Placebo Effect (Q27–40)'
+  };
+  let total=0,html='';
+  for(let p=1;p<=3;p++){
+    const[s,e]=pRanges[p];let pc=0,rows='';
+    for(let i=s;i<=e;i++){
+      const ok=isCorrect(i);if(ok){pc++;total++;}
+      rows+=`<tr class="${ok?'rr-ok':'rr-no'}">
+        <td><strong>${i}</strong></td>
+        <td>${displayUserAns(i)}</td>
+        <td class="mc">${displayAK(i)}</td>
+        <td class="${ok?'mc':'mw'}">${ok?'✓':'✗'}</td>
+      </tr>`;
+    }
+    const tot2=e-s+1,pct=Math.round(pc/tot2*100),bc=pct>=70?'good':(pct>=50?'ok':'bad');
+    html+=`<div class="rm-part"><div class="rm-ph">${partNames[p]}<span class="rm-badge ${bc}">${pc}/${tot2} (${pct}%)</span></div>
+      <table class="rm-tbl"><thead><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  }
+  const pct=Math.round(total/40*100);
+  const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=33?'7.5':total>=30?'7.0':total>=27?'6.5':total>=23?'6.0':total>=19?'5.5':total>=15?'5.0':total>=13?'4.5':'4.0';
+  html+=`<div class="total-strip"><span class="ts-lbl">Total Score</span><div><div class="ts-num">${total} / 40 <span style="font-size:14px;color:#888">(${pct}%)</span></div><div class="ts-band">Estimated Band Score: <strong>${band}</strong></div></div></div>`;
+  document.getElementById('res-body').innerHTML=html;
+  document.getElementById('res-overlay').style.display='flex';
+}
+
+function closeResults(){document.getElementById('res-overlay').style.display='none';}
+
+// ─── FONT SIZE ────────────────────────────────────────────────────────────────
+let fsPass=14,fsQ=13;
+const FS_MIN=10,FS_MAX=22;
+function changeFontSize(which,delta){
+  if(which==='pass'){fsPass=Math.max(FS_MIN,Math.min(FS_MAX,fsPass+delta));document.getElementById('fsz-pass-val').textContent=fsPass+'px';}
+  else{fsQ=Math.max(FS_MIN,Math.min(FS_MAX,fsQ+delta));document.getElementById('fsz-q-val').textContent=fsQ+'px';}
+  applyFontSizes();
+}
+function applyFontSizes(){
+  const pp=document.getElementById('ppane');if(pp)pp.querySelectorAll('p').forEach(el=>el.style.fontSize=fsPass+'px');
+  const qp=document.getElementById('qpane');if(qp)qp.style.fontSize=fsQ+'px';
+}
+function toggleMenu(){document.getElementById('menu-dropdown').classList.toggle('open');}
+document.addEventListener('click',e=>{const w=document.getElementById('menu-wrap');if(w&&!w.contains(e.target))document.getElementById('menu-dropdown').classList.remove('open');});
+
+goPart(1);
+</script>
+</body>
+</html>

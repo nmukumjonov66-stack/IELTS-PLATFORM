@@ -1,0 +1,6 @@
+{
+  "name": "Nodirbek's IELTS",
+  "description": "Personal operating system for IELTS mastery, deep focus, habit discipline, and performance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
