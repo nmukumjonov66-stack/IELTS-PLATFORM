@@ -1,0 +1,51 @@
+name: IELTS Platform Windows Build V2
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/windows-build-v2.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fix esbuild version
+        run: npm pkg set "devDependencies.esbuild=^0.28.2"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Electron
+        run: npm install --no-save electron electron-builder
+
+      - name: Build frontend
+        run: npx vite build
+        env:
+          ELECTRON_BUILD: 'true'
+
+      - name: Build Windows EXE
+        run: npx electron-builder --win nsis portable --x64 --config electron-builder.yml --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload EXE files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nodirbeks-IELTS-Platform-Windows
+          path: release/**/*.exe
+          if-no-files-found: error
