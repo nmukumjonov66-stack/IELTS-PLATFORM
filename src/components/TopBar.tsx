@@ -1,37 +1,42 @@
-import { Menu, Moon, Plus, Search, Sun } from 'lucide-react';
+import { Download, Menu, Moon, Plus, Search, Sun } from 'lucide-react';
 import { NavSection } from '../types/ielts';
 
 interface TopBarProps {
   activeSection: NavSection;
   theme: 'dark' | 'light';
+  downloadingPlatform?: boolean;
   onToggleTheme: () => void;
   onOpenMobileMenu: () => void;
   onOpenCommandPalette: () => void;
   onOpenQuickLog: () => void;
+  onDownloadPlatformHtml: () => void;
 }
 
 const SECTION_LABELS: Record<NavSection, string> = {
   overview: 'Dashboard',
-  articles: 'Article Library',
-  reading: 'Reading CDI',
-  listening: 'Listening CDI',
+  reading: 'IELTS Reading',
+  listening: 'IELTS Listening',
+  mistakes: 'Mistake Tracker',
+  vocabulary: 'Vocabulary Bank',
   study: 'Study & Focus',
   tasks: 'Tasks, Goals & Badges',
   habits: 'Habit Matrix',
   'self-control': 'Self-Control',
-  analytics: 'Analytics',
+  analytics: 'Performance Analytics',
   'weekly-review': 'Weekly & Monthly Reports',
-  activity: 'Activity History',
+  activity: 'Test & Activity History',
   settings: 'Settings & Backup',
 };
 
 export function TopBar({
   activeSection,
   theme,
+  downloadingPlatform,
   onToggleTheme,
   onOpenMobileMenu,
   onOpenCommandPalette,
   onOpenQuickLog,
+  onDownloadPlatformHtml,
 }: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-white/75 dark:bg-[#07090f]/75 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-4 transition-colors">
@@ -67,6 +72,19 @@ export function TopBar({
           <kbd className="hidden md:inline font-mono text-[10px] text-slate-400 dark:text-slate-500">
             ⌘K
           </kbd>
+        </button>
+
+        <button
+          type="button"
+          disabled={downloadingPlatform}
+          onClick={onDownloadPlatformHtml}
+          title="Download entire platform as standalone offline HTML file"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-violet-500/35 bg-violet-500/10 text-violet-700 dark:text-violet-300 hover:bg-violet-500/15 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+        >
+          <Download className="w-3.5 h-3.5" />
+          <span className="hidden md:inline">
+            {downloadingPlatform ? 'Preparing...' : 'Download HTML'}
+          </span>
         </button>
 
         <button

@@ -2,13 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Award,
-  Bookmark,
   BookOpen,
   CheckSquare,
   FileCheck2,
   Flame,
   Headphones,
-  Library,
   Plus,
   Search,
   ShieldAlert,
@@ -94,7 +92,6 @@ export function CommandPalette({
 
   const navShortcuts: Array<{ id: NavSection; label: string }> = [
     { id: 'overview', label: 'Go to Dashboard' },
-    { id: 'articles', label: 'Go to Article Library & Vocabulary' },
     { id: 'reading', label: 'Go to Reading CDI Mocks & Passages' },
     { id: 'listening', label: 'Go to Listening CDI Mocks' },
     { id: 'study', label: 'Go to Study & Deep Focus' },
@@ -251,37 +248,6 @@ export function CommandPalette({
       }
     }
 
-    for (const art of store.articles) {
-      if (
-        art.title.toLowerCase().includes(q) ||
-        art.subtitle.toLowerCase().includes(q) ||
-        art.category.toLowerCase().includes(q)
-      ) {
-        results.push({
-          id: `art-${art.id}`,
-          title: art.title,
-          meta: `Article · ${art.category} · ${art.readingProgress}% read · ${art.estimatedMins}m`,
-          section: 'articles',
-          icon: Library,
-        });
-      }
-    }
-    for (const vc of store.vocabCards) {
-      if (
-        vc.word.toLowerCase().includes(q) ||
-        vc.uzbekMeaning.toLowerCase().includes(q) ||
-        vc.englishDefinition.toLowerCase().includes(q)
-      ) {
-        results.push({
-          id: `vc-${vc.id}`,
-          title: `${vc.word} — ${vc.uzbekMeaning}`,
-          meta: `Vocabulary (${vc.mastery}) · ${vc.articleTitle || 'General'}`,
-          section: 'articles',
-          icon: Bookmark,
-        });
-      }
-    }
-
     return results.slice(0, 12);
   }, [
     queryText,
@@ -294,8 +260,6 @@ export function CommandPalette({
     store.readingAttempts,
     store.readingMockAttempts,
     store.listeningMockAttempts,
-    store.articles,
-    store.vocabCards,
   ]);
 
   if (!open) return null;

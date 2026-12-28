@@ -1,6 +1,4 @@
 import {
-  ArticleItem,
-  ArticleReadingLog,
   BackupPayload,
   DashboardWidgetId,
   DistractionLog,
@@ -13,7 +11,6 @@ import {
   ReadingMockAttempt,
   StudySession,
   TaskItem,
-  VocabCardItem,
   WeeklyReview,
 } from '../types/ielts';
 
@@ -148,9 +145,6 @@ export function validateBackupJson(rawText: string): { valid: boolean; error?: s
       'readingAttempts',
       'readingMockAttempts',
       'listeningMockAttempts',
-      'articles',
-      'vocabCards',
-      'articleLogs',
     ] as const;
 
     for (const key of arrayKeys) {
@@ -186,9 +180,6 @@ export function validateBackupJson(rawText: string): { valid: boolean; error?: s
       readingAttempts: cleanArray<Omit<ReadingAttempt, 'createdAt' | 'updatedAt'>>(parsed.readingAttempts),
       readingMockAttempts: cleanArray<Omit<ReadingMockAttempt, 'createdAt' | 'updatedAt'>>(parsed.readingMockAttempts),
       listeningMockAttempts: cleanArray<Omit<ListeningMockAttempt, 'createdAt' | 'updatedAt'>>(parsed.listeningMockAttempts),
-      articles: cleanArray<Omit<ArticleItem, 'createdAt' | 'updatedAt'>>(parsed.articles),
-      vocabCards: cleanArray<Omit<VocabCardItem, 'createdAt' | 'updatedAt'>>(parsed.vocabCards),
-      articleLogs: cleanArray<Omit<ArticleReadingLog, 'createdAt' | 'updatedAt'>>(parsed.articleLogs),
     };
 
     return { valid: true, data };

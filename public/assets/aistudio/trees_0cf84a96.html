@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading Test - The World's Trees</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(1200px 600px at 10% 0%, #eef2ff, transparent),
+                        radial-gradient(1200px 600px at 90% 100%, #dbeafe, transparent),
+                        #f1f5f9;
+            overflow: hidden;
+            color: #1f2937;
+        }
+        .test-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .test-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        /* Header styles */
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #d1d5db;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .header__logo img {
+            height: 48px;
+            transition: transform 0.3s ease;
+        }
+        .header__logo img:hover {
+            transform: scale(1.1);
+        }
+        .header__timer {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            border: 1px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+        .header__icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .header__icon {
+            font-size: 1.5rem;
+            color: #4b5563;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .header__icon:hover {
+            color: #2563eb;
+            transform: scale(1.15);
+        }
+        /* Section Rubric */
+        .sectionRubric {
+            margin: 1.5rem;
+            padding: 1.25rem;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .sectionRubric h2 {
+            font-size: 1.25rem;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+        /* Passage and Questions Containers */
+        .passage-container, .questions-container {
+            height: 100%;
+            overflow-y: auto;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            background: #f9fafb;
+            position: relative;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .passage-container { width: 45%; border-right: 1px solid #d1d5db; }
+        .questions-container { flex: 1; }
+        .passage-container::-webkit-scrollbar, .questions-container::-webkit-scrollbar { width: 8px; }
+        .passage-container::-webkit-scrollbar-track, .questions-container::-webkit-scrollbar-track { background: #e5e7eb; }
+        .passage-container::-webkit-scrollbar-thumb, .questions-container::-webkit-scrollbar-thumb { background: #6b7280; border-radius: 4px; }
+        
+        /* Highlight Styles */
+        .highlight { border-radius: 0.25rem; padding: 0 0.25rem; }
+        .highlight.yellow { background: rgba(254, 243, 199, 0.5); }
+        .highlight.green { background: rgba(187, 247, 208, 0.5); }
+        .highlight.pink { background: rgba(251, 207, 232, 0.5); }
+        .highlight.blue { background: rgba(191, 219, 254, 0.5); }
+        .highlight-toolbar {
+            position: fixed;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1000;
+            padding: 0.5rem;
+            transform: translate(-50%, -100%);
+            margin-top: -0.5rem;
+        }
+        .highlight-toolbar button { background: none; border: none; width: 2rem; height: 2rem; cursor: pointer; border-radius: 0.25rem; transition: all 0.2s ease; }
+        .highlight-toolbar button:hover { background: #eff6ff; transform: scale(1.1); }
+        .highlight-toolbar button.remove { color: #ef4444; }
+        
+        /* Divider */
+        .divider { width: 14px; background: #e5e7eb; cursor: col-resize; position: relative; }
+        .divider-handle { width: 6px; height: 60px; background: #6b7280; border-radius: 4px; position: absolute; top: 50%; left: 4px; transform: translateY(-50%); }
+
+        /* Question Styles */
+        .question { margin-bottom: 2rem; background: #ffffff; padding: 1.5rem; border-radius: 0.75rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); transition: transform 0.2s ease; }
+        .question:hover { transform: translateY(-2px); }
+        .question-rubric { margin-bottom: 1.5rem; font-weight: 600; color: #1f2937; }
+        .question-rubric h3 { margin: 0 0 0.5rem; color: #2563eb; }
+        .question-rubric p { margin: 0.25rem 0; color: #4b5563; }
+        .question-number { font-weight: 700; color: #2563eb; }
+        .question-content { margin-top: 1rem; }
+        
+        /* Matching Question Styles */
+        .matching-option { display: flex; align-items: center; justify-content: space-between; margin: 1.5rem 0; padding: 1rem; background: #f9fafb; border-radius: 0.5rem; border: 1px solid #e5e7eb;}
+        .matching-option p { flex-grow: 1; margin: 0; }
+        .matching-option select { min-width: 5rem; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 0.5rem; margin-left: 1rem; font-size: 0.95rem; background: #ffffff; transition: border-color 0.2s ease; }
+        .matching-option select:focus { border-color: #2563eb; outline: none; }
+        .researcher-list { list-style: none; padding: 1rem; background: #eff6ff; border-radius: 0.5rem; }
+        .researcher-list li { margin: 0.5rem 0; }
+
+        /* Summary Completion with Text Input */
+        .summary-text p { line-height: 2.2; font-size: 1.05rem; }
+        .summary-input {
+            border: none;
+            border-bottom: 2px dashed #6b7280;
+            background: transparent;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2563eb;
+            width: 140px;
+            margin: 0 0.25rem;
+            padding-bottom: 2px;
+            transition: all 0.2s ease;
+            vertical-align: baseline;
+        }
+        .summary-input:focus { outline: none; border-bottom-color: #2563eb; border-bottom-style: solid; }
+        .summary-input.correct { border-bottom-color: #10b981; border-bottom-style: solid; background: #ecfdf5; }
+        .summary-input.incorrect { border-bottom-color: #ef4444; border-bottom-style: solid; background: #fef2f2; }
+        
+        /* Footer */
+        .footer { background: #ffffff; border-top: 1px solid #d1d5db; padding: 1.25rem; box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.05); }
+        .nav-row { display: flex; align-items: center; justify-content: space-between; }
+        .footer__questionWrapper { display: flex; align-items: center; }
+        .footer__questionNo { background: none; border: none; padding: 0.5rem 1.25rem; cursor: pointer; font-weight: 600; color: #2563eb; transition: all 0.2s ease; }
+        .footer__questionNo:hover { color: #1e40af; }
+        .footer__subquestionWrapper { display: flex; flex-wrap: wrap; margin-left: 1.25rem; }
+        .subQuestion { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid #d1d5db; background: #f3f4f6; margin: 0.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #4b5563; font-weight: 600; transition: all 0.3s ease; }
+        .subQuestion.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+        .subQuestion.attempted { background: #60a5fa; color: #ffffff; }
+        .footer__deliverButton { background: #2563eb; color: #ffffff; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+        .footer__deliverButton:hover { background: #1e40af; transform: translateY(-2px); }
+        .footer__deliverButton:disabled { background: #d1d5db; cursor: not-allowed; }
+        
+        /* Submission Modal & Score Display */
+        .submission-modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); z-index: 2000; justify-content: center; align-items: center; }
+        .submission-content { background: #ffffff; width: 90%; max-width: 48rem; border-radius: 1rem; padding: 2rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); max-height: 90vh; overflow-y: auto; }
+        .submission-content h2 { margin-top: 0; color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 0.75rem; font-size: 1.75rem; }
+        .score-display { text-align: center; margin-bottom: 1.5rem; padding: 1.5rem; background: #eff6ff; border-radius: 0.75rem; }
+        .score-number { font-size: 3rem; font-weight: bold; color: #2563eb; margin: 0.75rem 0; }
+        .band-score { font-size: 2rem; font-weight: bold; color: #2563eb; margin: 0.75rem 0; }
+        .performance-rating { font-size: 1.25rem; font-weight: bold; margin: 1.25rem 0; padding: 0.75rem; border-radius: 0.5rem; }
+        .excellent { color: #065f46; background: #ecfdf5; } .very-good { color: #047857; background: #ecfdf5; } .good { color: #34d399; background: #ecfdf5; } .fair { color: #d97706; background: #fefce8; } .poor { color: #dc2626; background: #fef2f2; }
+        .answer-item { padding: 0.75rem; margin-bottom: 0.5rem; border-radius: 0.5rem; border-left: 6px solid #d1d5db; background: #f9fafb; }
+        .answer-item.correct { border-left-color: #10b981; background: #ecfdf5; }
+        .answer-item.incorrect { border-left-color: #ef4444; background: #fef2f2; }
+        .correct-answer { color: #10b981; margin-left: 0.75rem; } .incorrect-answer { color: #ef4444; margin-left: 0.75rem; }
+        .submission-buttons { margin-top: 1.5rem; text-align: right; }
+        .submission-buttons .confirm { background: #2563eb; color: #ffffff; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; }
+        
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+        
+        /* Passage Content Styling */
+        #passageContent { line-height: 1.6; font-size: 1.05rem; }
+        #passageContent h2 { margin: 1.5rem 0 1rem 0; line-height: 1.4; }
+        #passageContent p { margin: 1.2rem 0; text-align: justify; line-height: 1.7; }
+        
+        select.correct { border-color: #10b981; background-color: #ecfdf5; }
+        select.incorrect { border-color: #ef4444; background-color: #fef2f2; }
+
+    </style>
+</head>
+<body>
+    <div class="test-wrapper">
+        <header class="header">
+            <div class="header__logo">
+                <img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS Logo">
+            </div>
+            <div class="header__timer" id="testTimer">00:00</div>
+            <div class="header__icons">
+                <a href="https://t.me/DIYORBEKSIELTSLC" target="_blank" class="header__icon" title="Follow us on Telegram @DIYORBEKSIELTSLC">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <i class="fas fa-adjust header__icon" id="contrastToggle" title="Dark mode"></i>
+                <i class="fas fa-text-height header__icon" id="textSizeToggle" title="Text size"></i>
+                <i class="fas fa-circle-question header__icon" title="Tips" onclick="alert('Answer all questions from 14 to 29. Use the highlighter tool to mark important text. When you are finished, click the Submit button to see your score and estimated IELTS band.')"></i>
+            </div>
+        </header>
+
+        <div class="test-container">
+            <div class="passage-container" id="passage-container">
+                <div class="sectionRubric">
+                    <h2>Reading Passage 2</h2>
+                    <p>You should spend about 20 minutes on Questions 14-29, which are based on Reading Passage 2.</p>
+                </div>
+                <div class="highlight-toolbar" id="highlightToolbar">
+                    <button class="highlight-color yellow" data-color="yellow" title="Yellow highlight"></button>
+                    <button class="highlight-color green" data-color="green" title="Green highlight"></button>
+                    <button class="highlight-color pink" data-color="pink" title="Pink highlight"></button>
+                    <button class="highlight-color blue" data-color="blue" title="Blue highlight"></button>
+                    <button class="remove" title="Remove highlight"><i class="fas fa-times"></i></button>
+                </div>
+                <div id="passageContent">
+                    <h2 class="text-center text-xl font-bold text-gray-800">What would happen if all the world's trees disappeared?</h2>
+                    <p><span class="font-bold mr-2">A</span>'Forests are the lifeline of our world,' says Meg Lowman, director of the Tree Foundation, a non-profit organisation that is dedicated to tree research and education. Yet we often treat trees as disposable, something to be harvested for economic gain, or as an obstacle to our development. Since we began practising agriculture around 12,000 years ago, we've cleared nearly half of the world's trees, according to a study published in the journal Nature. In many places, this loss is accelerating.</p>
+                    <p><span class="font-bold mr-2">B</span>Barring an unimaginable catastrophe, however, there's no scenario under which we would fell every tree on the planet. But imagining such a dystopian world can help us appreciate just how lost we would be without them. 'They are irreplaceable,' says Isabel Rosa, a lecturer in environmental data. 'If we get rid of all the trees, we will live [on] a planet that might not actually be able to sustain us anymore.' If trees disappeared overnight, so would much of the planet's life. Habitat loss is already the primary driver of species loss worldwide, so the destruction of all remaining forests would be catastrophic for plants, animals, fungi and more, says Jayme Prevedello, an ecologist at Rio de Janeiro State University in Brazil.</p>
+                    <p><span class="font-bold mr-2">C</span>The wave of extinctions would extend beyond forests, depleting in particular those species that depend on single or small groups of trees. Prevedello and his colleagues have found, for example, that overall biodiversity is 50-100% higher in places with even scattered trees than in open areas. 'Even a single, isolated tree in an open treeless area can act as a species "magnet," attracting and providing resources for many animals and plants, Prevedello says. 'Therefore, losing even individual trees can severely impact biodiversity locally.'</p>
+                    <p><span class="font-bold mr-2">D</span>The planet's climate would also be drastically altered in the short and long term. A key function of trees is to facilitate the water cycle. They pump water from the soil and, by a process called evapotranspiration, they use solar energy to convert this liquid water into vapour and deposit it into the atmosphere, thereby contributing to cloud formation and precipitation. Trees buffer coastal populations from storm surges and prevent flooding by trapping water rather than letting it rush into rivers. In addition, they keep soil in place that would otherwise be swept into the oceans, smothering the sea floor and suffocating coral reefs. Islands stripped of trees would lose their barriers to the ocean, and many, some heavily populated, would simply vanish. 'Removing trees means losing huge amounts of land to the ocean,' says Thomas Crowther, a global systems ecologist and lead author of the Nature study.</p>
+                    <p><span class="font-bold mr-2">E</span>In addition to mediating the water cycle, trees have a localised cooling effect. They provide shade that maintains soil temperatures and, as the darkest thing in the landscape, they absorb heat rather than reflect it. Prevedello believes that, without these cooling services, most places where trees formerly stood would immediately see significant temperature rises. He and his colleagues found that complete removal of a 25 sq km patch of forest caused local annual temperatures to increase by at least 2°C in equatorial regions and 1°C in temperate areas.</p>
+                    <p><span class="font-bold mr-2">F</span>Globally, trees act as an important 'carbon sink', in that they combat climatic warming by storing carbon in their trunks and removing carbon dioxide from the atmosphere. While deforestation alone accounts for 13% of total global carbon emissions at their present levels, the new uses that the same cleared land is put to — often agriculture and industry — then accounts for 23% of emissions. With all trees on the planet wiped out, previously forested ecosystems 'would become only a source of emission of carbon dioxide into the atmosphere, rather than a sink,' says professor of environmental science Paolo D'Odorico.</p>
+                    <p><span class="font-bold mr-2">G</span>Over time, Crowther predicts, we could see the release of 450 gigatonnes of carbon into the atmosphere — more than doubling the amount already contributed by humans. Large amounts of carbon would also run into the oceans, causing extreme acidification and possibly killing everything but jellyfish, he says. For a while, this effect would be held in check by smaller plants and grasses. But while smaller plants capture carbon at a faster rate than trees, they also release it more rapidly. Eventually — perhaps over a few decades — the system would break down. 'The timeline depends on where you are, since decomposition is much faster in the tropics than the Arctic,' D'Odorico says. 'But once carbon dioxide is in the atmosphere, it doesn't matter if it's coming from here or from there.'</p>
+                    <p><span class="font-bold mr-2">H</span>The loss of trees would also be mourned on a deeper level. Trees are an important part of countless childhoods and feature heavily in art, literature, poetry, music and more. They have had spiritual significance since prehistory and still play prominent roles in major religions today. Although we put a price on many aspects of life, one thing we have never done is to come up with a monetary figure for the spiritual and societal importance of forests.</p>
+                    <p><span class="font-bold mr-2">I</span>All told, we would struggle to live in a world without trees. Urbanised living would quickly become a thing of the past, as large population centres became unsustainable. Any remaining populations, Meg Lowman believes, would probably be those that have retained an understanding about how to live in harsh, barren environments, such as Australia's Aboriginals. Crowther, on the other hand, suspects that life would only persist in high-tech colonies. 'Even if we could live in a world without trees, who would want to?' he says.</p>
+                </div>
+            </div>
+            <div class="divider" id="divider">
+                <div class="divider-handle"></div>
+            </div>
+            <div class="questions-container" id="questions-container">
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 14-19</h3>
+                        <p>Reading Passage 2 has nine paragraphs, A-I.</p>
+                        <p>Which paragraph contains the following information?</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="matching-option">
+                            <p><span class="question-number">14</span> an explanation of the role of trees in creating rainfall</p>
+                            <select name="q14"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select>
+                        </div>
+                        <div class="matching-option">
+                            <p><span class="question-number">15</span> figures relating to the current impact of tree loss on the atmosphere</p>
+                            <select name="q15"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select>
+                        </div>
+                        <div class="matching-option">
+                            <p><span class="question-number">16</span> two conflicting theories about potential changes to human lifestyles</p>
+                            <select name="q16"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select>
+                        </div>
+                        <div class="matching-option">
+                            <p><span class="question-number">17</span> a mention of negative human attitudes to trees</p>
+                            <select name="q17"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select>
+                        </div>
+                        <div class="matching-option">
+                            <p><span class="question-number">18</span> a reference to the impossibility of determining the cultural value of trees to humanity</p>
+                            <select name="q18"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select>
+                        </div>
+                        <div class="matching-option">
+                            <p><span class="question-number">19</span> a justification for retaining even small numbers of trees in one area</p>
+                            <select name="q19"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 20-24</h3>
+                        <p>Look at the following statements and the list of researchers below.</p>
+                        <p>Match each statement with the correct researcher, A-E.</p>
+                    </div>
+                    <div class="question-content">
+                        <ul class="researcher-list">
+                            <li><strong>Researchers</strong></li>
+                            <li><strong>A</strong> Meg Lowman</li>
+                            <li><strong>B</strong> Isabel Rosa</li>
+                            <li><strong>C</strong> Jayme Prevedello</li>
+                            <li><strong>D</strong> Thomas Crowther</li>
+                            <li><strong>E</strong> Paolo D'Odorico</li>
+                        </ul>
+                         <div class="matching-option">
+                            <p><span class="question-number">20</span> Large areas of land would disappear into the sea.</p>
+                            <select name="q20"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+                        </div>
+                         <div class="matching-option">
+                            <p><span class="question-number">21</span> There would be an enormous impact on wildlife.</p>
+                            <select name="q21"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+                        </div>
+                         <div class="matching-option">
+                            <p><span class="question-number">22</span> The speed of environmental change would vary in different parts of the world.</p>
+                            <select name="q22"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+                        </div>
+                         <div class="matching-option">
+                            <p><span class="question-number">23</span> Indigenous inhabitants of already treeless regions would be most likely to survive.</p>
+                            <select name="q23"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+                        </div>
+                         <div class="matching-option">
+                            <p><span class="question-number">24</span> Areas which previously had trees would instantly become considerably warmer.</p>
+                            <select name="q24"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 25-29</h3>
+                        <p>Complete the summary below.</p>
+                        <p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="summary-text">
+                            <h4 class="text-lg font-semibold text-center mb-4">The impact of tree loss on the oceans</h4>
+                            <p>Trees serve an important function for coastal populations by protecting them from the <span class="question-number">25</span> <input type="text" name="q25" class="summary-input" maxlength="20"> that occurs during storm surges. They also stop <span class="question-number">26</span> <input type="text" name="q26" class="summary-input" maxlength="20"> being washed away from the land and damaging marine life. Without their trees to protect them, a number of <span class="question-number">27</span> <input type="text" name="q27" class="summary-input" maxlength="20"> would just disappear into the sea.</p>
+                            <p>It is estimated that as much as 450 gigatonnes of carbon may be released into the atmosphere, and more would enter the oceans. This would result in severe <span class="question-number">28</span> <input type="text" name="q28" class="summary-input" maxlength="20"> and the destruction of many species. The only species that might survive would be <span class="question-number">29</span> <input type="text" name="q29" class="summary-input" maxlength="20">.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <nav class="nav-row" aria-label="Questions">
+                <div class="footer__questionWrapper">
+                    <button class="footer__questionNo">Part 2</button>
+                    <div class="footer__subquestionWrapper">
+                        </div>
+                </div>
+                <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton">
+                    <i class="fas fa-check"></i> Submit
+                </button>
+            </nav>
+        </footer>
+    </div>
+    <div class="submission-modal" id="submissionModal">
+        <div class="submission-content">
+            <h2 id="submissionTitle">Test Results</h2>
+            <div class="score-display">
+                <div>Your Score:</div>
+                <div class="score-number" id="userScore">0</div>
+                <div class="score-total">out of <span id="totalQuestions">16</span></div>
+                <div class="band-score" id="bandScore">Band: 0.0</div>
+                <div class="performance-rating" id="performanceRating">Poor - Needs Improvement</div>
+            </div>
+            <div class="time-spent" id="timeSpent"></div>
+            <div class="answers-section">
+                <h3>Your Answers:</h3>
+                <div id="answersList"></div>
+            </div>
+            <div class="submission-buttons">
+                <button class="confirm" id="closeSubmission">Close</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Correct answers with detailed explanations
+            const correctAnswers = {
+                14: "D", 15: "F", 16: "I", 17: "A", 18: "H", 19: "C",
+                20: "D", 21: "C", 22: "E", 23: "A", 24: "C",
+                25: "flooding", 26: "soil", 27: "islands", 28: "acidification", 29: "jellyfish"
+            };
+
+            const answerExplanations = {
+                14: "D - Paragraph D explains how trees 'pump water from the soil' and 'deposit it into the atmosphere, thereby contributing to cloud formation and precipitation.'",
+                15: "F - Paragraph F provides figures: 'deforestation alone accounts for 13% of total global carbon emissions' and agriculture/industry on cleared land accounts for '23% of emissions'.",
+                16: "I - Paragraph I presents two conflicting views: Meg Lowman believes Aboriginals might survive, whereas Thomas Crowther 'suspects that life would only persist in high-tech colonies'.",
+                17: "A - Paragraph A mentions that 'we often treat trees as disposable... or as an obstacle to our development,' which are negative attitudes.",
+                18: "H - Paragraph H states: 'Although we put a price on many aspects of life, one thing we have never done is to come up with a monetary figure for the spiritual and societal importance of forests.'",
+                19: "C - Paragraph C argues that 'overall biodiversity is 50-100% higher in places with even scattered trees' and that 'losing even individual trees can severely impact biodiversity locally'.",
+                20: "D - In Paragraph D, Thomas Crowther is quoted as saying, 'Removing trees means losing huge amounts of land to the ocean.'",
+                21: "C - In Paragraph B, Jayme Prevedello states the destruction of forests 'would be catastrophic for plants, animals, fungi and more'. This is an enormous impact on wildlife.",
+                22: "E - In Paragraph G, Paolo D'Odorico is quoted saying, 'The timeline depends on where you are, since decomposition is much faster in the tropics than the Arctic,' indicating varied speeds of change.",
+                23: "A - In Paragraph I, Meg Lowman 'believes, would probably be those that have retained an understanding about how to live in harsh, barren environments, such as Australia's Aboriginals.'",
+                24: "C - In Paragraph E, Jayme Prevedello 'believes that, without these cooling services, most places where trees formerly stood would immediately see significant temperature rises.'",
+                25: "flooding - Paragraph D: '...prevent flooding by trapping water rather than letting it rush into rivers.'",
+                26: "soil - Paragraph D: '...they keep soil in place that would otherwise be swept into the oceans...'",
+                27: "islands - Paragraph D: 'Islands stripped of trees would lose their barriers to the ocean, and many... would simply vanish.'",
+                28: "acidification - Paragraph G: 'Large amounts of carbon would also run into the oceans, causing extreme acidification...'",
+                29: "jellyfish - Paragraph G: '...possibly killing everything but jellyfish, he says.'"
+            };
+
+            let totalSeconds = 0, testSubmitted = false, resultsShown = false;
+            let userAnswers = {};
+            const timerElement = document.getElementById('testTimer');
+            const startTime = new Date();
+
+            // Generate footer buttons
+            const footerWrapper = document.querySelector('.footer__subquestionWrapper');
+            for (let i = 14; i <= 29; i++) {
+                const button = document.createElement('button');
+                button.className = 'subQuestion';
+                button.dataset.ordernumber = i;
+                button.innerHTML = `<span class="sr-only">Question ${i}</span><span aria-hidden="true">${i}</span>`;
+                footerWrapper.appendChild(button);
+            }
+
+            // Timer
+            const timerInterval = setInterval(() => {
+                if (testSubmitted) return;
+                const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+                const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+                timerElement.textContent = `${minutes}:${seconds}`;
+                totalSeconds++;
+            }, 1000);
+
+            // Submission and Scoring
+            function showSubmissionModal() {
+                const answersList = document.getElementById('answersList');
+                answersList.innerHTML = '';
+                let score = 0;
+
+                for (let i = 14; i <= 29; i++) {
+                    const input = document.querySelector(`[name="q${i}"]`);
+                    const userAnswer = (input.tagName === 'INPUT' ? input.value.trim().toLowerCase() : input.value) || 'Not answered';
+                    userAnswers[i] = userAnswer;
+                    const correctAnswer = correctAnswers[i];
+                    const isCorrect = userAnswer === correctAnswer;
+                    if (isCorrect) score++;
+
+                    const answerItem = document.createElement('div');
+                    answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                    answerItem.innerHTML = `
+                        <div class="font-semibold">Question ${i}: ${userAnswer}</div>
+                        <span class="${isCorrect ? 'text-green-600' : 'text-red-600'} ml-3">(Correct: ${correctAnswer})</span>
+                        <span class="float-right ${isCorrect ? 'text-green-600' : 'text-red-600'}">${isCorrect ? '✓' : '✗'}</span>
+                        <div class="mt-2 text-sm text-gray-500 italic">${answerExplanations[i]}</div>`;
+                    answersList.appendChild(answerItem);
+                }
+
+                // Update score display
+                const timeDiff = new Date() - startTime;
+                const minutes = Math.floor(timeDiff / 60000);
+                const seconds = Math.floor((timeDiff % 60000) / 1000);
+                document.getElementById('timeSpent').textContent = `Time spent: ${minutes}m ${seconds}s`;
+                document.getElementById('userScore').textContent = score;
+                document.getElementById('totalQuestions').textContent = "16";
+
+                const bandScore = calculateBandScore(score);
+                document.getElementById('bandScore').textContent = `Band: ${bandScore.toFixed(1)}`;
+                
+                let rating, ratingClass;
+                if (bandScore >= 8.0) { rating = "Excellent!"; ratingClass = "excellent"; }
+                else if (bandScore >= 7.0) { rating = "Very Good"; ratingClass = "very-good"; }
+                else if (bandScore >= 6.0) { rating = "Good"; ratingClass = "good"; }
+                else if (bandScore >= 5.0) { rating = "Fair"; ratingClass = "fair"; }
+                else { rating = "Poor"; ratingClass = "poor"; }
+                const ratingElement = document.getElementById('performanceRating');
+                ratingElement.textContent = rating;
+                ratingElement.className = `performance-rating ${ratingClass}`;
+                
+                document.getElementById('submissionModal').style.display = 'flex';
+                resultsShown = true;
+                const submitButton = document.getElementById('deliver-button');
+                submitButton.innerHTML = '<i class="fas fa-eye"></i> Show Results';
+                submitButton.disabled = false;
+            }
+
+            function calculateBandScore(score) {
+                if (score >= 16) return 9.0; if (score >= 15) return 8.5; if (score >= 14) return 8.0;
+                if (score >= 13) return 7.5; if (score >= 12) return 7.0; if (score >= 11) return 6.5;
+                if (score >= 10) return 6.0; if (score >= 8) return 5.5; if (score >= 6) return 5.0;
+                return 4.5;
+            }
+
+            document.getElementById('deliver-button').addEventListener('click', () => {
+                if (resultsShown) {
+                    document.getElementById('submissionModal').style.display = 'flex';
+                    return;
+                }
+                if (confirm('Are you sure you want to submit your test?')) {
+                    testSubmitted = true;
+                    clearInterval(timerInterval);
+                    document.querySelectorAll('input, select').forEach(el => el.disabled = true);
+                    showSubmissionModal();
+                }
+            });
+
+            document.getElementById('closeSubmission').addEventListener('click', () => {
+                document.getElementById('submissionModal').style.display = 'none';
+                // Highlight answers on the main page after closing modal
+                for (let i = 14; i <= 29; i++) {
+                    const input = document.querySelector(`[name="q${i}"]`);
+                    if(userAnswers[i] !== 'Not answered') {
+                        input.classList.add(userAnswers[i] === correctAnswers[i] ? 'correct' : 'incorrect');
+                    }
+                }
+            });
+
+            // Question Navigation & Attempt Marking
+            document.querySelectorAll('.subQuestion').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.subQuestion').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    const qNum = parseInt(this.dataset.ordernumber);
+                    let targetElement;
+                    if (qNum <= 19) targetElement = document.querySelector('.question:nth-of-type(1)');
+                    else if (qNum <= 24) targetElement = document.querySelector('.question:nth-of-type(2)');
+                    else targetElement = document.querySelector('.question:nth-of-type(3)');
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            document.querySelectorAll('select, input[type="text"]').forEach(input => {
+                input.addEventListener('input', function() {
+                    const qNum = this.name.replace('q', '');
+                    if (this.value) {
+                        document.querySelector(`.subQuestion[data-ordernumber="${qNum}"]`).classList.add('attempted');
+                    }
+                });
+            });
+
+            // Draggable Divider
+            const divider = document.getElementById('divider');
+            const passageContainer = document.getElementById('passage-container');
+            divider.addEventListener('mousedown', (e) => {
+                let isDragging = true;
+                const startX = e.clientX;
+                const startWidth = passageContainer.offsetWidth;
+                const mouseMove = (e) => {
+                    if (!isDragging) return;
+                    passageContainer.style.width = `${startWidth + e.clientX - startX}px`;
+                };
+                const mouseUp = () => {
+                    isDragging = false;
+                    document.removeEventListener('mousemove', mouseMove);
+                    document.removeEventListener('mouseup', mouseUp);
+                };
+                document.addEventListener('mousemove', mouseMove);
+                document.addEventListener('mouseup', mouseUp);
+            });
+
+            // Highlighting
+            const highlightToolbar = document.getElementById('highlightToolbar');
+            let selectedRange = null;
+            document.addEventListener('mouseup', () => {
+                const selection = window.getSelection();
+                if (selection.toString().trim().length > 0) {
+                    selectedRange = selection.getRangeAt(0);
+                    const rect = selectedRange.getBoundingClientRect();
+                    highlightToolbar.style.display = 'flex';
+                    highlightToolbar.style.top = `${rect.top + window.scrollY - highlightToolbar.offsetHeight - 5}px`;
+                    highlightToolbar.style.left = `${rect.left + window.scrollX + rect.width / 2}px`;
+                }
+            });
+            document.addEventListener('mousedown', e => { if (!highlightToolbar.contains(e.target)) highlightToolbar.style.display = 'none'; });
+            document.querySelectorAll('.highlight-color').forEach(button => {
+                button.addEventListener('click', () => {
+                    if (selectedRange) {
+                        const span = document.createElement('span');
+                        span.className = `highlight ${button.dataset.color}`;
+                        try { selectedRange.surroundContents(span); } catch (e) { console.warn(e); }
+                        window.getSelection().removeAllRanges();
+                        highlightToolbar.style.display = 'none';
+                    }
+                });
+            });
+            document.querySelector('.highlight-toolbar .remove').addEventListener('click', () => {
+                if (selectedRange) {
+                    const parent = selectedRange.commonAncestorContainer.parentNode;
+                    if (parent.classList.contains('highlight')) {
+                        parent.parentNode.replaceChild(document.createTextNode(parent.textContent), parent);
+                    }
+                    window.getSelection().removeAllRanges();
+                    highlightToolbar.style.display = 'none';
+                }
+            });
+
+            // UI Toggles
+            let currentTextSizeIndex = 1;
+            const sizes = ['0.9rem', '1.05rem', '1.2rem'];
+            document.getElementById('textSizeToggle').addEventListener('click', () => {
+                currentTextSizeIndex = (currentTextSizeIndex + 1) % sizes.length;
+                const newSize = sizes[currentTextSizeIndex];
+                document.getElementById('passageContent').style.fontSize = newSize;
+                document.querySelectorAll('.question-content, .question-rubric').forEach(el => el.style.fontSize = newSize);
+            });
+            document.getElementById('contrastToggle').addEventListener('click', () => document.body.classList.toggle('dark-mode'));
+            
+            const darkModeStyles = `
+                .dark-mode { background: #111827; color: #f9fafb; }
+                .dark-mode .header, .dark-mode .footer, .dark-mode .question, .dark-mode .sectionRubric { background: #1f2937; border-color: #4b5563; }
+                .dark-mode .passage-container, .dark-mode .questions-container { background: #111827; }
+                .dark-mode select, .dark-mode input { background: #374151; color: #f9fafb; border-color: #6b7280; }
+                .dark-mode .summary-input { color: #60a5fa; border-bottom-color: #4b5563; }
+                .dark-mode #passageContent h2 { color: #d1d5db; }
+                .dark-mode .header__icon { color: #9ca3af; }
+                .dark-mode .header__icon:hover { color: #60a5fa; }
+            `;
+            const styleSheet = document.createElement("style");
+            styleSheet.innerText = darkModeStyles;
+            document.head.appendChild(styleSheet);
+        });
+    </script>
+</body>
+</html>

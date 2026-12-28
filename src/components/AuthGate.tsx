@@ -1,11 +1,13 @@
-import { ArrowRight, BarChart3, CheckSquare, Clock, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BarChart3, CheckSquare, Clock, Download, ShieldCheck } from 'lucide-react';
 import { FloatingBandBackdrop } from './FloatingBandBackdrop';
 
 interface AuthGateProps {
   onSignIn: () => void;
+  onDownloadPlatform?: () => void;
+  downloadingPlatform?: boolean;
 }
 
-export function AuthGate({ onSignIn }: AuthGateProps) {
+export function AuthGate({ onSignIn, onDownloadPlatform, downloadingPlatform }: AuthGateProps) {
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-50 dark:bg-[#07090f] text-slate-900 dark:text-slate-100 flex flex-col justify-between">
       <FloatingBandBackdrop variant="intro" />
@@ -41,7 +43,7 @@ export function AuthGate({ onSignIn }: AuthGateProps) {
             sessions, mock band analytics, deep-work focus blocks, habit consistency, and
             self-control logs in one persistent cloud database.
           </p>
-          <div className="pt-2 flex flex-wrap items-center gap-4">
+          <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onSignIn}
@@ -50,8 +52,19 @@ export function AuthGate({ onSignIn }: AuthGateProps) {
               Continue with Google
               <ArrowRight className="w-4 h-4" />
             </button>
+            {onDownloadPlatform && (
+              <button
+                type="button"
+                disabled={downloadingPlatform}
+                onClick={onDownloadPlatform}
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-violet-500/35 bg-white/75 dark:bg-white/[0.04] text-violet-700 dark:text-violet-300 hover:bg-violet-500/10 disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
+              >
+                <Download className="w-4 h-4" />
+                <span>{downloadingPlatform ? 'Preparing HTML...' : 'Download Platform (.HTML)'}</span>
+              </button>
+            )}
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              Private owner-scoped cloud persistence · Instant JSON backup
+              Private owner-scoped cloud persistence · Standalone HTML export
             </span>
           </div>
         </div>

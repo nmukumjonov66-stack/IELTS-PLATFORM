@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Reading Test – Sleep Study on Modern-Day Hunter-Gatherers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg1:#eaf3ff; --bg2:#c6ddff; --card:#ffffff; --text:#1f2937; --muted:#4b5563;
+      --brand:#0b3d91; --brand-2:#062a63; --ring:#3b82f6;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --panel-bg:#edf2ff; --divider:#d7e3f3;
+      --attempted:#0b3d91; --attempted-text:#ffffff;
+    }
+    html[data-theme="dark"] {
+      --bg1:#0b1220; --bg2:#0f1b33; --card:#0f172a; --text:#e5e7eb; --muted:#cbd5e1;
+      --brand:#3b82f6; --brand-2:#93c5fd; --ring:#60a5fa;
+      --shadow:0 12px 40px rgba(0,0,0,.35);
+      --panel-bg:#0b1326; --divider:#1f2a44;
+      --attempted:#1d4ed8; --attempted-text:#ffffff;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,'Segoe UI',Arial,sans-serif; color:var(--text); overflow:hidden;
+      background: radial-gradient(1000px 600px at 10% 10%, var(--bg2), transparent),
+                  radial-gradient(900px 600px at 90% 20%, rgba(215,236,255,.85), transparent),
+                  linear-gradient(145deg, var(--bg1), var(--bg2));
+    }
+    html[data-theme="dark"] body{
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(59,130,246,.20), transparent),
+                  radial-gradient(900px 600px at 90% 20%, rgba(147,197,253,.10), transparent),
+                  linear-gradient(145deg, var(--bg1), var(--bg2));
+    }
+
+    .test-wrapper{display:flex;flex-direction:column;height:100vh}
+    .test-container{display:flex;flex:1;overflow:hidden;backdrop-filter:saturate(1.05);}
+
+    .telegram-banner{
+      background:linear-gradient(135deg,var(--brand),#00a8e8); color:#fff;
+      padding:8px 20px; text-align:center; font-weight:800; font-size:.95rem;
+      border-bottom:2px solid rgba(0,0,0,.15);
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      box-shadow:0 2px 8px rgba(11,61,145,.25);
+    }
+    .telegram-banner i{font-size:1.2rem}
+    .telegram-banner a{color:#fff;text-decoration:none}
+    .telegram-banner a:hover{opacity:.85;text-decoration:underline}
+
+    .header{
+      background:color-mix(in srgb,var(--card) 86%,transparent);
+      border-bottom:1px solid rgba(148,163,184,.35);
+      padding:12px 20px; display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:10;backdrop-filter:blur(8px);
+    }
+    .header__logo{display:flex;align-items:center;gap:12px}
+    .header__logo img{height:44px;transition:transform .25s ease}
+    .header__logo img:hover{transform:scale(1.1) rotate(-2deg)}
+    .header__title{font-weight:900;letter-spacing:.3px;color:var(--brand-2)}
+    .header__timer{
+      font-size:1.25rem;font-weight:900;color:var(--brand);
+      background:color-mix(in srgb,var(--card) 92%,transparent);
+      padding:8px 18px;border-radius:999px;
+      border:1px solid color-mix(in srgb,var(--ring) 50%,transparent);
+      box-shadow:var(--shadow);
+    }
+    .header__icons{display:flex;gap:16px}
+    .header__icon{font-size:1.2rem;color:var(--muted);cursor:pointer;transition:.2s ease}
+    .header__icon:hover{color:var(--brand);transform:translateY(-1px)}
+
+    .passage-container,.questions-container{padding:28px;overflow:auto;background:var(--panel-bg);position:relative}
+    .passage-container{width:48%;border-right:1px dashed rgba(148,163,184,.55)}
+    .questions-container{flex:1}
+
+    .sectionRubric,.question{background:var(--card);border:1px solid rgba(148,163,184,.35);border-radius:14px;box-shadow:var(--shadow)}
+    .sectionRubric{margin:1.2rem;padding:1.1rem 1.2rem}
+    .sectionRubric h2{margin:0 0 .4rem;color:var(--brand-2);font-size:1.15rem}
+    .sectionRubric p{margin:0;color:var(--muted)}
+
+    #passageContent{background:var(--card);border:1px solid rgba(148,163,184,.35);border-radius:14px;padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+    #passageContent h2{text-align:center;margin:0 0 6px;color:var(--brand-2)}
+    #passageContent p{line-height:1.8;margin:12px 0}
+    #passageContent strong{color:var(--brand)}
+
+    .question{margin:18px 0;padding:20px;transition:transform .15s ease}
+    .question:hover{transform:translateY(-2px)}
+    .question-rubric h3{margin:0 0 6px;color:var(--brand-2)}
+    .question-rubric p{margin:4px 0;color:var(--muted)}
+
+    .question-number{font-weight:900;color:var(--brand-2);margin-right:6px}
+
+    .question-item{margin:16px 0 22px}
+    .question-item p{margin:0 0 8px;line-height:1.5}
+    .question-options{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:22px;flex-wrap:wrap}
+    .question-options li{display:flex;gap:8px;align-items:center;margin:6px 0}
+    .question-options input[type="radio"],.question-options input[type="checkbox"]{transform:translateY(1px);width:17px;height:17px;accent-color:var(--brand);cursor:pointer}
+    .question-options label{line-height:1.35;cursor:pointer;font-weight:700;color:var(--brand-2)}
+
+    .matching-box,.summary-box{
+      background:color-mix(in srgb,var(--card) 88%,transparent);
+      border:1px solid rgba(148,163,184,.35);
+      border-radius:10px;padding:15px;margin-bottom:18px;
+    }
+    .matching-box h4,.summary-box h4{margin:0 0 10px;color:var(--brand-2)}
+
+    .summary-box ul{list-style:disc;padding-left:20px;margin:0}
+    .summary-box li{line-height:2.4;margin:8px 0;color:var(--text)}
+    .gap-input{
+      width:165px;padding:7px 10px;border:1px solid rgba(148,163,184,.55);border-radius:9px;
+      background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--text);font-weight:800;
+      font-family:inherit;font-size:.95rem;
+    }
+    .gap-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+
+    .divider{width:14px;background:var(--divider);cursor:col-resize;position:relative}
+    .divider-handle{width:6px;height:64px;background:rgba(148,163,184,.9);border-radius:5px;position:absolute;top:50%;left:4px;transform:translateY(-50%)}
+
+    .footer{
+      background:color-mix(in srgb,var(--card) 90%,transparent);
+      border-top:1px solid rgba(148,163,184,.35);
+      padding:16px;box-shadow:0 -8px 18px rgba(0,0,0,.05);
+    }
+    .nav-row{display:flex;align-items:center;justify-content:space-between}
+    .footer__questionWrapper{display:flex;align-items:center}
+    .footer__questionNo{background:none;border:none;padding:10px 18px;font-weight:900;color:var(--brand-2);cursor:pointer}
+    .footer__subquestionWrapper{display:flex;flex-wrap:wrap;gap:8px;margin-left:8px}
+    .subQuestion{
+      width:40px;height:40px;border-radius:50%;
+      border:1px solid rgba(148,163,184,.55);
+      background:color-mix(in srgb,var(--card) 86%,transparent);
+      color:var(--text);font-weight:900;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;transition:.2s ease;
+    }
+    .subQuestion:hover{transform:translateY(-1px)}
+    .subQuestion.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .subQuestion.attempted{background:var(--attempted);color:var(--attempted-text);border-color:var(--attempted)}
+
+    .footer__deliverButton{background:var(--brand);color:#fff;border:none;padding:12px 22px;border-radius:10px;font-weight:900;cursor:pointer;transition:.2s ease}
+    .footer__deliverButton:hover{background:var(--brand-2);transform:translateY(-2px)}
+
+    .highlight{position:relative;border-radius:4px;padding:0 3px;margin:0 -3px}
+    .highlight.yellow{background:rgba(255,234,0,.40)}
+    .highlight.green{background:rgba(72,187,120,.35)}
+    .highlight.pink{background:rgba(255,99,132,.35)}
+    .highlight.blue{background:rgba(66,153,225,.35)}
+    .highlight-toolbar{
+      position:fixed;background:var(--card);border:1px solid rgba(148,163,184,.55);
+      border-radius:10px;box-shadow:var(--shadow);display:none;z-index:1000;padding:8px;
+      transform:translate(-50%,-100%);margin-top:-8px;
+    }
+    .highlight-toolbar button{background:none;border:none;width:28px;height:28px;cursor:pointer;margin:0 4px;border-radius:7px;transition:.2s ease}
+    .highlight-toolbar button:hover{background:rgba(59,130,246,.10);transform:scale(1.08)}
+    .highlight-toolbar .remove{color:#ef4444}
+    .highlight-color{width:26px;height:26px;border-radius:50%;display:inline-block;border:1px solid rgba(148,163,184,.55);cursor:pointer}
+    .highlight-color.yellow{background:#ffea00}
+    .highlight-color.green{background:#48bb78}
+    .highlight-color.pink{background:#ff6390}
+    .highlight-color.blue{background:#4299e1}
+
+    .settings-modal,.submission-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2000;align-items:center;justify-content:center}
+    .settings-content,.submission-content{background:var(--card);border-radius:16px;box-shadow:var(--shadow);animation:slideIn .35s ease-out;color:var(--text)}
+    .settings-content{width:90%;max-width:560px;overflow:hidden}
+    .settings-header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff}
+    .settings-body{padding:18px 20px;background:color-mix(in srgb,var(--card) 92%,transparent)}
+    .settings-option{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid rgba(148,163,184,.25);cursor:pointer;border-radius:10px}
+    .settings-option:hover{background:rgba(59,130,246,.10)}
+    .settings-option i{color:var(--brand)}
+    .settings-close{background:none;border:none;font-size:2rem;color:#fff;cursor:pointer}
+    .settings-pill{margin-left:auto;font-weight:900;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;font-size:.85rem}
+
+    @keyframes slideIn{from{transform:translateY(-50px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+    .submission-content{width:92%;max-width:980px;padding:34px;max-height:90vh;overflow:auto}
+    .submission-content h2{margin:0;color:var(--brand-2);border-bottom:2px solid var(--brand-2);padding-bottom:12px}
+    .score-display{text-align:center;margin:18px 0 14px;padding:18px;background:rgba(59,130,246,.10);border-radius:12px;border:1px solid rgba(148,163,184,.25)}
+    .score-number{font-size:3.4rem;font-weight:1000;color:var(--brand);margin:10px 0}
+    .score-total{font-size:1.1rem;color:var(--muted)}
+    .band-score{font-size:1.6rem;font-weight:1000;color:var(--brand-2);margin:10px 0}
+    .band-note{font-size:.8rem;color:var(--muted);font-style:italic;margin-top:6px}
+    .performance-rating{font-size:1.1rem;font-weight:900;padding:10px 14px;border-radius:10px;display:inline-block}
+    .excellent{color:#16a34a;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25)}
+    .very-good{color:#15803d;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.20)}
+    .good{color:#0f766e;background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.20)}
+    .fair{color:#a16207;background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.20)}
+    .poor{color:#b91c1c;background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.20)}
+
+    .answers-section h3{color:var(--brand-2);margin-bottom:10px}
+    .answer-item{background:color-mix(in srgb,var(--card) 92%,transparent);border-left:6px solid rgba(148,163,184,.55);border-radius:10px;padding:12px;margin:10px 0}
+    .answer-item.correct{border-left-color:rgba(34,197,94,.85)}
+    .answer-item.incorrect{border-left-color:rgba(239,68,68,.85)}
+    .correct-status{color:#22c55e;font-weight:900}
+    .incorrect-status{color:#ef4444;font-weight:900}
+    .answer-expl{margin-top:8px;color:var(--muted);line-height:1.55}
+    .submission-buttons{text-align:right;margin-top:14px}
+    .submission-buttons .confirm{background:var(--brand);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:900;cursor:pointer}
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <div class="test-wrapper">
+    <div class="telegram-banner">
+      <i class="fab fa-telegram"></i>
+      <a href="https://t.me/Makhmudoff_Eng" target="_blank" rel="noopener noreferrer">t.me/Makhmudoff_Eng</a>
+    </div>
+
+    <header class="header">
+      <div class="header__logo">
+        <img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS Logo" />
+        <div class="header__title">Reading – Reading Passage 1: <span style="font-weight:800">Sleep Study on Modern-Day Hunter-Gatherers</span></div>
+      </div>
+      <div class="header__timer" id="testTimer">00:00</div>
+      <div class="header__icons">
+        <i class="fas fa-wifi header__icon" title="Connection"></i>
+        <i class="fas fa-bell header__icon" title="Notifications"></i>
+        <i class="fas fa-cog header__icon" id="settingsButton" title="Options"></i>
+      </div>
+    </header>
+
+    <div class="settings-modal" id="settingsModal">
+      <div class="settings-content">
+        <div class="settings-header">
+          <h2>Options</h2>
+          <button class="settings-close" id="settingsClose">&times;</button>
+        </div>
+        <div class="settings-body">
+          <div class="settings-option" id="goSubmission"><i class="fas fa-paper-plane"></i><span>Go to submission page</span></div>
+          <div class="settings-option" id="darkModeToggle"><i class="fas fa-moon"></i><span>Dark mode</span><span class="settings-pill" id="darkPill">OFF</span></div>
+          <div class="settings-option" id="textSizeOption"><i class="fas fa-search-plus"></i><span>Text size</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-container">
+      <div class="passage-container" id="passage-container">
+        <div class="sectionRubric" id="sectionRubric">
+          <h2>Reading Passage 1</h2>
+          <p>You should spend about 20 minutes on Questions <strong>1–13</strong>, which are based on Reading Passage 1 below.</p>
+        </div>
+
+        <div class="highlight-toolbar" id="highlightToolbar">
+          <button class="highlight-color yellow" data-color="yellow" title="Yellow highlight"></button>
+          <button class="highlight-color green" data-color="green" title="Green highlight"></button>
+          <button class="highlight-color pink" data-color="pink" title="Pink highlight"></button>
+          <button class="highlight-color blue" data-color="blue" title="Blue highlight"></button>
+          <button class="remove" title="Remove highlight"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div id="passageContent">
+          <h2>Sleep Study on Modern-Day Hunter-Gatherers Dispels Popular Notions</h2>
+
+          <p>The sleep troubles common in modern life have long been blamed on our industrial society, from the city lights, long work hours and commutes, to caffeine and the Internet. Sleep researchers often look back on a time when humans were able to get more rest by sleeping and waking to the rhythms of the sun. It turns out that may not be quite right. In fact, our ancestors may not have been getting the recommended eight hours of sleep, either.</p>
+
+          <p>In a recent study, researchers traveled all over the world to examine sleep in some of the world's last remaining hunter-gatherer societies – the Hadza of Tanzania, the San of Namibia, and the Tsimane of Bolivia. Cut off from media, electricity and other distractions, these pre-industrial societies are thought to sleep the way humans did more than 10,000 years ago. Traveling to where they lived, often in humid remote locations, researchers used medical devices to record the sleeping habits of 94 of these tribespeople and ended up collecting data representing 1,165 days.</p>
+
+          <p>They found very similar sleep patterns despite their geographic isolation. On average, all three groups sleep a little less than 6.5 hours a night, do not take naps, and don't go to sleep when it gets dark. Like many of us, the Hadza, San, and Tsimane spend more time in bed – from 6.9 to 8.5 hours – than they do actually sleeping. This adds up to a sleep efficiency that is very similar to today's industrial populations.</p>
+
+          <p>According to Jerome Siegel, director of the University of California's Center for Sleep Research, evidence suggests sleep habits may not be environmental or cultural, but central to the physical makeup of humans. These findings question the millions of dollars that have been spent on research that tries to explain why some sleepers get only about six hours of sleep a night. Also, such findings question whether lack of sleep is a cause of obesity, mood disorders, and other physical and mental illnesses which have become so common in recent decades.</p>
+
+          <p>Scientists have documented that people's energy often falls in the mid-afternoon. Some have suggested that it's because we've managed to suppress a natural desire for a nap. However, the new study provides evidence that this is unlikely, and that napping was actually rare in hunter-gatherer societies. The researchers estimated that naps may have occurred on up to 7 percent of winter days and 22 percent of summer days. They noted that their devices were only good at detecting longer naps, so it is possible that some of the study subjects took naps that were short, perhaps 15 minutes or less.</p>
+
+          <p>Another fascinating finding from the study had to do with the circadian rhythms, our daily activity cycles related to sunlight. Instead of going to sleep right at dusk, tribespeople were staying awake an average of between 2.5 and 4.4 hours after sunset. All three tribes had fires going, but the light itself was much lower than you might get from a light bulb. They did, however, have a tendency to wake up anywhere between an hour before and an hour after sunrise.</p>
+
+          <p>Siegel and his co-authors investigated this further by looking into the significance of temperature. They found that it also played a big role, though was somewhat less important than light in influencing sleep patterns. They wrote that "sleep in both the winter and summer usually occurred during the period of cooling and that waking times usually occurred near the height of the daily warming trend."</p>
+
+          <p>The tribespeople that were studied are different from people living in modern conditions in a number of respects. Importantly, almost none of them were troubled by sleeplessness. In interviews with the researchers conducted through interpreters, only 1.5 to 2.5 percent of the study subjects said they had severe difficulties sleeping more than once a year. This figure is far lower than the 10 to 30 percent recorded in many industrialized countries today. Siegel suggested that 'mimicking aspects of the natural environment' may therefore help treat some sleep disorders.</p>
+
+          <p>The tribespeople are also much healthier. Not a single one is overweight, indicating their overall higher levels of physical fitness. They also tended to have healthier hearts. Thus comes a critical question. If we can't blame our health problems on our lack of sleep, could it be that the reason we feel so unrested is because of poor health?</p>
+        </div>
+      </div>
+
+      <div class="divider" id="divider"><div class="divider-handle"></div></div>
+
+      <div class="questions-container">
+        <div class="question" id="qblock1_4">
+          <div class="question-rubric">
+            <h3>Questions 1–4</h3>
+            <p>Do the following statements agree with the information given in Reading Passage 1?</p>
+            <p>In boxes 1–4, write:</p>
+            <p><strong>TRUE</strong> if the statement agrees with the information<br/>
+               <strong>FALSE</strong> if the statement contradicts the information<br/>
+               <strong>NOT GIVEN</strong> if there is no information on this</p>
+          </div>
+          <div class="question-content">
+
+            <div class="question-item">
+              <p><span class="question-number">1</span> Scientists studied hunter-gatherer societies because their sleep patterns are assumed to be similar to those of humans more than 10,000 years ago.</p>
+              <ul class="question-options">
+                <li><input type="radio" name="q1" value="TRUE" id="q1_t"><label for="q1_t">TRUE</label></li>
+                <li><input type="radio" name="q1" value="FALSE" id="q1_f"><label for="q1_f">FALSE</label></li>
+                <li><input type="radio" name="q1" value="NOT GIVEN" id="q1_ng"><label for="q1_ng">NOT GIVEN</label></li>
+              </ul>
+            </div>
+
+            <div class="question-item">
+              <p><span class="question-number">2</span> The medical devices used in the research were especially designed for humid conditions.</p>
+              <ul class="question-options">
+                <li><input type="radio" name="q2" value="TRUE" id="q2_t"><label for="q2_t">TRUE</label></li>
+                <li><input type="radio" name="q2" value="FALSE" id="q2_f"><label for="q2_f">FALSE</label></li>
+                <li><input type="radio" name="q2" value="NOT GIVEN" id="q2_ng"><label for="q2_ng">NOT GIVEN</label></li>
+              </ul>
+            </div>
+
+            <div class="question-item">
+              <p><span class="question-number">3</span> Researchers found that tribespeople stayed longer in bed than inhabitants of industrialised regions.</p>
+              <ul class="question-options">
+                <li><input type="radio" name="q3" value="TRUE" id="q3_t"><label for="q3_t">TRUE</label></li>
+                <li><input type="radio" name="q3" value="FALSE" id="q3_f"><label for="q3_f">FALSE</label></li>
+                <li><input type="radio" name="q3" value="NOT GIVEN" id="q3_ng"><label for="q3_ng">NOT GIVEN</label></li>
+              </ul>
+            </div>
+
+            <div class="question-item">
+              <p><span class="question-number">4</span> Jerome Siegel believes that environment and culture have little effect on sleep patterns.</p>
+              <ul class="question-options">
+                <li><input type="radio" name="q4" value="TRUE" id="q4_t"><label for="q4_t">TRUE</label></li>
+                <li><input type="radio" name="q4" value="FALSE" id="q4_f"><label for="q4_f">FALSE</label></li>
+                <li><input type="radio" name="q4" value="NOT GIVEN" id="q4_ng"><label for="q4_ng">NOT GIVEN</label></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="question" id="qblock5_13">
+          <div class="question-rubric">
+            <h3>Questions 5–13</h3>
+            <p>Complete the notes below.</p>
+            <p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
+          </div>
+          <div class="question-content">
+
+            <div class="summary-box">
+              <h4>New ideas about napping</h4>
+              <ul>
+                <li>scientists have recorded an afternoon drop in <span class="question-number">5</span> <input type="text" class="gap-input" name="q5" id="q5" autocomplete="off" placeholder="5" /></li>
+                <li>studies of hunter-gatherer societies show that napping was rare and occurred more often during the <span class="question-number">6</span> <input type="text" class="gap-input" name="q6" id="q6" autocomplete="off" placeholder="6" /></li>
+                <li>the devices may not have detected <span class="question-number">7</span> <input type="text" class="gap-input" name="q7" id="q7" autocomplete="off" placeholder="7" /> naps</li>
+              </ul>
+            </div>
+
+            <div class="summary-box">
+              <h4>Daily activity cycles</h4>
+              <ul>
+                <li>the tribespeople went to sleep several hours after sunset</li>
+                <li>even with <span class="question-number">8</span> <input type="text" class="gap-input" name="q8" id="q8" autocomplete="off" placeholder="8" />, there was little light</li>
+                <li>tribespeople usually woke up around <span class="question-number">9</span> <input type="text" class="gap-input" name="q9" id="q9" autocomplete="off" placeholder="9" /></li>
+                <li>scientists found that <span class="question-number">10</span> <input type="text" class="gap-input" name="q10" id="q10" autocomplete="off" placeholder="10" /> had almost as much influence on sleep patterns as light</li>
+              </ul>
+            </div>
+
+            <div class="summary-box">
+              <h4>Differences between tribespeople and people in industrialised regions</h4>
+              <ul>
+                <li><span class="question-number">11</span> <input type="text" class="gap-input" name="q11" id="q11" autocomplete="off" placeholder="11" /> is something that very few of the tribespeople suffered from</li>
+                <li>the environment of tribespeople may have been more suitable for sleep</li>
+                <li>tribespeople had better fitness than industrialised populations and were not <span class="question-number">12</span> <input type="text" class="gap-input" name="q12" id="q12" autocomplete="off" placeholder="12" /></li>
+                <li>tribespeople also had stronger <span class="question-number">13</span> <input type="text" class="gap-input" name="q13" id="q13" autocomplete="off" placeholder="13" /></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="footer">
+      <nav class="nav-row" aria-label="Questions">
+        <div class="footer__questionWrapper selected multiple" role="tablist">
+          <button role="tab" class="footer__questionNo" tabindex="-1">
+            <span><span aria-hidden="true" class="section-prefix">Questions </span><span class="sectionNr" aria-hidden="true">1–13</span></span>
+          </button>
+          <div class="footer__subquestionWrapper">
+            <button class="subQuestion" data-ordernumber="1" tabindex="0"><span class="sr-only">Question 1</span><span aria-hidden="true">1</span></button>
+<button class="subQuestion" data-ordernumber="2" tabindex="0"><span class="sr-only">Question 2</span><span aria-hidden="true">2</span></button>
+<button class="subQuestion" data-ordernumber="3" tabindex="0"><span class="sr-only">Question 3</span><span aria-hidden="true">3</span></button>
+<button class="subQuestion" data-ordernumber="4" tabindex="0"><span class="sr-only">Question 4</span><span aria-hidden="true">4</span></button>
+<button class="subQuestion" data-ordernumber="5" tabindex="0"><span class="sr-only">Question 5</span><span aria-hidden="true">5</span></button>
+<button class="subQuestion" data-ordernumber="6" tabindex="0"><span class="sr-only">Question 6</span><span aria-hidden="true">6</span></button>
+<button class="subQuestion" data-ordernumber="7" tabindex="0"><span class="sr-only">Question 7</span><span aria-hidden="true">7</span></button>
+<button class="subQuestion" data-ordernumber="8" tabindex="0"><span class="sr-only">Question 8</span><span aria-hidden="true">8</span></button>
+<button class="subQuestion" data-ordernumber="9" tabindex="0"><span class="sr-only">Question 9</span><span aria-hidden="true">9</span></button>
+<button class="subQuestion" data-ordernumber="10" tabindex="0"><span class="sr-only">Question 10</span><span aria-hidden="true">10</span></button>
+<button class="subQuestion" data-ordernumber="11" tabindex="0"><span class="sr-only">Question 11</span><span aria-hidden="true">11</span></button>
+<button class="subQuestion" data-ordernumber="12" tabindex="0"><span class="sr-only">Question 12</span><span aria-hidden="true">12</span></button>
+<button class="subQuestion" data-ordernumber="13" tabindex="0"><span class="sr-only">Question 13</span><span aria-hidden="true">13</span></button>
+          </div>
+        </div>
+        <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton"><i class="fas fa-check"></i> Submit</button>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="submission-modal" id="submissionModal">
+    <div class="submission-content">
+      <h2 id="submissionTitle">Test Results</h2>
+      <div class="score-display">
+        <div>Your Score:</div>
+        <div class="score-number" id="userScore">0</div>
+        <div class="score-total">out of <span id="totalQuestions">13</span></div>
+        <div class="band-score" id="bandScore">Band: 0.0</div>
+        <div class="performance-rating" id="performanceRating">Poor – Needs Improvement</div>
+        <div class="band-note">Band figure is an approximate practice indicator only, not an official IELTS score.</div>
+      </div>
+      <div class="time-spent" id="timeSpent"></div>
+      <p id="submissionMessage">Here are your answers with the correct solutions and brief explanations:</p>
+      <div class="answers-section">
+        <h3>Your Answers:</h3>
+        <div id="answersList"></div>
+      </div>
+      <div class="submission-buttons"><button class="confirm" id="closeSubmission">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- ANSWER KEY ----------
+       Derived from the passage text itself, not from an official published key.
+       Accepted spellings for gap-fill answers are listed as arrays.               */
+    const correctAnswers = {
+      1: 'TRUE',
+      2: 'NOT GIVEN',
+      3: 'NOT GIVEN',
+      4: 'TRUE',
+      5: ['energy'],
+      6: ['summer'],
+      7: ['short'],
+      8: ['fires'],
+      9: ['sunrise'],
+      10: ['temperature'],
+      11: ['sleeplessness'],
+      12: ['overweight'],
+      13: ['hearts']
+    };
+
+    const explanations = {
+      1: 'TRUE — the passage states these societies "are thought to sleep the way humans did more than 10,000 years ago", which is exactly why researchers chose to study them.',
+      2: 'NOT GIVEN — the passage says researchers traveled to places that were "often in humid remote locations" and used medical devices, but it never says the devices were specially designed for humidity.',
+      3: 'NOT GIVEN — the passage says the tribespeople "spend more time in bed... than they do actually sleeping" and that their sleep efficiency "is very similar to today\'s industrial populations", but it never directly compares how long tribespeople stay in bed versus people in industrialised regions.',
+      4: 'TRUE — Siegel\'s view is that "sleep habits may not be environmental or cultural, but central to the physical makeup of humans", meaning environment and culture have little effect.',
+      5: 'The passage states "people\'s energy often falls in the mid-afternoon" — the missing word is "energy".',
+      6: 'Naps "occurred on up to 7 percent of winter days and 22 percent of summer days", so napping was more common in summer — the missing word is "summer".',
+      7: 'The devices "were only good at detecting longer naps", so short naps of "15 minutes or less" may have gone undetected — the missing word is "short".',
+      8: '"All three tribes had fires going, but the light itself was much lower than you might get from a light bulb" — the missing word is "fires".',
+      9: 'Tribespeople "had a tendency to wake up anywhere between an hour before and an hour after sunrise" — the missing word is "sunrise".',
+      10: 'Temperature "also played a big role, though was somewhat less important than light" in influencing sleep — the missing word is "temperature".',
+      11: 'The passage says "almost none of them were troubled by sleeplessness" — the missing word is "sleeplessness".',
+      12: '"Not a single one is overweight, indicating their overall higher levels of physical fitness" — the missing word is "overweight".',
+      13: 'The passage states tribespeople "also tended to have healthier hearts" — the missing word is "hearts".'
+    };
+
+    const questionNumbers = [1,2,3,4,5,6,7,8,9,10,11,12,13];
+
+    // Theme toggle
+    const rootEl = document.documentElement;
+    const darkPill = document.getElementById('darkPill');
+    function setTheme(theme) {
+      rootEl.setAttribute('data-theme', theme);
+      localStorage.setItem('sleepstudy_theme', theme);
+      darkPill.textContent = theme === 'dark' ? 'ON' : 'OFF';
+    }
+    const savedTheme = localStorage.getItem('sleepstudy_theme');
+    if (savedTheme === 'dark') setTheme('dark'); else setTheme('light');
+    document.getElementById('darkModeToggle').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme') || 'light';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Timer
+    let totalSeconds = 0;
+    const timerElement = document.getElementById('testTimer');
+    let testSubmitted = false;
+    let startTime = new Date();
+    let resultsShown = false;
+
+    function updateTimer() {
+      if (testSubmitted) return;
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      timerElement.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+      totalSeconds++;
+    }
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    // Attempted marking
+    function markAttempted(qn, attempted) {
+      const btn = document.querySelector(`.subQuestion[data-ordernumber="${qn}"]`);
+      if (!btn) return;
+      if (attempted) btn.classList.add('attempted');
+      else btn.classList.remove('attempted');
+    }
+
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const qn = this.name.replace('q','');
+        markAttempted(qn, true);
+      });
+    });
+
+    document.querySelectorAll('input[type="text"]').forEach(inp => {
+      inp.addEventListener('input', function() {
+        const qn = this.name.replace('q','');
+        markAttempted(qn, this.value.trim().length > 0);
+      });
+    });
+
+    function calculateBandScore(score) {
+      // Approximate practice indicator scaled for 13 questions. Not an official IELTS conversion.
+      if (score >= 13) return 9.0;
+      if (score >= 12) return 8.5;
+      if (score >= 11) return 8.0;
+      if (score >= 10) return 7.5;
+      if (score >= 9)  return 7.0;
+      if (score >= 8)  return 6.5;
+      if (score >= 7)  return 6.0;
+      if (score >= 6)  return 5.5;
+      if (score >= 5)  return 5.0;
+      return 0.0;
+    }
+
+    function lockInputs() {
+      document.querySelectorAll('select, input[type="radio"], input[type="checkbox"], input[type="text"]').forEach(el => el.disabled = true);
+    }
+
+    function getUserAnswer(qn) {
+      const radio = document.querySelector(`input[type="radio"][name="q${qn}"]:checked`);
+      if (radio) return radio.value;
+      const txt = document.querySelector(`input[type="text"][name="q${qn}"]`);
+      if (txt) return txt.value.trim() || 'Not answered';
+      return 'Not answered';
+    }
+
+    function isTextMatch(userVal, acceptedList) {
+      const u = userVal.trim().toLowerCase().replace(/\s+/g,' ');
+      return acceptedList.some(a => a.trim().toLowerCase() === u);
+    }
+
+    function showSubmissionModal(title, message) {
+      const modal = document.getElementById('submissionModal');
+      document.getElementById('submissionTitle').textContent = title;
+      document.getElementById('submissionMessage').textContent = message;
+
+      const endTime = new Date();
+      const diff = endTime - startTime;
+      const m = Math.floor(diff / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('timeSpent').textContent = `Time spent: ${m}m ${s}s`;
+
+      const answersList = document.getElementById('answersList');
+      answersList.innerHTML = '';
+      let score = 0;
+
+      questionNumbers.forEach(qn => {
+        const corr = correctAnswers[qn];
+        const ans = String(getUserAnswer(qn));
+        let ok = false;
+        let corrDisplay = '';
+
+        if (Array.isArray(corr)) {
+          corrDisplay = corr[0];
+          ok = ans !== 'Not answered' && isTextMatch(ans, corr);
+        } else {
+          corrDisplay = String(corr);
+          ok = ans !== 'Not answered' && ans.trim().toLowerCase() === corrDisplay.trim().toLowerCase();
+        }
+        if (ok) score++;
+
+        const expl = explanations[qn] || '';
+        const el = document.createElement('div');
+        el.className = `answer-item ${ok ? 'correct' : 'incorrect'}`;
+        el.innerHTML = `
+          <div class="answer-text">
+            <strong>Q${qn}</strong>: ${ans}
+            <span class="${ok ? 'correct-status' : 'incorrect-status'}">
+              (${ok ? 'Correct' : `Correct: ${corrDisplay}`})
+            </span>
+          </div>
+          <div class="answer-expl">${expl}</div>
+        `;
+        answersList.appendChild(el);
+      });
+
+      document.getElementById('userScore').textContent = score;
+      document.getElementById('totalQuestions').textContent = String(questionNumbers.length);
+      const band = calculateBandScore(score);
+      document.getElementById('bandScore').textContent = `Band: ${band.toFixed(1)}`;
+
+      let rating = 'Poor – Needs Improvement', cls = 'poor';
+      if (score >= 12) { rating = 'Excellent!'; cls = 'excellent'; }
+      else if (score >= 10) { rating = 'Very Good'; cls = 'very-good'; }
+      else if (score >= 8) { rating = 'Good'; cls = 'good'; }
+      else if (score >= 6) { rating = 'Fair'; cls = 'fair'; }
+      const pr = document.getElementById('performanceRating');
+      pr.textContent = rating;
+      pr.className = `performance-rating ${cls}`;
+
+      modal.style.display = 'flex';
+      resultsShown = true;
+
+      const submitBtn = document.getElementById('deliver-button');
+      submitBtn.innerHTML = '<i class="fas fa-eye"></i> Show My Results';
+      submitBtn.disabled = false;
+    }
+
+    document.getElementById('deliver-button').addEventListener('click', function() {
+      if (resultsShown) { document.getElementById('submissionModal').style.display = 'flex'; return; }
+      if (testSubmitted) return;
+      if (confirm("Are you sure you want to submit your test?")) {
+        clearInterval(timerInterval);
+        testSubmitted = true;
+        lockInputs();
+        showSubmissionModal('Test Submitted', 'Thank you for completing the test.');
+      }
+    });
+
+    document.getElementById('closeSubmission').addEventListener('click', () => {
+      document.getElementById('submissionModal').style.display = 'none';
+    });
+
+    // Settings modal
+    const settingsButton = document.getElementById('settingsButton');
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsClose = document.getElementById('settingsClose');
+    settingsButton.addEventListener('click', () => settingsModal.style.display = 'flex');
+    settingsClose.addEventListener('click', () => settingsModal.style.display = 'none');
+    window.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.style.display = 'none';
+      if (e.target === document.getElementById('submissionModal')) document.getElementById('submissionModal').style.display = 'none';
+    });
+    document.getElementById('goSubmission').addEventListener('click', () => {
+      settingsModal.style.display = 'none';
+      showSubmissionModal('Results Preview', 'This preview will reflect your current answers. Submit to lock them.');
+    });
+
+    // Divider drag
+    const divider = document.getElementById('divider');
+    const passageContainer = document.getElementById('passage-container');
+    let isDragging = false, startX = 0, startWidth = 0;
+    divider.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      startWidth = parseInt(getComputedStyle(passageContainer).width, 10);
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+      e.preventDefault();
+    });
+    function onMouseMove(e) {
+      if (!isDragging) return;
+      const containerWidth = document.querySelector('.test-container').offsetWidth;
+      const newWidth = startWidth + e.clientX - startX;
+      if (newWidth >= containerWidth * 0.3 && newWidth <= containerWidth * 0.7) {
+        passageContainer.style.width = `${newWidth}px`;
+      }
+    }
+    function onMouseUp() {
+      isDragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', onMouseUp);
+    }
+
+    // Footer nav scroll
+    document.querySelectorAll('.subQuestion').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.subQuestion').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const n = parseInt(this.dataset.ordernumber, 10);
+        let target = document.getElementById('qblock1_4');
+        if (n >= 5 && n <= 13) target = document.getElementById('qblock5_13');
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Highlighting
+    const highlightToolbar = document.getElementById('highlightToolbar');
+    let selectedText = '', selectedRange = null, currentHighlightColor = null;
+
+    function handleTextSelection() {
+      if(testSubmitted) return;
+      const sel = window.getSelection();
+      selectedText = sel.toString().trim();
+      if (selectedText.length > 0 && sel.rangeCount) {
+        const range = sel.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        if (rect.width === 0) return;
+        selectedRange = range;
+        highlightToolbar.style.display = 'block';
+        highlightToolbar.style.top = `${rect.top + window.scrollY - 40}px`;
+        highlightToolbar.style.left = `${rect.left + window.scrollX + (rect.width / 2)}px`;
+      } else {
+        highlightToolbar.style.display = 'none';
+      }
+    }
+    document.addEventListener('mouseup', handleTextSelection);
+    document.addEventListener('mousedown', (e) => { if (!highlightToolbar.contains(e.target)) highlightToolbar.style.display = 'none'; });
+
+    document.querySelectorAll('.highlight-color').forEach(btn => btn.addEventListener('click', function() {
+      currentHighlightColor = this.dataset.color;
+      if (selectedText.length > 0 && selectedRange) {
+        const span = document.createElement('span');
+        span.className = `highlight ${currentHighlightColor}`;
+        try { selectedRange.surroundContents(span); } catch (e) { /* selection spans elements */ }
+        window.getSelection().removeAllRanges();
+        highlightToolbar.style.display = 'none';
+      }
+    }));
+
+    document.querySelector('.highlight-toolbar .remove').addEventListener('click', function(){
+      if (selectedText.length > 0 && selectedRange) {
+        document.execCommand('removeFormat');
+        highlightToolbar.style.display = 'none';
+      }
+    });
+
+    // Text size toggle
+    let bigText = false;
+    document.getElementById('textSizeOption').addEventListener('click', () => {
+      bigText = !bigText;
+      document.body.style.fontSize = bigText ? '18px' : '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+appId: com.nodirbek.ielts.desktop
+productName: Nodirbek's IELTS Platform
+copyright: Copyright © 2026 Nodirbek
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.ico
+  - build/icon.png
+  - package.json
+  - "!node_modules/**/*"
+
+asar: true
+compression: maximum
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: Nodirbeks-IELTS-Setup-${version}-x64.${ext}
+  publisherName: Nodirbek
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Nodirbek's IELTS Platform
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: Nodirbeks-IELTS-Portable-${version}-x64.${ext}

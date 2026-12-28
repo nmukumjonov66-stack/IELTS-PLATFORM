@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>IELTS Reading – Multi-tasking and the brain | @ieltswithkhmdv</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; }
+        body { background:#f5f5f5; color:#333; line-height:1.6; overflow:hidden; }
+        .loading-screen { min-height:100vh; display:flex; align-items:center; justify-content:center; background:#f9fafb; position:fixed; top:0; left:0; width:100%; z-index:9999; flex-direction:column; }
+        .spinner { border:5px solid #f3f3f3; border-top:5px solid #2563eb; border-radius:50%; width:50px; height:50px; animation:spin 1s linear infinite; margin-bottom:20px; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+        .hidden { display:none!important; }
+
+        .container { display:flex; flex-direction:column; height:100vh; width:100vw; background:white; }
+        header { background:white; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 12px rgba(0,0,0,.1); z-index:100; border-bottom:1px solid #e2e8f0; }
+        .logo-area { background:#2563eb; color:white; padding:10px 22px; border-radius:9999px; text-decoration:none; font-weight:bold; display:flex; align-items:center; gap:10px; box-shadow:0 4px 12px rgba(37,99,235,.3); }
+        .logo-area:hover { background:#1d4ed8; transform:translateY(-2px); }
+        .passage-info { font-weight:600; color:#1e293b; font-size:1.1rem; }
+        .timer { background:#fee2e2; color:#991b1b; padding:10px 18px; border-radius:8px; font-weight:bold; border:1px solid #fecaca; font-size:1.1rem; }
+
+        .progress-container { padding:12px 24px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+        .progress-items { display:flex; gap:8px; flex-wrap:wrap; }
+        .progress-item { width:42px; height:42px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-weight:bold; cursor:pointer; transition:.3s; font-size:1.1rem; }
+        .progress-item.current { background:#3b82f6; color:white; transform:scale(1.18); }
+        .progress-item.answered { background:#86efac; color:#166534; }
+
+        .main-content { display:flex; flex:1; overflow:hidden; position:relative; }
+        .passage-container { flex:1; background:#fafafa; overflow-y:auto; padding:30px; transition:flex 0.3s; }
+        .questions-container { width:42%; background:white; border-left:1px solid #e2e8f0; overflow-y:auto; padding:30px; transition:width 0.3s; }
+        .resizer { width:12px; background:#cbd5e0; cursor:col-resize; position:relative; transition:.3s; z-index:10; }
+        .resizer:hover { background:#94a3b8; }
+        .resizer::after { content:''; position:absolute; top:0; left:50%; width:2px; height:100%; background:#2563eb; transform:translateX(-50%); }
+
+        .passage h2 { font-size:1.8rem; color:#1e293b; margin-bottom:24px; text-align:center; }
+        .passage-content p { margin:20px 0; text-align:justify; font-size:1.05rem; }
+
+        .question-group { background:#f8fafc; padding:24px; border-radius:12px; margin-bottom:28px; border:1px solid #e2e8f0; }
+        .section-title { font-size:1.4rem; font-weight:bold; color:#1e293b; margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid #3b82f6; }
+
+        .match-select { padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1.05rem; width:100%; margin:8px 0; }
+
+        .gap-input { padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1.05rem; width:240px; margin:6px 0; }
+
+        .btn-submit { background:#16a34a; color:white; padding:16px 48px; border:none; border-radius:8px; font-size:1.2rem; cursor:pointer; margin:40px auto; display:block; font-weight:bold; }
+
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center; }
+        .modal-content { background:white; padding:36px; border-radius:16px; max-width:680px; width:92%; max-height:92vh; overflow-y:auto; text-align:center; }
+        .score-display { font-size:3.5rem; font-weight:bold; color:#16a34a; margin:24px 0; }
+        .answer-item { padding:18px; margin:12px 0; background:#f8fafc; border-radius:10px; border-left:6px solid #e2e8f0; text-align:left; font-size:1.05rem; }
+        .answer-item.correct { border-left-color:#16a34a; background:#f0fdf4; }
+        .answer-item.incorrect { border-left-color:#dc2626; background:#fef2f2; }
+
+        .highlight { background-color:#fff176; cursor:pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="loading-screen" id="loadingScreen">
+        <div><div class="spinner"></div><h2>Loading Test...</h2></div>
+    </div>
+
+    <div class="container" id="testContainer">
+        <header>
+            <a href="https://t.me/ieltswithkhmdv" target="_blank" class="logo-area">
+                <i class="fab fa-telegram-plane"></i> IELTS with Jasurbek Khamidov
+            </a>
+            <div class="passage-info">Passage 2</div>
+            <div class="timer" id="timer">20:00</div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-items">
+                <div class="progress-item" data-question="14">14</div>
+                <div class="progress-item" data-question="15">15</div>
+                <div class="progress-item" data-question="16">16</div>
+                <div class="progress-item" data-question="17">17</div>
+                <div class="progress-item" data-question="18">18</div>
+                <div class="progress-item" data-question="19">19</div>
+                <div class="progress-item" data-question="20">20</div>
+                <div class="progress-item" data-question="21">21</div>
+                <div class="progress-item" data-question="22">22</div>
+                <div class="progress-item" data-question="23">23</div>
+                <div class="progress-item" data-question="24">24</div>
+                <div class="progress-item" data-question="25">25</div>
+                <div class="progress-item current" data-question="26">26</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="passage-container" id="passage">
+                <div class="passage">
+                    <h2>Multi-tasking and the brain</h2>
+                    <div class="passage-content" id="passageText">
+                        <p><strong>A</strong></p>
+                        <p>Do you think you're a master of multi-tasking? Think again. Unless you are one of the three percent of super-taskers in the population, research shows that your brain is incapable of paying close attention to more than one complex task at a time. Researchers who study attention say that effective multi-tasking is beyond most of us. Psychiatrist Edward M Hallowell even describes multi-tasking as a 'mythical activity in which people believe they can perform two or more tasks simultaneously as effectively as they can perform one'.</p>
+
+                        <p><strong>B</strong></p>
+                        <p>It’s true that you can check your email while eating your lunch, or listen to music while walking. But innate activities like walking, chewing, and breathing do not require you to pay attention, whereas activities such as reading, tapping out a text message or driving a car do require attention. Why is paying attention to two things at once difficult? 'The brain can perform simultaneous tasks, but attention has capacity limitations,' says Associate Professor Paul E Dux, a cognitive neuroscientist at the University of Queensland in Australia. When you do only one thing at a time, you’re better at that task than when you're doing multiple things concurrently. Take the classic multi-tasking scenario of talking on a mobile phone while driving – an ill-advised activity that many people believe they have mastered. When David Strayer, Professor of Psychology in the University of Utah in the US, and his team observed 56,000 drivers as they approached an intersection. The majority of drivers who were talking on their phone failed to stop in accordance with traffic laws. And it did not matter if the driver was using a handheld or hands-free device. Even with both eyes on the road and both hands on the wheel, drivers' performance was impaired. Strayer’s research shows that performance deteriorates dramatically when attention is split between tasks: more mistakes are made and it takes longer to complete each activity.</p>
+
+                        <p><strong>C</strong></p>
+                        <p>The prefrontal cortex is the brain region responsible for choosing what to pay attention to, and for coordinating inputs from other brain areas. By scanning the prefrontal cortex of people while they multi-tasked, scientists at the French Institute of Health and Medical Research in Paris (INSERM) found that when people focused on a single thing, the right and left sides of the prefrontal cortex work together. But when people attempt to perform two things at once, the sides work independently. Neuroscientist Etienne Koechlin says his study demonstrates that while the brain can switch back and forth between two tasks, we might be in great trouble when we try to juggle more than two tasks simply because we have only two frontal lobes.</p>
+
+                        <p><strong>D</strong></p>
+                        <p>To the question of whether there is a difference between the sexes, Koechlin's imaging studies uncovered no differences in the ability switch between tasks in the prefrontal cortices of men or women. But other researchers studying real life scenarios such as finding lost keys, believe there might be truth to the claim that women are superior multi-taskers. Women have a much better strategy for finding the keys, whereas men tend to jump to it and be far less organised and thorough. 'It's as if they don't stop to reflect and plan for a moment,' says Professor Keith Laws from the University of Hertfordshire in England. But while the ability to develop strategies for coping with the numerous tasks in everyday life could give women an advantage, 'nobody can juggle two, never mind three, “complex” tasks at the same time.'</p>
+
+                        <p><strong>E</strong></p>
+                        <p>However, David Strayer's research uncovered that some rare people possess extraordinary multi-tasking ability. These so-called 'super-taskers' exhibit different patterns of brain activity when multi-tasking compared to ordinary people: they show less activity in the prefrontal cortex during multi-tasking suggesting their brains are functioning with a high level of efficiency. Strayer thinks that pilots of high-performance aircraft, high-end chefs who can cook several meals at the same time to perfection, and elite doctors in hospital emergency rooms might all be more likely to be super-taskers. 'All other things being equal, we suspect that super-taskers will rise to a top position in any occupation that places a high demand on juggling numerous tasks that demand attention at the same time.'</p>
+
+                        <p><strong>F</strong></p>
+                        <p>The ability to multi-task probably comes down to the DNA you inherit from your parents. To a large extent, says Strayer. 'You are either born with the neural structure that allows you to overcome the usual multi-tasking challenges, or you aren't. Super taskers' brains are doing something we can’t do.' All in all, these findings may have very real consequences on our lives.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resizer" id="resizer"></div>
+
+            <div class="questions-container" id="questions">
+                <div class="question-group">
+                    <div class="section-title">Questions 14–19</div>
+                    <p>Reading Passage 2 has six sections, A–F.</p>
+                    <p>Choose the correct heading for each section from the list of headings below.</p>
+                    <p>Write the correct number, i–viii, in boxes 14–19 on your answer sheet.</p>
+
+                    <p><strong>List of Headings</strong></p>
+                    <ol>
+                        <li>Professions in which super-taskers are likely to be found</li>
+                        <li>The effects of multi-tasking on neurological structure</li>
+                        <li>A distinction between situations when people can and can’t multitask</li>
+                        <li>Real multi-tasking is nearly impossible</li>
+                        <li>Multi-tasking and gender</li>
+                        <li>The neurological reasons for struggling to manage more things</li>
+                        <li>The ability to multi-task is determined by people's genes</li>
+                        <li>Gender and the structure of the brain</li>
+                    </ol>
+
+                    <div style="margin:16px 0;">
+                        <strong>14</strong> SECTION A<br>
+                        <select class="match-select" id="q14">
+                            <option value="">-- Select --</option>
+                            <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+                            <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+                            <option value="vii">vii</option><option value="viii">viii</option>
+                        </select>
+                    </div>
+
+                    <div style="margin:16px 0;">
+                        <strong>15</strong> SECTION B<br>
+                        <select class="match-select" id="q15">
+                            <option value="">-- Select --</option>
+                            <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+                            <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+                            <option value="vii">vii</option><option value="viii">viii</option>
+                        </select>
+                    </div>
+
+                    <div style="margin:16px 0;">
+                        <strong>16</strong> SECTION C<br>
+                        <select class="match-select" id="q16">
+                            <option value="">-- Select --</option>
+                            <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+                            <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+                            <option value="vii">vii</option><option value="viii">viii</option>
+                        </select>
+                    </div>
+
+                    <div style="margin:16px 0;">
+                        <strong>17</strong> SECTION D<br>
+                        <select class="match-select" id="q17">
+                            <option value="">-- Select --</option>
+                            <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+                            <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+                            <option value="vii">vii</option><option value="viii">viii</option>
+                        </select>
+                    </div>
+
+                    <div style="margin:16px 0;">
+                        <strong>18</strong> SECTION E<br>
+                        <select class="match-select" id="q18">
+                            <option value="">-- Select --</option>
+                            <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+                            <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+                            <option value="vii">vii</option><option value="viii">viii</option>
+                        </select>
+                    </div>
+
+                    <div style="margin:16px 0;">
+                        <strong>19</strong> SECTION F<br>
+                        <select class="match-select" id="q19">
+                            <option value="">-- Select --</option>
+                            <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+                            <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+                            <option value="vii">vii</option><option value="viii">viii</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="section-title">Questions 20–23</div>
+                    <p>Look at the following statements (Questions 20–23) and the list of researchers below.</p>
+                    <p>Match each statement with the correct researcher, A–E.</p>
+                    <p>NB You may use any letter more than once.</p>
+
+                    <p><strong>List of Researchers</strong></p>
+                    <ul>
+                        <li>A Edward M Hallowell</li>
+                        <li>B Paul E Dux</li>
+                        <li>C David Strayer</li>
+                        <li>D Etienne Koechlin</li>
+                        <li>E Keith Laws</li>
+                    </ul>
+
+                    <div style="margin:16px 0;">
+                        <strong>20</strong> The brain of a good multi-tasker works differently from other people's.<br>
+                        <select class="match-select" id="q20">
+                            <option value="">-- Select --</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option>
+                        </select>
+                    </div>
+
+                    <div style="margin:16px 0;">
+                        <strong>21</strong> The rate of error is considerably higher when people multi-task.<br>
+                        <select class="match-select" id="q21">
+                            <option value="">-- Select --</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option>
+                        </select>
+                    </div>
+
+                    <div style="margin:16px 0;">
+                        <strong>22</strong> People are mistaken in their assumption that they can multi-task.<br>
+                        <select class="match-select" id="q22">
+                            <option value="">-- Select --</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option>
+                        </select>
+                    </div>
+
+                    <div style="margin:16px 0;">
+                        <strong>23</strong> One gender does not seem to pause to consider before taking action.<br>
+                        <select class="match-select" id="q23">
+                            <option value="">-- Select --</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="section-title">Questions 24–26</div>
+                    <p>Complete the summary below.</p>
+                    <p>Write <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
+
+                    <p><strong>Super-taskers</strong></p>
+                    <p>Super-taskers are those of us who possess special multi-tasking ability. They can be found in all professions. People who are pilots, chefs and doctors are often supertaskers and super-taskers are most likely to achieve a <input type="text" class="gap-input" id="q24" placeholder="24"> that is high on the career ladder. Super-taskers typically have to undertake many tasks simultaneously that need their <input type="text" class="gap-input" id="q25" placeholder="25">. Genes play an important role in having this capability: these people have a special brain <input type="text" class="gap-input" id="q26" placeholder="26"> which helps them do what we cannot.</p>
+
+                    <button class="btn-submit" id="submit-btn">Submit Answers</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="resultsModal">
+        <div class="modal-content">
+            <h2>Test Complete!</h2>
+            <div class="score-display" id="scoreDisplay">0/13</div>
+            <div id="reviewAnswers"></div>
+            <button class="btn-submit" style="margin-top:24px;" onclick="document.getElementById('resultsModal').style.display='none'">Close</button>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 1200; // 20 minutes
+        const timer = document.getElementById('timer');
+        const interval = setInterval(() => {
+            let m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            let s = String(timeLeft % 60).padStart(2, '0');
+            timer.textContent = `${m}:${s}`;
+            if (--timeLeft < 0) { clearInterval(interval); submitAnswers(); }
+        }, 1000);
+
+        const correctAnswers = {
+            14: "iv",
+            15: "iii",
+            16: "vi",
+            17: "v",
+            18: "i",
+            19: "vii",
+            20: "C",
+            21: "C",
+            22: "A",
+            23: "E",
+            24: "position",
+            25: "attention",
+            26: "structure"
+        };
+
+        // Progress circles turn green when answered
+        document.querySelectorAll('.gap-input, .match-select').forEach(el => {
+            el.addEventListener('input', () => markAnswered(el.id.slice(1)));
+            el.addEventListener('change', () => markAnswered(el.id.slice(1)));
+        });
+
+        function markAnswered(q) {
+            const item = document.querySelector(`.progress-item[data-question="${q}"]`);
+            if (item && document.getElementById('q'+q)?.value.trim() !== '') {
+                item.classList.add('answered');
+            }
+        }
+
+        function submitAnswers() {
+            clearInterval(interval);
+            let score = 0;
+            let review = '';
+
+            // Headings 14–19
+            for (let i = 14; i <= 19; i++) {
+                let user = document.getElementById('q'+i)?.value.trim().toLowerCase() || '-';
+                let correct = correctAnswers[i];
+                let isCorrect = user === correct;
+                if (isCorrect) score++;
+                review += `<div class="answer-item ${isCorrect?'correct':'incorrect'}">
+                    <strong>Q${i}</strong>: Your answer <strong>${user}</strong> → Correct: <strong>${correct}</strong>
+                </div>`;
+            }
+
+            // Matching 20–23
+            for (let i = 20; i <= 23; i++) {
+                let user = document.getElementById('q'+i)?.value.trim().toUpperCase() || '-';
+                let correct = correctAnswers[i];
+                let isCorrect = user === correct;
+                if (isCorrect) score++;
+                review += `<div class="answer-item ${isCorrect?'correct':'incorrect'}">
+                    <strong>Q${i}</strong>: Your answer <strong>${user}</strong> → Correct: <strong>${correct}</strong>
+                </div>`;
+            }
+
+            // Gaps 24–26
+            for (let i = 24; i <= 26; i++) {
+                let user = document.getElementById('q'+i)?.value.trim().toLowerCase() || '-';
+                let correct = correctAnswers[i];
+                let isCorrect = user === correct;
+                if (isCorrect) score++;
+                review += `<div class="answer-item ${isCorrect?'correct':'incorrect'}">
+                    <strong>Q${i}</strong>: Your answer <strong>${user}</strong> → Correct: <strong>${correct}</strong>
+                </div>`;
+            }
+
+            document.getElementById('scoreDisplay').textContent = score + '/13';
+            document.getElementById('reviewAnswers').innerHTML = review;
+            document.getElementById('resultsModal').style.display = 'flex';
+        }
+
+        document.getElementById('submit-btn').addEventListener('click', submitAnswers);
+
+        setTimeout(() => {
+            document.getElementById('loadingScreen').classList.add('hidden');
+        }, 2000);
+
+        // Resizer
+        const resizer = document.getElementById('resizer');
+        const left = document.getElementById('passage');
+        const right = document.getElementById('questions');
+        let isResizing = false;
+
+        resizer.addEventListener('mousedown', () => { isResizing = true; });
+        document.addEventListener('mousemove', (e) => {
+            if (!isResizing) return;
+            const x = e.clientX;
+            const total = document.querySelector('.main-content').offsetWidth;
+            const leftWidth = ((x / total) * 100).toFixed(1) + '%';
+            left.style.flex = `0 0 ${leftWidth}`;
+            right.style.width = `${100 - parseFloat(leftWidth)}%`;
+        });
+        document.addEventListener('mouseup', () => { isResizing = false; });
+
+        // Text Highlight
+        function makeTextHighlightable(element) {
+            element.addEventListener('mouseup', function(e) {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON' || e.target.tagName === 'SELECT') return;
+                const selection = window.getSelection();
+                const selectedText = selection.toString().trim();
+                if (selectedText.length > 0) {
+                    const range = selection.getRangeAt(0);
+                    const span = document.createElement('span');
+                    span.className = 'highlight';
+                    range.surroundContents(span);
+                    span.onclick = () => span.outerHTML = span.innerHTML;
+                    selection.removeAllRanges();
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            makeTextHighlightable(document.getElementById('passageText'));
+        });
+    </script>
+</body>
+</html>

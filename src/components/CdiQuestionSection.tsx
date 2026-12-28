@@ -5,6 +5,7 @@ import {
   countAnswerWords,
   isReadingAnswerCorrect,
 } from '../data/readingPassages';
+import { resolveAssetUrl } from '../lib/standaloneDb';
 
 export type ContrastMode = 'black-on-white' | 'white-on-black' | 'yellow-on-black';
 export type TextSizeMode = 'regular' | 'large' | 'xlarge';
@@ -1050,7 +1051,7 @@ export function CdiQuestionSection({
             style={{ borderColor: theme.border }}
           >
             <img
-              src={sec.diagramImage}
+              src={resolveAssetUrl(sec.diagramImage)}
               alt="Technical diagram"
               className="w-full h-auto block select-none"
               draggable={false}

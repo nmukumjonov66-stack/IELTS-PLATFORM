@@ -6,17 +6,18 @@ import {
   signOut,
 } from 'firebase/auth';
 import {
+  DocumentReference,
   collection,
-  deleteDoc,
+  deleteDoc as fsDeleteDoc,
   doc,
-  getDoc,
+  getDoc as fsGetDoc,
   onSnapshot,
   orderBy,
   query,
   serverTimestamp,
-  setDoc,
-  updateDoc,
-  writeBatch,
+  setDoc as fsSetDoc,
+  updateDoc as fsUpdateDoc,
+  writeBatch as fsWriteBatch,
 } from 'firebase/firestore';
 import {
   OperationType,
@@ -25,6 +26,17 @@ import {
   googleProvider,
   handleFirestoreError,
 } from '../lib/firebase';
+import {
+  StandaloneCollectionName,
+  applyStandaloneDelete,
+  applyStandaloneSet,
+  applyStandaloneUpdate,
+  flushStandaloneNotifications,
+  isStandaloneHtmlMode,
+  standaloneGetDocData,
+  subscribeStandaloneCollection,
+  subscribeStandaloneProfile,
+} from '../lib/standaloneDb';
 import { shiftDaysISO, todayISO } from '../lib/analytics';
 import {
   DEFAULT_WIDGET_ORDER,
@@ -38,20 +50,6 @@ import {
   validateBackupJson,
 } from '../lib/validation';
 import {
-  CURATED_ARTICLES,
-  CURATED_VOCAB_CARDS,
-  buildSeededArticleDoc,
-  buildSeededVocabDoc,
-} from '../data/articles';
-import { countWords, estimateReadingMinutes } from '../lib/documentParser';
-import {
-  ArticleBookmark,
-  ArticleComprehension,
-  ArticleHighlight,
-  ArticleItem,
-  ArticleLevel,
-  ArticleReadingLog,
-  ArticleSourceType,
   BackupPayload,
   DashboardWidgetId,
   DistractionLog,
@@ -67,8 +65,6 @@ import {
   TaskItem,
   ToastItem,
   UserProfile,
-  VocabCardItem,
-  VocabMastery,
   WeeklyReview,
 } from '../types/ielts';
 
@@ -76,6 +72,63 @@ function isPermissionError(err: unknown): boolean {
   if (!(err instanceof Error)) return false;
   const msg = err.message.toLowerCase();
   return msg.includes('missing or insufficient permissions') || msg.includes('permission-denied');
+}
+
+async function getDoc(ref: DocumentReference) {
+  if (isStandaloneHtmlMode()) {
+    const data = standaloneGetDocData(ref.path);
+    return {
+      exists: () => data !== null,
+      data: () => data ?? undefined,
+    };
+  }
+  return fsGetDoc(ref);
+}
+
+async function setDoc(ref: DocumentReference, data: object) {
+  if (isStandaloneHtmlMode()) {
+    applyStandaloneSet(ref.path, data as Record<string, unknown>);
+    return;
+  }
+  return fsSetDoc(ref, data);
+}
+
+async function updateDoc(ref: DocumentReference, patch: object) {
+  if (isStandaloneHtmlMode()) {
+    applyStandaloneUpdate(ref.path, patch as Record<string, unknown>);
+    return;
+  }
+  return fsUpdateDoc(ref, patch);
+}
+
+async function deleteDoc(ref: DocumentReference) {
+  if (isStandaloneHtmlMode()) {
+    applyStandaloneDelete(ref.path);
+    return;
+  }
+  return fsDeleteDoc(ref);
+}
+
+function writeBatch(firestoreDb: typeof db) {
+  if (isStandaloneHtmlMode()) {
+    const ops: Array<() => void> = [];
+    return {
+      set(ref: DocumentReference, data: object) {
+        ops.push(() => applyStandaloneSet(ref.path, data as Record<string, unknown>, true));
+      },
+      update(ref: DocumentReference, patch: object) {
+        ops.push(() => applyStandaloneUpdate(ref.path, patch as Record<string, unknown>, true));
+      },
+      delete(ref: DocumentReference) {
+        ops.push(() => applyStandaloneDelete(ref.path, true));
+      },
+      async commit() {
+        for (const op of ops) op();
+        flushStandaloneNotifications();
+      },
+    };
+  }
+  return fsWriteBatch(firestoreDb);
 }
 
 export function useIeltsStore() {
@@ -94,13 +147,9 @@ export function useIeltsStore() {
   const [readingAttempts, setReadingAttempts] = useState<ReadingAttempt[]>([]);
   const [readingMockAttempts, setReadingMockAttempts] = useState<ReadingMockAttempt[]>([]);
   const [listeningMockAttempts, setListeningMockAttempts] = useState<ListeningMockAttempt[]>([]);
-  const [articles, setArticles] = useState<ArticleItem[]>([]);
-  const [vocabCards, setVocabCards] = useState<VocabCardItem[]>([]);
-  const [articleLogs, setArticleLogs] = useState<ArticleReadingLog[]>([]);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const profileBootstrappedRef = useRef<string | null>(null);
-  const articleSeedRunningRef = useRef<string | null>(null);
 
   const pushToast = useCallback(
     (type: ToastItem['type'], title: string, description?: string) => {
@@ -128,8 +177,18 @@ export function useIeltsStore() {
     }
   }, [theme]);
 
-  // Auth listener
+  // Auth listener (automatically boots local workspace in standalone HTML mode)
   useEffect(() => {
+    if (isStandaloneHtmlMode()) {
+      setUser({
+        uid: 'local-standalone-user',
+        email: 'nodirbek@offline.local',
+        displayName: 'Nodirbek',
+      } as User);
+      setAuthReady(true);
+      return;
+    }
+
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
@@ -146,12 +205,8 @@ export function useIeltsStore() {
         setReadingAttempts([]);
         setReadingMockAttempts([]);
         setListeningMockAttempts([]);
-        setArticles([]);
-        setVocabCards([]);
-        setArticleLogs([]);
         setLoadingData(false);
         profileBootstrappedRef.current = null;
-        articleSeedRunningRef.current = null;
       }
     });
     return () => unsub();
@@ -206,17 +261,52 @@ export function useIeltsStore() {
     void ensureProfile();
   }, [authReady, user, pushToast]);
 
-  // Real-time Firestore listeners (strictly gated on authReady && user)
+  // Real-time Firestore listeners (or local standalone store subscriptions)
   useEffect(() => {
     if (!authReady || !user) return;
     setLoadingData(true);
     const uid = user.uid;
 
+    if (isStandaloneHtmlMode()) {
+      const unsubs: Array<() => void> = [
+        subscribeStandaloneProfile((nextProfile) => {
+          if (nextProfile) {
+            setProfile({
+              ...nextProfile,
+              displayName: dedupeDisplayName(nextProfile.displayName, 'Nodirbek'),
+              widgetOrder:
+                Array.isArray(nextProfile.widgetOrder) && nextProfile.widgetOrder.length > 0
+                  ? (nextProfile.widgetOrder as DashboardWidgetId[])
+                  : DEFAULT_WIDGET_ORDER,
+              hiddenWidgets: Array.isArray(nextProfile.hiddenWidgets)
+                ? (nextProfile.hiddenWidgets as DashboardWidgetId[])
+                : [],
+            });
+          }
+        }),
+        subscribeStandaloneCollection<StudySession>('studySessions', 'date', setStudySessions),
+        subscribeStandaloneCollection<MockTest>('mockTests', 'date', setMockTests),
+        subscribeStandaloneCollection<Habit>('habits', 'createdAt', setHabits),
+        subscribeStandaloneCollection<TaskItem>('tasks', 'dueDate', setTasks),
+        subscribeStandaloneCollection<FocusSession>('focusSessions', 'date', setFocusSessions),
+        subscribeStandaloneCollection<DistractionLog>('distractions', 'date', setDistractions),
+        subscribeStandaloneCollection<GoalItem>('goals', 'deadline', setGoals),
+        subscribeStandaloneCollection<WeeklyReview>('weeklyReviews', 'weekStart', setWeeklyReviews),
+        subscribeStandaloneCollection<ReadingAttempt>('readingAttempts', 'createdAt', setReadingAttempts),
+        subscribeStandaloneCollection<ReadingMockAttempt>('readingMockAttempts', 'createdAt', setReadingMockAttempts),
+        subscribeStandaloneCollection<ListeningMockAttempt>('listeningMockAttempts', 'createdAt', setListeningMockAttempts),
+      ];
+      setLoadingData(false);
+      return () => {
+        for (const u of unsubs) u();
+      };
+    }
+
     const unsubs: Array<() => void> = [];
     let settledCount = 0;
     const markSettled = () => {
       settledCount++;
-      if (settledCount >= 15) setLoadingData(false);
+      if (settledCount >= 12) setLoadingData(false);
     };
 
     unsubs.push(
@@ -247,7 +337,7 @@ export function useIeltsStore() {
     );
 
     const subscribeCol = <T,>(
-      subName: string,
+      subName: StandaloneCollectionName,
       orderField: string,
       setter: (items: T[]) => void
     ) => {
@@ -279,74 +369,11 @@ export function useIeltsStore() {
     subscribeCol<ReadingAttempt>('readingAttempts', 'createdAt', setReadingAttempts);
     subscribeCol<ReadingMockAttempt>('readingMockAttempts', 'createdAt', setReadingMockAttempts);
     subscribeCol<ListeningMockAttempt>('listeningMockAttempts', 'createdAt', setListeningMockAttempts);
-    subscribeCol<ArticleItem>('articles', 'addedDate', setArticles);
-    subscribeCol<VocabCardItem>('vocabCards', 'dateAdded', setVocabCards);
-    subscribeCol<ArticleReadingLog>('articleLogs', 'date', setArticleLogs);
 
     return () => {
       for (const u of unsubs) u();
     };
   }, [authReady, user]);
-
-  // One-time auto-seed for the 10 curated IELTS/Psychology articles & 60 Uzbek vocabulary cards
-  useEffect(() => {
-    if (!authReady || !user || loadingData) return;
-    const uid = user.uid;
-    const seedKey = `nodirbek_articles_seeded_${uid}`;
-    if (articleSeedRunningRef.current === uid) return;
-    if (localStorage.getItem(seedKey) === '1') return;
-    if (articles.length > 0 || vocabCards.length > 0) {
-      localStorage.setItem(seedKey, '1');
-      return;
-    }
-
-    articleSeedRunningRef.current = uid;
-    const seedCuratedLibrary = async () => {
-      try {
-        const today = todayISO();
-        const ops: Array<{ col: string; id: string; data: Record<string, unknown> }> = [];
-
-        for (const seed of CURATED_ARTICLES) {
-          ops.push({
-            col: 'articles',
-            id: seed.id,
-            data: {
-              ...buildSeededArticleDoc(seed, uid, today),
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp(),
-            },
-          });
-        }
-
-        for (const vSeed of CURATED_VOCAB_CARDS) {
-          ops.push({
-            col: 'vocabCards',
-            id: vSeed.id,
-            data: {
-              ...buildSeededVocabDoc(vSeed, uid, today),
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp(),
-            },
-          });
-        }
-
-        for (let i = 0; i < ops.length; i += 400) {
-          const batch = writeBatch(db);
-          for (const op of ops.slice(i, i + 400)) {
-            batch.set(doc(db, 'users', uid, op.col, op.id), op.data);
-          }
-          await batch.commit();
-        }
-        localStorage.setItem(seedKey, '1');
-      } catch (err) {
-        if (isPermissionError(err)) {
-          handleFirestoreError(err, OperationType.WRITE, `users/${uid}/articles`);
-        }
-      }
-    };
-
-    void seedCuratedLibrary();
-  }, [authReady, user, loadingData, articles.length, vocabCards.length]);
 
   const signInWithGoogle = useCallback(async () => {
     try {
@@ -359,6 +386,10 @@ export function useIeltsStore() {
   }, [pushToast]);
 
   const logout = useCallback(async () => {
+    if (isStandaloneHtmlMode()) {
+      pushToast('info', 'Offline Standalone Mode', 'This downloaded HTML runs directly in local storage without sign-in.');
+      return;
+    }
     try {
       await signOut(auth);
       pushToast('info', 'Signed out');
@@ -1530,550 +1561,13 @@ export function useIeltsStore() {
     [user, pushToast]
   );
 
-  // Article Library & Vocabulary CRUD
-  const addArticle = useCallback(
-    async (input: {
-      title: string;
-      subtitle: string;
-      category: string;
-      level: ArticleLevel;
-      sourceType: ArticleSourceType;
-      pdfUrl?: string;
-      paragraphs: string[];
-    }): Promise<ArticleItem | null> => {
-      if (!user) return null;
-      const title = clampString(input.title, 180);
-      if (!title) {
-        pushToast('error', 'Title required', 'Please enter an article title.');
-        return null;
-      }
-      const cleanParagraphs = input.paragraphs
-        .map((p) => p.trim())
-        .filter((p) => p.length > 0)
-        .slice(0, 150);
-      if (cleanParagraphs.length === 0) {
-        pushToast('error', 'Article content required', 'Please add at least one paragraph.');
-        return null;
-      }
-
-      const id = makeSafeId('art');
-      const path = `users/${user.uid}/articles/${id}`;
-      const wordCount = clampInt(countWords(cleanParagraphs.join(' ')), 1, 100000, 100);
-      const estimatedMins = clampInt(estimateReadingMinutes(wordCount), 1, 600, 1);
-      const safeLevel: ArticleLevel = (['B1', 'B2', 'B2–C1', 'C1', 'C2', 'IELTS'] as const).includes(input.level)
-        ? input.level
-        : 'B2–C1';
-      const safeSource: ArticleSourceType = (['pdf', 'docx', 'txt', 'manual'] as const).includes(input.sourceType)
-        ? input.sourceType
-        : 'manual';
-
-      const docBody: Omit<ArticleItem, 'createdAt' | 'updatedAt'> = {
-        id,
-        userId: user.uid,
-        title,
-        subtitle: clampString(input.subtitle, 260),
-        category: clampString(input.category, 60, 'General Reading'),
-        level: safeLevel,
-        sourceType: safeSource,
-        pdfUrl: clampString(input.pdfUrl ?? '', 300),
-        paragraphs: cleanParagraphs,
-        collocations: [],
-        prompts: [],
-        highlights: [],
-        bookmarks: [],
-        comprehension: {
-          summary: '',
-          mainIdeas: [],
-          notes: '',
-          promptResponses: {},
-          understanding: 0,
-        },
-        wordCount,
-        estimatedMins,
-        readingProgress: 0,
-        timeSpentMins: 0,
-        favorite: false,
-        completed: false,
-        isBuiltIn: false,
-        addedDate: todayISO(),
-        lastReadDate: '',
-        completedDate: '',
-      };
-
-      try {
-        await setDoc(doc(db, 'users', user.uid, 'articles', id), {
-          ...docBody,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-        pushToast('success', 'Article added to library', title);
-        return docBody;
-      } catch (err) {
-        if (isPermissionError(err)) handleFirestoreError(err, OperationType.CREATE, path);
-        pushToast('error', 'Could not save article');
-        return null;
-      }
-    },
-    [user, pushToast]
-  );
-
-  const updateArticleMeta = useCallback(
-    async (
-      id: string,
-      patch: Partial<
-        Pick<
-          ArticleItem,
-          'title' | 'subtitle' | 'category' | 'level' | 'paragraphs' | 'favorite' | 'completed' | 'readingProgress'
-        >
-      >
-    ) => {
-      if (!user) return;
-      const path = `users/${user.uid}/articles/${id}`;
-      const payload: Record<string, unknown> = { updatedAt: serverTimestamp() };
-
-      if (patch.title !== undefined) {
-        const cleanTitle = clampString(patch.title, 180);
-        if (!cleanTitle) {
-          pushToast('error', 'Title required');
-          return;
-        }
-        payload.title = cleanTitle;
-      }
-      if (patch.subtitle !== undefined) payload.subtitle = clampString(patch.subtitle, 260);
-      if (patch.category !== undefined) payload.category = clampString(patch.category, 60, 'General Reading');
-      if (patch.level !== undefined) {
-        payload.level = (['B1', 'B2', 'B2–C1', 'C1', 'C2', 'IELTS'] as const).includes(patch.level)
-          ? patch.level
-          : 'B2–C1';
-      }
-      if (patch.paragraphs !== undefined) {
-        const cleanParagraphs = patch.paragraphs
-          .map((p) => p.trim())
-          .filter((p) => p.length > 0)
-          .slice(0, 150);
-        if (cleanParagraphs.length === 0) {
-          pushToast('error', 'At least one paragraph is required');
-          return;
-        }
-        const wc = clampInt(countWords(cleanParagraphs.join(' ')), 1, 100000, 100);
-        payload.paragraphs = cleanParagraphs;
-        payload.wordCount = wc;
-        payload.estimatedMins = clampInt(estimateReadingMinutes(wc), 1, 600, 1);
-      }
-      if (patch.favorite !== undefined) payload.favorite = Boolean(patch.favorite);
-      if (patch.readingProgress !== undefined) {
-        payload.readingProgress = clampInt(patch.readingProgress, 0, 100, 0);
-      }
-      if (patch.completed !== undefined) {
-        payload.completed = Boolean(patch.completed);
-        if (patch.completed) {
-          payload.completedDate = todayISO();
-          payload.readingProgress = 100;
-        } else {
-          payload.completedDate = '';
-        }
-      }
-
-      try {
-        await updateDoc(doc(db, 'users', user.uid, 'articles', id), payload);
-      } catch (err) {
-        if (isPermissionError(err)) handleFirestoreError(err, OperationType.UPDATE, path);
-        pushToast('error', 'Could not update article');
-      }
-    },
-    [user, pushToast]
-  );
-
-  const saveArticleReaderState = useCallback(
-    async (
-      id: string,
-      patch: {
-        highlights?: ArticleHighlight[];
-        bookmarks?: ArticleBookmark[];
-        comprehension?: ArticleComprehension;
-        readingProgress?: number;
-        favorite?: boolean;
-        completed?: boolean;
-        lastReadDate?: string;
-        completedDate?: string;
-      }
-    ) => {
-      if (!user) return;
-      const path = `users/${user.uid}/articles/${id}`;
-      const payload: Record<string, unknown> = { updatedAt: serverTimestamp() };
-
-      if (patch.highlights !== undefined) {
-        payload.highlights = patch.highlights.slice(0, 200).map((h) => ({
-          id: clampString(h.id, 64, makeSafeId('hl')),
-          paragraphIndex: clampInt(h.paragraphIndex, 0, 200, 0),
-          text: clampString(h.text, 600, 'Highlight'),
-          color: (['amber', 'violet', 'emerald', 'blue'] as const).includes(h.color) ? h.color : 'amber',
-          note: clampString(h.note, 500),
-          createdDate: isValidDateStr(h.createdDate) ? h.createdDate : todayISO(),
-        }));
-      }
-
-      if (patch.bookmarks !== undefined) {
-        payload.bookmarks = patch.bookmarks.slice(0, 100).map((b) => ({
-          id: clampString(b.id, 64, makeSafeId('bm')),
-          paragraphIndex: clampInt(b.paragraphIndex, 0, 200, 0),
-          excerpt: clampString(b.excerpt, 200),
-          label: clampString(b.label, 120, `Paragraph ${b.paragraphIndex + 1}`),
-          createdDate: isValidDateStr(b.createdDate) ? b.createdDate : todayISO(),
-        }));
-      }
-
-      if (patch.comprehension !== undefined) {
-        const cleanResponses: Record<string, string> = {};
-        if (patch.comprehension.promptResponses && typeof patch.comprehension.promptResponses === 'object') {
-          for (const [k, v] of Object.entries(patch.comprehension.promptResponses).slice(0, 20)) {
-            const key = clampString(k, 40);
-            if (key) cleanResponses[key] = clampString(v, 2000);
-          }
-        }
-        payload.comprehension = {
-          summary: clampString(patch.comprehension.summary, 4000),
-          mainIdeas: Array.isArray(patch.comprehension.mainIdeas)
-            ? patch.comprehension.mainIdeas.map((m) => clampString(m, 300)).filter(Boolean).slice(0, 30)
-            : [],
-          notes: clampString(patch.comprehension.notes, 6000),
-          promptResponses: cleanResponses,
-          understanding: clampInt(patch.comprehension.understanding, 0, 5, 0),
-        };
-      }
-
-      if (patch.readingProgress !== undefined) {
-        payload.readingProgress = clampInt(patch.readingProgress, 0, 100, 0);
-      }
-      if (patch.favorite !== undefined) payload.favorite = Boolean(patch.favorite);
-      if (patch.completed !== undefined) payload.completed = Boolean(patch.completed);
-      if (patch.lastReadDate !== undefined) {
-        payload.lastReadDate =
-          patch.lastReadDate === '' || isValidDateStr(patch.lastReadDate) ? patch.lastReadDate : todayISO();
-      }
-      if (patch.completedDate !== undefined) {
-        payload.completedDate =
-          patch.completedDate === '' || isValidDateStr(patch.completedDate) ? patch.completedDate : todayISO();
-      }
-
-      try {
-        await updateDoc(doc(db, 'users', user.uid, 'articles', id), payload);
-      } catch (err) {
-        if (isPermissionError(err)) handleFirestoreError(err, OperationType.UPDATE, path);
-        pushToast('error', 'Could not save reader progress');
-      }
-    },
-    [user, pushToast]
-  );
-
-  const deleteArticle = useCallback(
-    async (id: string) => {
-      if (!user) return;
-      const path = `users/${user.uid}/articles/${id}`;
-      try {
-        await deleteDoc(doc(db, 'users', user.uid, 'articles', id));
-        pushToast('info', 'Article deleted');
-      } catch (err) {
-        if (isPermissionError(err)) handleFirestoreError(err, OperationType.DELETE, path);
-        pushToast('error', 'Could not delete article');
-      }
-    },
-    [user, pushToast]
-  );
-
-  const logArticleReadingSession = useCallback(
-    async (input: {
-      articleId: string;
-      articleTitle: string;
-      category: string;
-      minutes: number;
-      progressAfter: number;
-      markCompleted?: boolean;
-    }) => {
-      if (!user) return;
-      const existing = articles.find((a) => a.id === input.articleId);
-      const mins = clampInt(input.minutes, 1, 600, 5);
-      const progress = clampInt(input.progressAfter, 0, 100, existing?.readingProgress ?? 0);
-      const completed = Boolean(input.markCompleted || progress >= 100 || existing?.completed);
-      const date = todayISO();
-      const logId = makeSafeId('artlog');
-      const logPath = `users/${user.uid}/articleLogs/${logId}`;
-
-      try {
-        await setDoc(doc(db, 'users', user.uid, 'articleLogs', logId), {
-          id: logId,
-          userId: user.uid,
-          articleId: clampString(input.articleId, 128, 'article'),
-          articleTitle: clampString(input.articleTitle, 180, 'Article'),
-          category: clampString(input.category, 60, 'General Reading'),
-          minutes: mins,
-          progressAfter: completed ? 100 : progress,
-          completed,
-          date,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-
-        if (existing) {
-          const nextSpent = clampInt(existing.timeSpentMins + mins, 0, 10000, mins);
-          const nextProg = completed ? 100 : Math.max(existing.readingProgress, progress);
-          await updateDoc(doc(db, 'users', user.uid, 'articles', existing.id), {
-            timeSpentMins: nextSpent,
-            readingProgress: nextProg,
-            lastReadDate: date,
-            completed,
-            completedDate: completed ? existing.completedDate || date : '',
-            updatedAt: serverTimestamp(),
-          });
-        }
-
-        await addStudySession({
-          skill: 'Reading',
-          topic: clampString(`Article: ${input.articleTitle}`, 140),
-          durationMins: mins,
-          date,
-          quality: completed ? 5 : 4,
-          notes: `${input.category} · Progress ${completed ? 100 : progress}%`,
-          sourceFocusId: logId,
-        });
-
-        pushToast(
-          'success',
-          completed ? 'Article completed & logged' : 'Reading session logged',
-          `${input.articleTitle} · +${mins}m`
-        );
-      } catch (err) {
-        if (isPermissionError(err)) handleFirestoreError(err, OperationType.CREATE, logPath);
-        pushToast('error', 'Could not log article reading');
-      }
-    },
-    [user, articles, addStudySession, pushToast]
-  );
-
-  const restoreCuratedArticles = useCallback(async () => {
-    if (!user) return;
-    const uid = user.uid;
-    const existingArtIds = new Set(articles.map((a) => a.id));
-    const existingVocIds = new Set(vocabCards.map((v) => v.id));
-    const today = todayISO();
-    const ops: Array<{ col: string; id: string; data: Record<string, unknown> }> = [];
-
-    for (const seed of CURATED_ARTICLES) {
-      if (!existingArtIds.has(seed.id)) {
-        ops.push({
-          col: 'articles',
-          id: seed.id,
-          data: {
-            ...buildSeededArticleDoc(seed, uid, today),
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          },
-        });
-      }
-    }
-
-    for (const vSeed of CURATED_VOCAB_CARDS) {
-      if (!existingVocIds.has(vSeed.id)) {
-        ops.push({
-          col: 'vocabCards',
-          id: vSeed.id,
-          data: {
-            ...buildSeededVocabDoc(vSeed, uid, today),
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          },
-        });
-      }
-    }
-
-    if (ops.length === 0) {
-      pushToast('info', 'Curated library intact', 'All 10 articles and 60 vocabulary cards are already present.');
-      return;
-    }
-
-    try {
-      for (let i = 0; i < ops.length; i += 400) {
-        const batch = writeBatch(db);
-        for (const op of ops.slice(i, i + 400)) {
-          batch.set(doc(db, 'users', uid, op.col, op.id), op.data);
-        }
-        await batch.commit();
-      }
-      pushToast('success', 'Curated library restored', `Added ${ops.length} missing curated items.`);
-    } catch (err) {
-      if (isPermissionError(err)) handleFirestoreError(err, OperationType.WRITE, `users/${uid}/articles`);
-      pushToast('error', 'Could not restore curated articles');
-    }
-  }, [user, articles, vocabCards, pushToast]);
-
-  const addVocabCard = useCallback(
-    async (input: {
-      articleId: string;
-      articleTitle: string;
-      word: string;
-      partOfSpeech: string;
-      phonetic: string;
-      uzbekMeaning: string;
-      englishDefinition: string;
-      synonyms: string[];
-      exampleSentence: string;
-      mastery?: VocabMastery;
-    }): Promise<VocabCardItem | null> => {
-      if (!user) return null;
-      const word = clampString(input.word, 100);
-      if (!word) {
-        pushToast('error', 'Word required', 'Please enter a vocabulary word or phrase.');
-        return null;
-      }
-      const fallbackMeaning = clampString(input.englishDefinition, 260, word);
-      const uzbekMeaning = clampString(input.uzbekMeaning, 260, fallbackMeaning);
-      const id = makeSafeId('voc');
-      const path = `users/${user.uid}/vocabCards/${id}`;
-      const safeMastery: VocabMastery = (['new', 'learning', 'mastered'] as const).includes(
-        input.mastery ?? 'new'
-      )
-        ? (input.mastery ?? 'new')
-        : 'new';
-
-      const docBody: Omit<VocabCardItem, 'createdAt' | 'updatedAt'> = {
-        id,
-        userId: user.uid,
-        articleId: clampString(input.articleId, 128),
-        articleTitle: clampString(input.articleTitle, 180),
-        word,
-        partOfSpeech: clampString(input.partOfSpeech, 40, 'vocabulary'),
-        phonetic: clampString(input.phonetic, 80),
-        uzbekMeaning,
-        englishDefinition: clampString(input.englishDefinition, 600),
-        synonyms: Array.isArray(input.synonyms)
-          ? input.synonyms.map((s) => clampString(s, 60)).filter(Boolean).slice(0, 20)
-          : [],
-        exampleSentence: clampString(input.exampleSentence, 600),
-        mastery: safeMastery,
-        reviewCount: 0,
-        dateAdded: todayISO(),
-      };
-
-      try {
-        await setDoc(doc(db, 'users', user.uid, 'vocabCards', id), {
-          ...docBody,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-        pushToast('success', 'Saved to Vocabulary Builder', `${word} — ${uzbekMeaning}`);
-        return docBody;
-      } catch (err) {
-        if (isPermissionError(err)) handleFirestoreError(err, OperationType.CREATE, path);
-        pushToast('error', 'Could not save vocabulary card');
-        return null;
-      }
-    },
-    [user, pushToast]
-  );
-
-  const updateVocabCard = useCallback(
-    async (
-      id: string,
-      patch: Partial<
-        Pick<
-          VocabCardItem,
-          | 'articleId'
-          | 'articleTitle'
-          | 'word'
-          | 'partOfSpeech'
-          | 'phonetic'
-          | 'uzbekMeaning'
-          | 'englishDefinition'
-          | 'synonyms'
-          | 'exampleSentence'
-          | 'mastery'
-          | 'reviewCount'
-        >
-      >
-    ) => {
-      if (!user) return;
-      const path = `users/${user.uid}/vocabCards/${id}`;
-      const payload: Record<string, unknown> = { updatedAt: serverTimestamp() };
-
-      if (patch.articleId !== undefined) payload.articleId = clampString(patch.articleId, 128);
-      if (patch.articleTitle !== undefined) payload.articleTitle = clampString(patch.articleTitle, 180);
-      if (patch.word !== undefined) {
-        const cleanWord = clampString(patch.word, 100);
-        if (!cleanWord) return;
-        payload.word = cleanWord;
-      }
-      if (patch.partOfSpeech !== undefined) payload.partOfSpeech = clampString(patch.partOfSpeech, 40);
-      if (patch.phonetic !== undefined) payload.phonetic = clampString(patch.phonetic, 80);
-      if (patch.uzbekMeaning !== undefined) {
-        const cleanUz = clampString(patch.uzbekMeaning, 260);
-        if (!cleanUz) {
-          pushToast('error', 'Uzbek meaning required');
-          return;
-        }
-        payload.uzbekMeaning = cleanUz;
-      }
-      if (patch.englishDefinition !== undefined) {
-        payload.englishDefinition = clampString(patch.englishDefinition, 600);
-      }
-      if (patch.synonyms !== undefined) {
-        payload.synonyms = patch.synonyms.map((s) => clampString(s, 60)).filter(Boolean).slice(0, 20);
-      }
-      if (patch.exampleSentence !== undefined) {
-        payload.exampleSentence = clampString(patch.exampleSentence, 600);
-      }
-      if (patch.mastery !== undefined) {
-        payload.mastery = (['new', 'learning', 'mastered'] as const).includes(patch.mastery)
-          ? patch.mastery
-          : 'new';
-      }
-      if (patch.reviewCount !== undefined) {
-        payload.reviewCount = clampInt(patch.reviewCount, 0, 10000, 0);
-      }
-
-      try {
-        await updateDoc(doc(db, 'users', user.uid, 'vocabCards', id), payload);
-      } catch (err) {
-        if (isPermissionError(err)) handleFirestoreError(err, OperationType.UPDATE, path);
-        pushToast('error', 'Could not update vocabulary card');
-      }
-    },
-    [user, pushToast]
-  );
-
-  const cycleVocabMastery = useCallback(
-    async (card: VocabCardItem, nextMastery?: VocabMastery) => {
-      const order: VocabMastery[] = ['new', 'learning', 'mastered'];
-      const target = nextMastery ?? order[(order.indexOf(card.mastery) + 1) % order.length];
-      await updateVocabCard(card.id, {
-        mastery: target,
-        reviewCount: card.reviewCount + 1,
-      });
-    },
-    [updateVocabCard]
-  );
-
-  const deleteVocabCard = useCallback(
-    async (id: string) => {
-      if (!user) return;
-      const path = `users/${user.uid}/vocabCards/${id}`;
-      try {
-        await deleteDoc(doc(db, 'users', user.uid, 'vocabCards', id));
-        pushToast('info', 'Vocabulary card removed');
-      } catch (err) {
-        if (isPermissionError(err)) handleFirestoreError(err, OperationType.DELETE, path);
-        pushToast('error', 'Could not delete vocabulary card');
-      }
-    },
-    [user, pushToast]
-  );
-
   // JSON Backup Export
   const buildBackupPayload = useCallback((): BackupPayload => {
     const stripTimestamps = <T extends { createdAt?: unknown; updatedAt?: unknown }>(list: T[]) =>
       list.map(({ createdAt: _c, updatedAt: _u, ...rest }) => rest);
 
     return {
-      version: '2.1',
+      version: '2.2',
       exportedAt: new Date().toISOString(),
       profile: profile
         ? {
@@ -2098,9 +1592,6 @@ export function useIeltsStore() {
       readingAttempts: stripTimestamps(readingAttempts),
       readingMockAttempts: stripTimestamps(readingMockAttempts),
       listeningMockAttempts: stripTimestamps(listeningMockAttempts),
-      articles: stripTimestamps(articles),
-      vocabCards: stripTimestamps(vocabCards),
-      articleLogs: stripTimestamps(articleLogs),
     };
   }, [
     profile,
@@ -2115,9 +1606,6 @@ export function useIeltsStore() {
     readingAttempts,
     readingMockAttempts,
     listeningMockAttempts,
-    articles,
-    vocabCards,
-    articleLogs,
   ]);
 
   const restoreBackupJson = useCallback(
@@ -2146,9 +1634,6 @@ export function useIeltsStore() {
         readingAttempts: new Set(readingAttempts.map((x) => x.id)),
         readingMockAttempts: new Set(readingMockAttempts.map((x) => x.id)),
         listeningMockAttempts: new Set(listeningMockAttempts.map((x) => x.id)),
-        articles: new Set(articles.map((x) => x.id)),
-        vocabCards: new Set(vocabCards.map((x) => x.id)),
-        articleLogs: new Set(articleLogs.map((x) => x.id)),
       };
 
       const batchOps: Array<{ col: string; id: string; docData: Record<string, unknown> }> = [];
@@ -2482,118 +1967,6 @@ export function useIeltsStore() {
         });
       }
 
-      for (const art of data.articles ?? []) {
-        if (existingIds.articles.has(art.id)) {
-          skipped++;
-          continue;
-        }
-        const safeParagraphs = Array.isArray(art.paragraphs)
-          ? art.paragraphs.map((p) => String(p).trim()).filter(Boolean).slice(0, 150)
-          : [];
-        if (safeParagraphs.length === 0) continue;
-        const wc = clampInt(art.wordCount ?? countWords(safeParagraphs.join(' ')), 1, 100000, 100);
-        batchOps.push({
-          col: 'articles',
-          id: art.id,
-          docData: {
-            id: art.id,
-            userId: uid,
-            title: clampString(art.title, 180, 'Imported Article'),
-            subtitle: clampString(art.subtitle, 260),
-            category: clampString(art.category, 60, 'General Reading'),
-            level: (['B1', 'B2', 'B2–C1', 'C1', 'C2', 'IELTS'] as const).includes(art.level) ? art.level : 'B2–C1',
-            sourceType: (['pdf', 'docx', 'txt', 'manual'] as const).includes(art.sourceType) ? art.sourceType : 'manual',
-            pdfUrl: clampString(art.pdfUrl ?? '', 300),
-            paragraphs: safeParagraphs,
-            collocations: Array.isArray(art.collocations) ? art.collocations.slice(0, 30) : [],
-            prompts: Array.isArray(art.prompts) ? art.prompts.slice(0, 20) : [],
-            highlights: Array.isArray(art.highlights) ? art.highlights.slice(0, 200) : [],
-            bookmarks: Array.isArray(art.bookmarks) ? art.bookmarks.slice(0, 100) : [],
-            comprehension: {
-              summary: clampString(art.comprehension?.summary ?? '', 4000),
-              mainIdeas: Array.isArray(art.comprehension?.mainIdeas)
-                ? art.comprehension.mainIdeas.map((m) => clampString(m, 300)).filter(Boolean).slice(0, 30)
-                : [],
-              notes: clampString(art.comprehension?.notes ?? '', 6000),
-              promptResponses:
-                art.comprehension?.promptResponses && typeof art.comprehension.promptResponses === 'object'
-                  ? art.comprehension.promptResponses
-                  : {},
-              understanding: clampInt(art.comprehension?.understanding ?? 0, 0, 5, 0),
-            },
-            wordCount: wc,
-            estimatedMins: clampInt(art.estimatedMins ?? estimateReadingMinutes(wc), 1, 600, 1),
-            readingProgress: clampInt(art.readingProgress, 0, 100, 0),
-            timeSpentMins: clampInt(art.timeSpentMins, 0, 10000, 0),
-            favorite: Boolean(art.favorite),
-            completed: Boolean(art.completed),
-            isBuiltIn: Boolean(art.isBuiltIn),
-            addedDate: isValidDateStr(art.addedDate) ? art.addedDate : todayISO(),
-            lastReadDate: art.lastReadDate && isValidDateStr(art.lastReadDate) ? art.lastReadDate : '',
-            completedDate: art.completedDate && isValidDateStr(art.completedDate) ? art.completedDate : '',
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          },
-        });
-      }
-
-      for (const vc of data.vocabCards ?? []) {
-        if (existingIds.vocabCards.has(vc.id)) {
-          skipped++;
-          continue;
-        }
-        const word = clampString(vc.word, 100);
-        if (!word) continue;
-        batchOps.push({
-          col: 'vocabCards',
-          id: vc.id,
-          docData: {
-            id: vc.id,
-            userId: uid,
-            articleId: clampString(vc.articleId, 128),
-            articleTitle: clampString(vc.articleTitle, 180),
-            word,
-            partOfSpeech: clampString(vc.partOfSpeech, 40, 'vocabulary'),
-            phonetic: clampString(vc.phonetic, 80),
-            uzbekMeaning: clampString(vc.uzbekMeaning, 260, clampString(vc.englishDefinition, 260, word)),
-            englishDefinition: clampString(vc.englishDefinition, 600),
-            synonyms: Array.isArray(vc.synonyms)
-              ? vc.synonyms.map((s) => clampString(s, 60)).filter(Boolean).slice(0, 20)
-              : [],
-            exampleSentence: clampString(vc.exampleSentence, 600),
-            mastery: (['new', 'learning', 'mastered'] as const).includes(vc.mastery) ? vc.mastery : 'new',
-            reviewCount: clampInt(vc.reviewCount, 0, 10000, 0),
-            dateAdded: isValidDateStr(vc.dateAdded) ? vc.dateAdded : todayISO(),
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          },
-        });
-      }
-
-      for (const al of data.articleLogs ?? []) {
-        if (existingIds.articleLogs.has(al.id)) {
-          skipped++;
-          continue;
-        }
-        batchOps.push({
-          col: 'articleLogs',
-          id: al.id,
-          docData: {
-            id: al.id,
-            userId: uid,
-            articleId: clampString(al.articleId, 128, 'article'),
-            articleTitle: clampString(al.articleTitle, 180, 'Article'),
-            category: clampString(al.category, 60, 'General Reading'),
-            minutes: clampInt(al.minutes, 1, 600, 5),
-            progressAfter: clampInt(al.progressAfter, 0, 100, 0),
-            completed: Boolean(al.completed),
-            date: isValidDateStr(al.date) ? al.date : todayISO(),
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          },
-        });
-      }
-
       try {
         // Chunk batches at 400 writes per Firestore limit
         for (let i = 0; i < batchOps.length; i += 400) {
@@ -2646,9 +2019,6 @@ export function useIeltsStore() {
       readingAttempts,
       readingMockAttempts,
       listeningMockAttempts,
-      articles,
-      vocabCards,
-      articleLogs,
       updateProfile,
       pushToast,
     ]
@@ -2671,9 +2041,6 @@ export function useIeltsStore() {
     readingAttempts,
     readingMockAttempts,
     listeningMockAttempts,
-    articles,
-    vocabCards,
-    articleLogs,
     toasts,
     pushToast,
     dismissToast,
@@ -2711,16 +2078,6 @@ export function useIeltsStore() {
     deleteReadingMockAttempt,
     saveListeningMockAttempt,
     deleteListeningMockAttempt,
-    addArticle,
-    updateArticleMeta,
-    saveArticleReaderState,
-    deleteArticle,
-    logArticleReadingSession,
-    restoreCuratedArticles,
-    addVocabCard,
-    updateVocabCard,
-    cycleVocabMastery,
-    deleteVocabCard,
     buildBackupPayload,
     restoreBackupJson,
   };

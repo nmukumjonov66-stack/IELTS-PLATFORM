@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Reading Test - How the Petri dish supports scientific advances</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root { --bg1:#eef2ff; --bg2:#dbeafe; --bg3:#f1f5f9; --text:#111827; --card:#ffffff; --muted:#4b5563; --primary:#2563eb; --ring:#93c5fd; }
+    body { margin:0; padding:0; font-family:'Inter','Segoe UI',Arial,sans-serif; color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 8% -10%, var(--bg1), transparent),
+        radial-gradient(1200px 600px at 92% 110%, var(--bg2), transparent),
+        var(--bg3);
+      overflow:hidden;
+    }
+    .header { background:var(--card); border-bottom:1px solid #d1d5db; padding:1rem 1.25rem; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; box-shadow:0 6px 20px rgba(0,0,0,.05) }
+    .header__logo img{ height:44px; transition:transform .25s ease }
+    .header__logo img:hover{ transform:scale(1.06) }
+    .header__timer{ font-weight:700; color:var(--primary); background:#eff6ff; padding:.5rem 1rem; border-radius:9999px; border:1px solid #bfdbfe }
+    .header__icon{ font-size:1.3rem; color:#6b7280; cursor:pointer; transition:all .2s ease }
+    .header__icon:hover{ color:var(--primary); transform:translateY(-1px) }
+
+    .test-wrapper{ display:flex; flex-direction:column; height:100vh }
+    .test-container{ display:flex; flex:1; overflow:hidden }
+
+    .sectionRubric{ margin:1rem; padding:1rem; background:var(--card); border:1px solid #e5e7eb; border-radius:.75rem; box-shadow:0 4px 12px rgba(0,0,0,.05) }
+
+    .passage-container{ width:46%; height:100%; overflow:auto; padding:1rem 1.25rem; background:#f9fafb; border-right:1px solid #e5e7eb; position:relative; user-select:text }
+    .questions-container{ flex:1; height:100%; overflow:auto; padding:1rem 1.25rem; background:#f9fafb; user-select:text; position:relative }
+    .passage-container::-webkit-scrollbar, .questions-container::-webkit-scrollbar{ width:10px }
+    .passage-container::-webkit-scrollbar-thumb, .questions-container::-webkit-scrollbar-thumb{ background:#9ca3af; border-radius:6px }
+
+    .divider{ width:14px; background:#e5e7eb; cursor:col-resize; position:relative }
+    .divider-handle{ width:6px; height:64px; background:#6b7280; border-radius:4px; position:absolute; top:50%; left:4px; transform:translateY(-50%) }
+
+    .question{ margin:0 0 1rem 0; background:var(--card); padding:1rem; border-radius:.75rem; box-shadow:0 4px 10px rgba(0,0,0,.05); border:1px solid #e5e7eb }
+    .question:hover{ box-shadow:0 8px 16px rgba(0,0,0,.07) }
+    .question h3{ color:var(--primary); font-weight:800 }
+
+    .selectbox{ min-width:8rem; padding:.5rem .75rem; border:1px solid #d1d5db; border-radius:.5rem; background:#fff }
+    .selectbox.correct{ border-color:#10b981; background:#ecfdf5 }
+    .selectbox.incorrect{ border-color:#ef4444; background:#fef2f2 }
+
+    .inputbox{ min-width:9rem; padding:.5rem .75rem; border:2px dashed #9ca3af; border-radius:.5rem; background:#fff; font-weight:600 }
+    .inputbox.correct{ border-color:#10b981; background:#ecfdf5 }
+    .inputbox.incorrect{ border-color:#ef4444; background:#fef2f2 }
+
+    .footer{ background:var(--card); border-top:1px solid #e5e7eb; padding:1rem; box-shadow:0 -6px 20px rgba(0,0,0,.05) }
+    .subQuestion{ width:2.5rem; height:2.5rem; display:flex; align-items:center; justify-content:center; border-radius:9999px; border:1px solid #d1d5db; background:#f3f4f6; margin:.2rem; font-weight:700; color:#374151; cursor:pointer; transition:all .2s ease }
+    .subQuestion.active{ background:var(--primary); color:#fff; border-color:var(--primary) }
+    .subQuestion.attempted{ background:#60a5fa; color:#fff }
+    .footer__deliverButton{ background:var(--primary); color:#fff; border:none; padding:.75rem 1.5rem; border-radius:.5rem; font-weight:700; box-shadow:0 8px 18px rgba(37,99,235,.25); transition:transform .15s ease }
+    .footer__deliverButton:hover{ transform:translateY(-2px) }
+
+    .submission-modal{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:50; align-items:center; justify-content:center }
+    .submission-content{ background:#fff; width:min(920px,92%); border-radius:1rem; padding:1.25rem 1.25rem 1.5rem; box-shadow:0 20px 40px rgba(0,0,0,.3); max-height:92vh; overflow:auto }
+    .score-display{ text-align:center; background:#eff6ff; padding:1rem; border-radius:.75rem; margin:.5rem 0 1rem }
+    .score-number{ font-size:2.4rem; font-weight:900; color:var(--primary) }
+    .band-score{ font-size:1.6rem; font-weight:800; color:var(--primary) }
+    .answer-item{ padding:.75rem; border-left:6px solid #d1d5db; background:#f9fafb; border-radius:.5rem; margin:.5rem 0 }
+    .answer-item.correct{ border-left-color:#10b981; background:#ecfdf5 }
+    .answer-item.incorrect{ border-left-color:#ef4444; background:#fef2f2 }
+
+    /* Highlight */
+    .highlight-toolbar{ position:fixed; display:none; background:#fff; border:1px solid #e5e7eb; border-radius:.5rem; padding:.4rem; box-shadow:0 8px 18px rgba(0,0,0,.15); transform:translate(-50%, -110%); z-index:40 }
+    .highlight-color{ width:1.4rem; height:1.4rem; border-radius:50%; border:1px solid #d1d5db; margin:.15rem; cursor:pointer }
+    .highlight-color.yellow{ background:#fef3c7 } .highlight-color.green{ background:#bbf7d0 } .highlight-color.pink{ background:#fbcfe8 } .highlight-color.blue{ background:#bfdbfe }
+    .highlight{ border-radius:.25rem; padding:0 .2rem }
+    .highlight.yellow{ background:rgba(254,243,199,.6) } .highlight.green{ background:rgba(187,247,208,.6) } .highlight.pink{ background:rgba(251,207,232,.6) } .highlight.blue{ background:rgba(191,219,254,.6) }
+
+    /* Dark mode (applied by class) */
+    .dark body { color:#f9fafb }
+    .dark .header,.dark .footer,.dark .question,.dark .sectionRubric{ background:#374151; color:#f9fafb; border-color:#4b5563 }
+    .dark .passage-container,.dark .questions-container{ background:#1f2937; color:#f9fafb }
+    .dark .selectbox,.dark .inputbox{ background:#374151; color:#f9fafb; border-color:#6b7280 }
+  </style>
+</head>
+<body>
+  <div class="test-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="flex items-center gap-3 header__logo">
+        <img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS Logo" />
+        <a href="https://t.me/diyorbeksieltslc" target="_blank" class="text-blue-600 font-bold ml-1 flex items-center gap-2">
+          <i class="fa-brands fa-telegram"></i> @DIYORBEKSIELTSLC
+        </a>
+      </div>
+      <div id="testTimer" class="header__timer">00:00</div>
+      <div class="flex gap-5 items-center">
+        <i class="fas fa-adjust header__icon" id="contrastToggle" title="Dark mode"></i>
+        <i class="fas fa-text-height header__icon" id="textSizeToggle" title="Text size"></i>
+        <i class="fas fa-circle-question header__icon" title="Tips" id="tipsBtn"></i>
+      </div>
+    </header>
+
+    <div class="test-container">
+      <!-- Passage -->
+      <aside class="passage-container" id="passage-container">
+        <div class="sectionRubric">
+          <h2 class="text-lg font-bold">Reading Passage 2</h2>
+          <p>Answer Questions <strong>17–32</strong>, which are based on Reading Passage 2.</p>
+        </div>
+
+        <div id="highlightToolbar" class="highlight-toolbar">
+          <button class="highlight-color yellow" data-color="yellow" title="Yellow"></button>
+          <button class="highlight-color green" data-color="green" title="Green"></button>
+          <button class="highlight-color pink" data-color="pink" title="Pink"></button>
+          <button class="highlight-color blue" data-color="blue" title="Blue"></button>
+          <button class="px-2 py-1 text-red-600" id="removeHighlight" title="Remove highlight"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <article id="passageContent" class="prose prose-slate max-w-none">
+          <h2 class="text-center text-xl font-extrabold text-gray-800">How the Petri dish supports scientific advances</h2>
+          <p class="text-center italic text-gray-600">A simple piece of scientific equipment is helping research in three institutions in Cambridge, UK</p>
+
+          <p><strong>A</strong> Petri dishes, invented by German microbiologist Julius Richard Petri in 1887, rarely receive the appreciation or attention that their more complex lab companions like the microscope enjoy. They are simply, utilitarian little things and it’s understandable that some people see them as just shallow dishes with lids. But Petri dishes deserve celebrating; they are still at the forefront of scientific discovery.</p>
+
+          <p><strong>B</strong> The invention of the Petri dish, and the advances it has helped to create, are part of a bigger whole, of course – the development of glass scientific instruments, from microscope lenses to laboratory beakers. In <em>The Glass Bathyscaphe: How Glass Changed the World</em>, Alan Macfarlane argues that without glass, the Renaissance and the scientific revolution would never have happened. Around 70 per cent of what we know about the world comes in through our eyes, Macfarlane points out, and glass instruments enabled us to see better. Until about 1400, knowledge was based on what people had been told in the past. ‘Glass allowed the growth of the experimental method. Don’t trust what you are being told: see it for yourself. It was transformational,’ he says.</p>
+
+          <p><strong>C</strong> At the Wellcome-MRC Cambridge Stem Cell Institute, Professor Ludovic Vallier says that his first encounter with a Petri dish was a classic example of understanding the world in this way: students used the dishes to see which bacteria could grow in the presence of antibiotics. ‘It’s good to see things grow,’ he says. ‘It is a fascinating experience. Now, we grow cells in the Petri dish, and we don’t use glass any more, but plastic.’ Today, his team focuses on stem cells, which have the capacity to become any cell type in the human body: neurons, skin cells, liver cells, and so on. Vallier and his colleagues study them in order to understand how they do this, and how they can produce more cells. And to study them, they need to grow them. ‘We put the stem cells on the dish and then we feed them and they grow,’ he says. ‘And then… we divide them and distribute them in new Petri dishes, and we grow them again. We feed them on a liquid medium that is basically food for cells: it tells them to grow and also what to do, as we want to produce new cells. So by feeding them this medium we can allow the cells to become neurons, cardiac cells, liver cells, and so on. We can then model disease in a dish, or produce cells for regenerative medicine applications.’ This means that the Petri dish becomes a place where Vallier and his team can study what happens to those cells when disease strikes. ‘We work a lot on fatty liver diseases, and in this case the liver cell in the dish becomes full of fat, which we can see … We can’t look inside a patient’s liver to see what’s happening. So we are reproducing those diseases in our dishes.’</p>
+
+          <p><strong>D</strong> ‘Disease in a dish’ is also the focus of Dr Meritxell Huch’s team at the Gurdon Institute. They use between 50 and 150 Petri dishes every day to grow mouse liver and human liver cells, in order to study how the liver can regenerate itself. Huch’s team is examining the molecular mechanisms by which these cells decide to multiply. She says: ‘You can divide regeneration into different phases. The cells first have to realize that there is damage and activate the response. Once they activate the response, the cells will proliferate to compensate for the loss of cells owing to the damage. And once they have proliferated, they then have to become functional cells.’</p>
+
+          <p><strong>E</strong> In the MRC Laboratory of Molecular Biology, Dr Madeline Lancaster and her team grow ‘mini-brains’ in hundreds of Petri dishes. Here, the dish has been specially treated to stop cells sticking to it and to encourage them to float freely. Dr Lancaster explains that they want the cells to develop in three, rather than two, dimensions as that’s the way our brains are. ‘If you can grow neurons on a dish in two dimensions, you can see individual neurons and see what they do, but you won’t be able to understand the architecture of those cells – their positioning relative to one another.’ She says that this new method gives you a structure that looks a lot more like that of an actual developing brain.</p>
+
+          <p><strong>F</strong> The aim of this research is to look at exactly how neurons are made and how that differs in humans compared with other species. One day, says Lancaster, this work could translate into understanding far more about Alzheimer’s disease, Parkinson’s and schizophrenia. So in a world of cutting-edge and highly complex technology, Petri dishes, in their relative simplicity, remain a vital weapon in the fight against the world’s most serious diseases. And they also enable a hands-on approach that she finds satisfying. ‘It’s a bit like gardening,’ she says. ‘You’re taking care of this thing. You keep an eye on it and you check it every day. You change the media this day or that day to help it grow better. It’s rewarding to see something grow before your eyes. There’s something about the interplay between new, next-generation and classic technologies. They give you capabilities that were not possible before.’</p>
+        </article>
+      </aside>
+
+      <!-- Divider -->
+      <div class="divider" id="divider"><div class="divider-handle"></div></div>
+
+      <!-- Questions -->
+      <main class="questions-container" id="questions-container">
+        <!-- 17-22: Which section contains this information? (A–F) -->
+        <section class="question">
+          <div class="question-rubric">
+            <h3>Questions 17–22</h3>
+            <p><strong>Reading Passage 2</strong> has six sections, <strong>A–F</strong>.</p>
+            <p>Which section contains the following information? <em>(You may use any letter more than once.)</em></p>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">17</span> a description of an experiment involving both human and non-human cells of a specific type
+              <select class="selectbox ml-auto" name="q17">
+                <option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">18</span> possibilities for improved research into various medical conditions
+              <select class="selectbox ml-auto" name="q18">
+                <option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">19</span> contrasting views of the importance of the Petri dish
+              <select class="selectbox ml-auto" name="q19">
+                <option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">20</span> a change remarked on by one scientist in the material used for the Petri dish
+              <select class="selectbox ml-auto" name="q20">
+                <option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">21</span> a claim that the Petri dish enables a scientist to monitor the progress of an experiment on a regular basis
+              <select class="selectbox ml-auto" name="q21">
+                <option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">22</span> a reference to the importance of a material for different types of laboratory equipment
+              <select class="selectbox ml-auto" name="q22">
+                <option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 23-28: Match statements to people (A–D) -->
+        <section class="question">
+          <div class="question-rubric">
+            <h3>Questions 23–28</h3>
+            <p>Match each statement with the correct person. Write <strong>A, B, C</strong> or <strong>D</strong>.</p>
+            <p class="text-sm text-slate-600">A Alan Macfarlane &nbsp;•&nbsp; B Professor Ludovic Vallier &nbsp;•&nbsp; C Dr Meritxell Huch &nbsp;•&nbsp; D Dr Madeline Lancaster</p>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">23</span> To deal with the injury, cells must go through a series of activities in a particular order.
+              <select class="selectbox ml-auto" name="q23"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">24</span> One technological development formed the basis of all modern scientific research.
+              <select class="selectbox ml-auto" name="q24"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">25</span> A modification to the Petri dish allows experiments to provide more accurate information.
+              <select class="selectbox ml-auto" name="q25"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">26</span> Petri dishes allow observation of medical conditions that are normally impossible to observe.
+              <select class="selectbox ml-auto" name="q26"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">27</span> Visual evidence is a very important requirement for the provision of reliable information.
+              <select class="selectbox ml-auto" name="q27"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            </div>
+            <div class="flex items-center gap-3"><span class="font-bold text-blue-600">28</span> Petri dishes can be used to help produce a range of new cells of many different kinds.
+              <select class="selectbox ml-auto" name="q28"><option value="">--</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 29-32: Summary completion (ONE WORD ONLY) -->
+        <section class="question">
+          <div class="question-rubric">
+            <h3>Questions 29–32</h3>
+            <p>Complete the summary below. <strong>Choose ONE WORD ONLY</strong> from the passage for each answer.</p>
+          </div>
+          <div class="space-y-4 leading-8">
+            <p><strong>Research in the MRC Lab of Molecular Biology</strong><br />
+              A team led by Dr Madeline Lancaster is using special Petri dishes which prevent brain cells from
+              <input class="inputbox" name="q29" placeholder="29"/> to them. The aim is to allow the neurons to grow in three
+              <input class="inputbox" name="q30" placeholder="30"/>. This results in a
+              <input class="inputbox" name="q31" placeholder="31"/> that resembles a developing brain. The technology could help scientists study how neuron production varies in different
+              <input class="inputbox" name="q32" placeholder="32"/>, leading to possibilities for increased medical knowledge.
+            </p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Footer / Navigation -->
+    <footer class="footer">
+      <nav class="flex items-center justify-between">
+        <div class="flex items-center">
+          <button class="px-3 py-2 font-bold text-blue-700">Part 2</button>
+          <div id="bubbleContainer" class="flex flex-wrap ml-2"></div>
+        </div>
+        <button id="deliver-button" class="footer__deliverButton"><i class="fas fa-check mr-2"></i>Submit</button>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Results Modal -->
+  <div id="submissionModal" class="submission-modal">
+    <div class="submission-content">
+      <h2 id="submissionTitle" class="text-2xl font-extrabold text-blue-700">Test Results</h2>
+      <div class="score-display">
+        <div>Your Score</div>
+        <div id="userScore" class="score-number">0</div>
+        <div class="text-slate-700">out of <span id="totalQuestions">16</span></div>
+        <div id="bandScore" class="band-score">Band: 0.0</div>
+        <div id="performanceRating" class="font-bold"></div>
+      </div>
+      <div id="timeSpent" class="text-center text-slate-600 mb-2"></div>
+      <p id="submissionMessage" class="mb-3">Here are your answers with the correct solutions:</p>
+      <div class="answers-section">
+        <h3 class="text-blue-700 font-bold mb-2">Your Answers</h3>
+        <div id="answersList"></div>
+      </div>
+      <div class="text-right mt-3">
+        <button id="closeSubmission" class="footer__deliverButton"><i class="fa-solid fa-eye"></i>&nbsp;Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Config =====
+    const correctAnswers = {
+      // 17–22 (section match)
+      17: 'D', 18: 'F', 19: 'A', 20: 'C', 21: 'F', 22: 'B',
+      // 23–28 (people)
+      23: 'C', 24: 'A', 25: 'D', 26: 'B', 27: 'A', 28: 'B',
+      // 29–32 (summary: ONE WORD ONLY)
+      29: 'sticking', 30: 'dimensions', 31: 'structure', 32: 'species'
+    };
+
+    const explanations = {
+      17: 'D – Huch grows mouse and human liver cells (both human & non‑human of a specific type).',
+      18: 'F – The work could translate to understanding Alzheimer\'s, Parkinson\'s and schizophrenia.',
+      19: 'A – Some see dishes as \"just shallow dishes\" but the text argues they deserve celebrating.',
+      20: 'C – Vallier notes they no longer use glass but plastic Petri dishes.',
+      21: 'F – Lancaster: \"keep an eye on it and you check it every day\".',
+      22: 'B – Glass is crucial for many instruments (lenses, beakers) enabling the experimental method.',
+      23: 'C – Huch describes regeneration phases that occur in order.',
+      24: 'A – Macfarlane: glass underpinned modern experimental science.',
+      25: 'D – Lancaster uses anti‑stick dishes to enable 3D growth for truer architectures.',
+      26: 'B – Vallier models diseases in dishes that cannot be observed directly in patients.',
+      27: 'A – \"Don\'t trust what you are being told: see it for yourself.\"',
+      28: 'B – Vallier feeds media to produce many cell types (neurons, cardiac, liver).',
+      29: 'sticking – dishes are treated to stop cells sticking to them.',
+      30: 'dimensions – they want 3D growth, not 2D.',
+      31: 'structure – yields a structure like a developing brain.',
+      32: 'species – to compare humans with other species.'
+    };
+
+    const totalQuestions = 16;
+
+    // ===== Timer =====
+    let startTime = new Date();
+    let testSubmitted = false;
+    let resultsShown = false;
+    let timerHandle = setInterval(() => {
+      if (testSubmitted) return;
+      const now = new Date();
+      const secs = Math.floor((now - startTime)/1000);
+      const mm = String(Math.floor(secs/60)).padStart(2,'0');
+      const ss = String(secs%60).padStart(2,'0');
+      document.getElementById('testTimer').textContent = `${mm}:${ss}`;
+    }, 1000);
+
+    // ===== Bubbles =====
+    const bubbleContainer = document.getElementById('bubbleContainer');
+    for (let i=17;i<=32;i++){
+      const b=document.createElement('button');
+      b.className='subQuestion';
+      b.dataset.num=i;
+      b.innerHTML=`<span class="sr-only">Question ${i}</span><span aria-hidden="true">${i}</span>`;
+      bubbleContainer.appendChild(b);
+    }
+    bubbleContainer.addEventListener('click', (e)=>{
+      const btn=e.target.closest('.subQuestion'); if(!btn) return;
+      bubbleContainer.querySelectorAll('.subQuestion').forEach(x=>x.classList.remove('active'));
+      btn.classList.add('active');
+      const n=Number(btn.dataset.num);
+      // rough scroll grouping
+      const qBlocks=document.querySelectorAll('.questions-container .question');
+      if(n<=22) qBlocks[0].scrollIntoView({behavior:'smooth'});
+      else if(n<=28) qBlocks[1].scrollIntoView({behavior:'smooth'});
+      else qBlocks[2].scrollIntoView({behavior:'smooth'});
+    });
+
+    // Mark attempted on change
+    document.querySelectorAll('select,input').forEach(el=>{
+      el.addEventListener('change',()=>{
+        const name=el.name; if(!name) return; const num=name.replace('q','');
+        const bubble=bubbleContainer.querySelector(`[data-num="${num}"]`);
+        if(bubble) bubble.classList.add('attempted');
+      });
+    });
+
+    // ===== Tips =====
+    document.getElementById('tipsBtn').addEventListener('click',()=>{
+      alert('Q17–22: choose the correct section A–F.\nQ23–28: match statements to people.\nQ29–32: type ONE WORD ONLY from the passage.\nUse the highlighter to mark key lines. Submit to see score + band.');
+    });
+
+    // ===== Highlighting =====
+    const highlightToolbar=document.getElementById('highlightToolbar');
+    let selectedRange=null; let currentHighlightColor=null;
+    function selectionInContent(sel){
+      if(!sel.rangeCount) return false;
+      const range=sel.getRangeAt(0);
+      const p=document.getElementById('passageContent');
+      const q=document.getElementById('questions-container');
+      return p.contains(range.commonAncestorContainer)||q.contains(range.commonAncestorContainer);
+    }
+    function handleMouseUp(){
+      const sel=window.getSelection();
+      const text=sel.toString().trim();
+      if(text && selectionInContent(sel)){
+        selectedRange=sel.getRangeAt(0);
+        const rect=selectedRange.getBoundingClientRect();
+        highlightToolbar.style.display='flex';
+        highlightToolbar.style.top=`${window.scrollY+rect.top-10}px`;
+        highlightToolbar.style.left=`${window.scrollX+rect.left+rect.width/2}px`;
+      } else {
+        if(!highlightToolbar.matches(':hover')) highlightToolbar.style.display='none';
+      }
+    }
+    document.addEventListener('mouseup', handleMouseUp);
+    document.querySelectorAll('.highlight-color').forEach(btn=>{
+      btn.addEventListener('click',()=>{ currentHighlightColor=btn.dataset.color; applyHighlight(); });
+    });
+    document.getElementById('removeHighlight').addEventListener('click',()=>{
+      if(!selectedRange) return; const node=selectedRange.commonAncestorContainer;
+      const parent=node.nodeType===3?node.parentNode:node;
+      if(parent && parent.classList && parent.classList.contains('highlight')){
+        const text=document.createTextNode(parent.textContent);
+        parent.parentNode.replaceChild(text,parent);
+      }
+      window.getSelection().removeAllRanges(); highlightToolbar.style.display='none';
+    });
+    function applyHighlight(){
+      if(!selectedRange||!currentHighlightColor) return;
+      const span=document.createElement('span'); span.className=`highlight ${currentHighlightColor}`;
+      try{ selectedRange.surroundContents(span);}catch(e){ /* ignore overlapping errors */ }
+      window.getSelection().removeAllRanges(); highlightToolbar.style.display='none';
+    }
+
+    // ===== Resizable divider =====
+    const divider=document.getElementById('divider');
+    const passage=document.getElementById('passage-container');
+    let drag=false, startX=0, startW=0;
+    divider.addEventListener('mousedown',(e)=>{ drag=true; startX=e.clientX; startW=parseInt(getComputedStyle(passage).width,10); document.body.style.cursor='col-resize'; });
+    window.addEventListener('mousemove',(e)=>{
+      if(!drag) return; const containerWidth=document.querySelector('.test-container').offsetWidth;
+      const newW=startW+(e.clientX-startX); const min=containerWidth*0.28, max=containerWidth*0.72;
+      if(newW>=min && newW<=max) passage.style.width=`${newW}px`;
+    });
+    window.addEventListener('mouseup',()=>{ drag=false; document.body.style.cursor=''; });
+
+    // ===== Text size cycle =====
+    const sizes=['0.95rem','1.05rem','1.18rem','1.34rem']; let idx=1;
+    document.getElementById('textSizeToggle').addEventListener('click',()=>{
+      idx=(idx+1)%sizes.length;
+      document.querySelectorAll('#passageContent, .question').forEach(el=>el.style.fontSize=sizes[idx]);
+      document.getElementById('textSizeToggle').title=`Text size`;
+    });
+
+    // ===== Dark mode =====
+    let dark=false;
+    document.getElementById('contrastToggle').addEventListener('click',()=>{
+      dark=!dark;
+      if(dark){
+        document.body.style.background='radial-gradient(1200px 600px at 10% 0%, #1f2937, transparent), radial-gradient(1200px 600px at 90% 100%, #0f172a, transparent), #111827';
+        document.body.style.color='#f9fafb';
+        document.querySelectorAll('.header,.footer,.question,.sectionRubric').forEach(el=>{ el.style.background='#374151'; el.style.color='#f9fafb'; el.style.borderColor='#4b5563';});
+        document.querySelectorAll('.passage-container,.questions-container').forEach(el=>{ el.style.background='#1f2937'; el.style.color='#f9fafb';});
+        document.querySelectorAll('select,input').forEach(el=>{ el.style.background='#374151'; el.style.color='#f9fafb'; el.style.borderColor='#6b7280';});
+      } else { location.reload(); }
+    });
+
+    // ===== Submission & Marking =====
+    function getUserAnswers(){
+      const answers={};
+      // 17–28 are selects
+      for(let i=17;i<=28;i++){
+        const el=document.querySelector(`[name="q${i}"]`);
+        answers[i]=(el && el.value)||'';
+      }
+      // 29–32 are inputs (normalize to lowercase trim)
+      for(let i=29;i<=32;i++){
+        const el=document.querySelector(`[name="q${i}"]`);
+        answers[i]=(el && el.value.trim().toLowerCase())||'';
+      }
+      return answers;
+    }
+
+    function calculateBand(score){
+      // Rough mapping for 16 Qs
+      if(score>=15) return 9.0;
+      if(score>=14) return 8.5;
+      if(score>=13) return 8.0;
+      if(score>=12) return 7.5;
+      if(score>=11) return 7.0;
+      if(score>=10) return 6.5;
+      if(score>=9) return 6.0;
+      if(score>=8) return 5.5;
+      if(score>=7) return 5.0;
+      return 4.0;
+    }
+
+    function showResults(){
+      const user=getUserAnswers(); let score=0; const list=document.getElementById('answersList'); list.innerHTML='';
+      for(let i=17;i<=32;i++){
+        const key=correctAnswers[i]; let ua=user[i]||'(blank)';
+        let isCorrect=false;
+        if(i<=28){ isCorrect = ua===key; }
+        else { isCorrect = ua===key; ua = user[i]||'(blank)'; }
+        if(isCorrect) score++;
+        const item=document.createElement('div');
+        item.className=`answer-item ${isCorrect?'correct':'incorrect'}`;
+        item.innerHTML=`<div class="font-semibold">Q${i}: ${ua}</div>
+          <div class="text-sm ${isCorrect?'text-emerald-700':'text-red-600'}">${isCorrect?'✓ Correct':`✗ Correct: ${key}`}</div>
+          <div class="text-xs text-slate-600 italic mt-1">${explanations[i]||''}</div>`;
+        list.appendChild(item);
+      }
+      document.getElementById('userScore').textContent=score;
+      document.getElementById('totalQuestions').textContent=String(totalQuestions);
+      const band=calculateBand(score);
+      document.getElementById('bandScore').textContent=`Band: ${band.toFixed(1)}`;
+      const pct=(score/totalQuestions)*100; let rating='';
+      if(pct>=85) rating='Excellent'; else if(pct>=70) rating='Very Good'; else if(pct>=55) rating='Good'; else if(pct>=40) rating='Fair'; else rating='Needs Improvement';
+      document.getElementById('performanceRating').textContent=rating;
+      const d=new Date(); const secs=Math.floor((d-startTime)/1000); const mm=Math.floor(secs/60); const ss=secs%60;
+      document.getElementById('timeSpent').textContent=`Time spent: ${mm}m ${ss}s`;
+      document.getElementById('submissionModal').style.display='flex';
+      resultsShown=true; testSubmitted=true; clearInterval(timerHandle);
+      // lock
+      document.querySelectorAll('select,input').forEach(el=>el.disabled=true);
+    }
+
+    document.getElementById('deliver-button').addEventListener('click',()=>{
+      if(resultsShown){ document.getElementById('submissionModal').style.display='flex'; return; }
+      if(confirm('Submit your answers now? You will not be able to change them.')) showResults();
+    });
+    document.getElementById('closeSubmission').addEventListener('click',()=>{
+      document.getElementById('submissionModal').style.display='none';
+    });
+
+  </script>
+</body>
+</html>

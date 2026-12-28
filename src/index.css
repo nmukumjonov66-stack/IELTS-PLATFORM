@@ -176,3 +176,14 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.45);
 }
+
+/* Windows 11 / Electron frameless title bar drag regions */
+.electron-drag {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.electron-no-drag {
+  -webkit-app-region: no-drag;
+}
+

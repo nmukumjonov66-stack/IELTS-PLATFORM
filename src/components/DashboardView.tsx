@@ -270,8 +270,7 @@ export function DashboardView({ store, onNavigate, onOpenQuickLog }: DashboardVi
         store.goals,
         store.readingMockAttempts,
         store.listeningMockAttempts,
-        store.readingAttempts,
-        store.articleLogs
+        store.readingAttempts
       ),
     [
       store.studySessions,
@@ -283,7 +282,6 @@ export function DashboardView({ store, onNavigate, onOpenQuickLog }: DashboardVi
       store.readingMockAttempts,
       store.listeningMockAttempts,
       store.readingAttempts,
-      store.articleLogs,
     ]
   );
 

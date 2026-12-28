@@ -1,6 +1,10 @@
 import { EXTRA_READING_PASSAGES } from './readingPassagesExtra';
 import { EXTRA_READING_PASSAGES_2A } from './readingPassagesExtra2A';
 import { EXTRA_READING_PASSAGES_2B } from './readingPassagesExtra2B';
+import { BATCH3_RICH_PASSAGES } from './readingBatch3Rich';
+import { BATCH3_PART1_PASSAGES } from './readingBatch3A';
+import { BATCH3_PART2_PASSAGES } from './readingBatch3B';
+import { BATCH3_PART3_PASSAGES } from './readingBatch3C';
 
 export type ReadingQuestionType =
   | 'short-answer'
@@ -1724,4 +1728,8 @@ export const READING_PASSAGES: ReadingPassageTest[] = [
   ...EXTRA_READING_PASSAGES,
   ...EXTRA_READING_PASSAGES_2A,
   ...EXTRA_READING_PASSAGES_2B,
+  ...BATCH3_RICH_PASSAGES,
+  ...BATCH3_PART1_PASSAGES,
+  ...BATCH3_PART2_PASSAGES,
+  ...BATCH3_PART3_PASSAGES,
 ];

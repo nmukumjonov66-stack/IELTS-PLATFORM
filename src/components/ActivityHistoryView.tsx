@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
-  Bookmark,
   BookOpen,
   CalendarCheck,
   CheckSquare,
@@ -10,7 +9,6 @@ import {
   FileCheck2,
   Flame,
   Headphones,
-  Library,
   Search,
   ShieldAlert,
   Target,
@@ -33,7 +31,6 @@ interface ActivityHistoryViewProps {
 type CategoryFilter =
   | 'all'
   | 'ielts'
-  | 'articles'
   | 'study'
   | 'focus'
   | 'habits'
@@ -51,7 +48,6 @@ function matchesCategory(item: ActivityFeedItem, cat: CategoryFilter): boolean {
       item.type === 'mock'
     );
   }
-  if (cat === 'articles') return item.type === 'article-read' || item.type === 'vocab';
   if (cat === 'study') return item.type === 'study';
   if (cat === 'focus') return item.type === 'focus';
   if (cat === 'habits') return item.type === 'habit';
@@ -68,10 +64,6 @@ function getIcon(type: ActivityFeedItem['type']) {
       return FileCheck2;
     case 'listening-mock':
       return Headphones;
-    case 'article-read':
-      return Library;
-    case 'vocab':
-      return Bookmark;
     case 'mock':
       return Award;
     case 'study':
@@ -111,8 +103,6 @@ export function ActivityHistoryView({ store, onNavigate }: ActivityHistoryViewPr
         distractions: store.distractions,
         goals: store.goals,
         weeklyReviews: store.weeklyReviews,
-        articleLogs: store.articleLogs,
-        vocabCards: store.vocabCards,
       }),
     [
       store.studySessions,
@@ -126,8 +116,6 @@ export function ActivityHistoryView({ store, onNavigate }: ActivityHistoryViewPr
       store.distractions,
       store.goals,
       store.weeklyReviews,
-      store.articleLogs,
-      store.vocabCards,
     ]
   );
 
@@ -157,7 +145,6 @@ export function ActivityHistoryView({ store, onNavigate }: ActivityHistoryViewPr
     return {
       all: rangeFiltered.length,
       ielts: rangeFiltered.filter((x) => matchesCategory(x, 'ielts')).length,
-      articles: rangeFiltered.filter((x) => matchesCategory(x, 'articles')).length,
       study: rangeFiltered.filter((x) => matchesCategory(x, 'study')).length,
       focus: rangeFiltered.filter((x) => matchesCategory(x, 'focus')).length,
       habits: rangeFiltered.filter((x) => matchesCategory(x, 'habits')).length,
@@ -179,7 +166,6 @@ export function ActivityHistoryView({ store, onNavigate }: ActivityHistoryViewPr
   const categories: Array<{ id: CategoryFilter; label: string; count?: number }> = [
     { id: 'all', label: 'All Events', count: counts.all },
     { id: 'ielts', label: 'IELTS Tests', count: counts.ielts },
-    { id: 'articles', label: 'Articles & Vocab', count: counts.articles },
     { id: 'study', label: 'Study', count: counts.study },
     { id: 'focus', label: 'Deep Focus', count: counts.focus },
     { id: 'habits', label: 'Habits', count: counts.habits },

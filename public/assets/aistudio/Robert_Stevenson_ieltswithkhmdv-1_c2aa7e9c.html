@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IELTS Reading – Robert Louis Stevenson</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        /* ===== Base / Reset ===== */
+        :root {
+            --bg1: #eaf3ff;
+            --bg2: #c6ddff;
+            --card: #ffffff;
+            --text: #2d3748;
+            --muted: #4a5568;
+            --brand: #2b6cb0;
+            --brand-2: #2c5282;
+            --ring: #63b3ed;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(1000px 600px at 10% 10%, var(--bg2), transparent), 
+                        radial-gradient(900px 600px at 90% 20%, #d7ecff, transparent), 
+                        linear-gradient(145deg, var(--bg1), var(--bg2));
+            color: var(--text);
+            overflow: hidden;
+        }
+        .test-wrapper { display: flex; flex-direction: column; height: 100vh; }
+        .test-container { display: flex; flex: 1; overflow: hidden; backdrop-filter: saturate(1.05); }
+
+        /* ===== Header ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid #d6e3f5;
+            padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 10;
+            backdrop-filter: blur(6px);
+        }
+        .header__logo { display: flex; align-items: center; gap: 12px; }
+        .header__logo img { height: 44px; transition: transform .25s ease; }
+        .header__logo img:hover { transform: scale(1.1) rotate(-2deg); }
+        .header__title { font-weight: 800; letter-spacing: .3px; color: var(--brand-2); }
+        .header__timer {
+            font-size: 1.25rem; font-weight: 800; color: var(--brand);
+            background: #edf2ff; padding: 8px 18px; border-radius: 999px;
+            border: 1px solid var(--ring); box-shadow: var(--shadow);
+        }
+        .header__icons { display: flex; gap: 16px; }
+        .header__icon { font-size: 1.2rem; color: var(--muted); cursor: pointer; transition: .2s ease; }
+        .header__icon:hover { color: var(--brand); transform: translateY(-1px); }
+
+        /* ===== Panels ===== */
+        .passage-container, .questions-container {
+            padding: 28px; overflow: auto; background: #edf2ff; position: relative;
+        }
+        .passage-container { width: 48%; border-right: 1px dashed #cbd5e0; }
+        .questions-container { flex: 1; }
+
+        /* ===== Cards / Sections ===== */
+        .sectionRubric, .question {
+            background: var(--card); border: 1px solid #d6e3f5;
+            border-radius: 14px; box-shadow: var(--shadow);
+        }
+        .sectionRubric { margin: 1.2rem; padding: 1.1rem 1.2rem; }
+        .sectionRubric h2 { margin: 0 0 .4rem; color: var(--brand-2); font-size: 1.15rem; }
+        .sectionRubric p { margin: 0; color: var(--muted); }
+
+        #passageContent {
+            background: var(--card); border: 1px solid #d6e3f5;
+            border-radius: 14px; padding: 22px; margin: 18px 0;
+            box-shadow: var(--shadow);
+        }
+        #passageContent h2 { text-align: center; margin: 0 0 6px; color: var(--brand-2); }
+        #passageContent p { line-height: 1.75; margin: 12px 0; }
+        
+        .question { margin: 18px 0; padding: 20px; transition: transform .15s ease; }
+        .question:hover { transform: translateY(-2px); }
+        .question-rubric { margin-bottom: 14px; }
+        .question-rubric h3 { margin: 0 0 6px; color: var(--brand-2); }
+        .question-rubric p { margin: 4px 0; color: var(--muted); }
+
+        .question-item { margin: 16px 0 26px; }
+        .question-number { font-weight: 800; color: var(--brand-2); margin-right: 6px; }
+        .question-options { list-style: none; padding: 0; margin: 10px 0 0; }
+        .question-options li { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0; }
+        .question-options input[type="radio"] { transform: translateY(4px); cursor: pointer; }
+        .question-options label { cursor: pointer; line-height: 1.4; }
+
+        /* ===== Selects (Matching/Dropdowns) ===== */
+        .dropdown-question-row {
+            display: flex; align-items: center; gap: 12px; margin: 14px 0;
+            justify-content: space-between;
+        }
+        .dropdown-question-row p { margin: 0; flex: 1; line-height: 1.5; }
+        .dropdown-question-row select {
+            min-width: 130px; padding: 10px; border: 1px solid #cbd5e0;
+            border-radius: 10px; background: #fff; font-weight: 600;
+            transition: border-color .2s ease; cursor: pointer;
+        }
+        .dropdown-question-row select:focus { outline: none; border-color: var(--brand); }
+
+        /* ===== Summary Box ===== */
+        .summary-box {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px;
+            line-height: 2.2;
+        }
+        .summary-title { text-align: center; font-weight: 800; color: var(--brand-2); margin-bottom: 15px; }
+        .summary-gap { display: inline-block; margin: 0 5px; }
+        .summary-gap select {
+            padding: 5px; border: 1px solid #cbd5e0; border-radius: 6px; 
+            font-weight: 600; color: var(--brand-2);
+        }
+
+        /* ===== Option List Box ===== */
+        .option-list-box {
+            background: #edf2ff; padding: 15px; border-radius: 8px; margin-bottom: 20px;
+            border: 1px dashed #cbd5e0;
+        }
+        .option-list {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+            list-style: none; padding: 0; margin: 0;
+        }
+        .option-list li { font-size: 0.9rem; color: #4a5568; }
+        .option-list strong { color: var(--brand); margin-right: 5px; }
+
+        /* ===== Divider ===== */
+        .divider {
+            width: 14px; background: #d7e3f3; cursor: col-resize; position: relative;
+        }
+        .divider-handle {
+            width: 6px; height: 64px; background: #8aa0bb;
+            border-radius: 5px; position: absolute; top: 50%; left: 4px;
+            transform: translateY(-50%);
+        }
+
+        /* ===== Footer / Nav ===== */
+        .footer {
+            background: rgba(255, 255, 255, 0.9); border-top: 1px solid #d6e3f5;
+            padding: 16px; box-shadow: 0 -8px 18px rgba(0,0,0,.05);
+        }
+        .nav-row { display: flex; align-items: center; justify-content: space-between; }
+        .footer__questionWrapper { display: flex; align-items: center; }
+        .footer__questionNo {
+            background: none; border: none; padding: 10px 18px;
+            font-weight: 800; color: var(--brand-2); cursor: pointer;
+        }
+        .footer__subquestionWrapper { display: flex; flex-wrap: wrap; gap: 8px; margin-left: 8px; }
+        .subQuestion {
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid #cbd5e0;
+            background: #edf2f7; color: #334155; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: .2s ease;
+        }
+        .subQuestion:hover { transform: translateY(-1px); }
+        .subQuestion.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+        .subQuestion.attempted { background: #63b3ed; color: #fff; }
+        
+        .footer__deliverButton {
+            background: var(--brand); color: #fff; border: none; padding: 12px 22px;
+            border-radius: 10px; font-weight: 800; cursor: pointer; transition: .2s ease;
+        }
+        .footer__deliverButton:hover { background: var(--brand-2); transform: translateY(-2px); }
+
+        /* ===== Toolbar for highlights ===== */
+        .highlight { position: relative; border-radius: 4px; padding: 0 3px; margin: 0 -3px; }
+        .highlight.yellow { background: rgba(255,234,0,.4); }
+        .highlight.green { background: rgba(72,187,120,.35); }
+        .highlight.pink { background: rgba(255,99,132,.35); }
+        .highlight.blue { background: rgba(66,153,225,.35); }
+        .highlight-toolbar {
+            position: fixed; background: #fff; border: 1px solid #cbd5e0;
+            border-radius: 10px; box-shadow: var(--shadow); display: none;
+            z-index: 1000; padding: 8px; transform: translate(-50%, -100%); margin-top: -8px;
+        }
+        .highlight-toolbar button {
+            background: none; border: none; width: 28px; height: 28px; cursor: pointer;
+            margin: 0 4px; border-radius: 7px; transition: .2s ease;
+        }
+        .highlight-toolbar button:hover { background: #e6f0ff; transform: scale(1.08); }
+        .highlight-toolbar .remove { color: #f56565; }
+        .highlight-color {
+            width: 26px; height: 26px; border-radius: 50%; display: inline-block;
+            border: 1px solid #cbd5e0; cursor: pointer;
+        }
+        .highlight-color.yellow { background: #ffea00; }
+        .highlight-color.green { background: #48bb78; }
+        .highlight-color.pink { background: #ff6390; }
+        .highlight-color.blue { background: #4299e1; }
+
+        /* ===== Modals ===== */
+        .settings-modal, .submission-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,.75); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+        .settings-content, .submission-content {
+            background: #fff; border-radius: 16px; box-shadow: var(--shadow);
+            animation: slideIn .35s ease-out;
+        }
+        .settings-content { width: 90%; max-width: 560px; overflow: hidden; }
+        .settings-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 22px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: #fff;
+        }
+        .settings-body { padding: 18px 20px; background: #f7fafc; }
+        .settings-option {
+            display: flex; align-items: center; gap: 12px; padding: 12px;
+            border-bottom: 1px solid #edf2f7; cursor: pointer; border-radius: 10px;
+        }
+        .settings-option:hover { background: #ecf5ff; }
+        .settings-close { background: none; border: none; font-size: 2rem; color: #fff; cursor: pointer; }
+
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .submission-content { width: 92%; max-width: 980px; padding: 34px; max-height: 90vh; overflow: auto; }
+        .submission-content h2 { margin: 0; color: var(--brand-2); border-bottom: 2px solid var(--brand-2); padding-bottom: 12px; }
+        .score-display {
+            text-align: center; margin: 18px 0 14px; padding: 18px;
+            background: #eaf2ff; border-radius: 12px;
+        }
+        .score-number { font-size: 3.4rem; font-weight: 900; color: var(--brand); margin: 10px 0; }
+        .score-total { font-size: 1.1rem; color: var(--muted); }
+        .band-score { font-size: 2rem; font-weight: 900; color: var(--brand-2); margin: 10px 0; }
+        .performance-rating {
+            font-size: 1.2rem; font-weight: 800; padding: 10px 14px;
+            border-radius: 10px; display: inline-block;
+        }
+        .excellent { color: #2f855a; background: #f0fff4; }
+        .very-good { color: #2d6a4f; background: #ecfff5; }
+        .good { color: #1c7c54; background: #e9fff6; }
+        .fair { color: #b7791f; background: #fff7ed; }
+        .poor { color: #c53030; background: #fff5f5; }
+
+        .answers-section h3 { color: var(--brand-2); margin-bottom: 10px; }
+        .answer-item {
+            background: #f7fafc; border-left: 6px solid #cbd5e0;
+            border-radius: 10px; padding: 12px; margin: 10px 0;
+        }
+        .answer-item.correct { border-left-color: #48bb78; background: #f0fff4; }
+        .answer-item.incorrect { border-left-color: #f56565; background: #fff5f5; }
+        .answer-status { float: right; margin-left: 12px; }
+        .correct-status { color: #48bb78; }
+        .incorrect-status { color: #f56565; }
+        .submission-buttons { text-align: right; margin-top: 14px; }
+        .submission-buttons .confirm {
+            background: var(--brand); color: #fff; border: none;
+            padding: 10px 18px; border-radius: 10px; font-weight: 800; cursor: pointer;
+        }
+
+        .answer-comparison {
+            margin: 14px 0 18px; padding: 16px; background: #f6fbff;
+            border-radius: 12px; border: 1px dashed #cbd5e0; display: none;
+        }
+        .dropdown-answer { display: inline-block; margin-left: 10px; }
+        .dropdown-answer.correct { color: #48bb78; }
+        .dropdown-answer.incorrect { color: #f56565; }
+        
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    </style>
+</head>
+<body>
+
+<div class="test-wrapper">
+
+    <header class="header">
+        <div class="header__logo">
+            <a href="https://t.me/ieltswithkhmdv" target="_blank" style="color:#0088cc;text-decoration:none;font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;padding:6px 14px;border:2px solid #2b6cb0;border-radius:9999px;background:#fff;line-height:1;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23l7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3L3.64 12c-.88-.25-.89-1.37.2-1.64l16.56-6.4c.75-.29 1.4.22 1.2.94l-2.67 12.61c-.22.95-1.13 1.18-1.78.73l-4.5-3.32l-2.23 2.15c-.47.44-1.29.21-1.48-.37z"/></svg>
+                @ieltswithkhmdv
+            </a>
+        </div>
+        <div class="header__timer" id="testTimer">00:00</div>
+        <div class="header__icons">
+            <i class="fas fa-cog header__icon" id="settingsButton" title="Options"></i>
+        </div>
+    </header>
+
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h2>Options</h2>
+                <button class="settings-close" id="settingsClose">&times;</button>
+            </div>
+            <div class="settings-body">
+                <div class="settings-option"><i class="fas fa-paper-plane"></i><span>Go to submission page</span></div>
+                <div class="settings-option" id="contrastOption"><i class="fas fa-adjust"></i><span>Contrast</span></div>
+                <div class="settings-option" id="textSizeOption"><i class="fas fa-search-plus"></i><span>Text size</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-container">
+        <div class="passage-container" id="passage-container">
+            <div class="sectionRubric" id="sectionRubric">
+                <h2>Part 3</h2>
+                <p>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.</p>
+            </div>
+
+            <div class="highlight-toolbar" id="highlightToolbar">
+                <button class="highlight-color yellow" data-color="yellow" title="Yellow highlight"></button>
+                <button class="highlight-color green" data-color="green" title="Green highlight"></button>
+                <button class="highlight-color pink" data-color="pink" title="Pink highlight"></button>
+                <button class="highlight-color blue" data-color="blue" title="Blue highlight"></button>
+                <button class="remove" title="Remove highlight"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div id="passageContent">
+                <h2>Robert Louis Stevenson</h2>
+                <p>It is more than 100 years since the death of the Scottish writer Robert Louis Stevenson on the South Pacific Island of Samoa, and it seems that time has not been kind to Stevenson's memory. Immediately after his death, his family and friends set to work to fashion the legend of Robert Louis Stevenson or RLS, as he became known one of the few writers familiar from his initials alone. Subsequent works of biography then turned him into a writer of almost religious importance. One example was literary critic Balfour, who in 1901 portrayed Stevenson's family as ministering angels to the dying genius during his final illness. Similarly, the biographer Crouch absurdly overstated Stevenson's significance by placing him in the same company as those most revered names in English literature: Shakespeare and Keats. The reaction to this nonsense was a number of highly critical assessments of Stevenson's legacy in the 1920s.</p>
+                
+                <p>Normally, the critical pendulum can be relied on to swing back again, but there are several aspects of Stevenson's work that have, until recently, acted against a more balanced appraisal. First is the allegation that Stevenson was a mere master of linguistic fireworks, who lacked moral depth. Some critics accused him of being a literary charlatan, of juggling words very prettily to strike effects which overawed an ignorant public, and served to distract from the inadequacy of his ideas. Then there has long been a prejudice against the adventure story as the proper medium for deep moral seriousness, a prejudice which is still extremely influential today. It seems that we can accept that an adventure film can successfully express profound moral truths, but we reject the same idea for a book. The absurdity of this becomes apparent when we think of writers like Joseph Conrad and Graham Greene, but it is no use pretending that this bias against adventure stories is not part of our high culture.</p>
+                
+                <p>A further problem is that Stevenson has often not found favour in the land of his birth because his conservatism so often collides with the strong radical tradition in Scotland. His many escapist stories and preference for living abroad have led to accusations that he camouflaged Scotland's health problems. Lastly the high adventure of Stevenson's own lifestyle has sometimes obscured his output. His globe-trotting, and above all the final phase of his life in Samoa, tended to make his own life a greater story than any he could devise. This was precisely what his friends feared would happen towards the end of his short life: his art might be overwhelmed by the drama of life in Samoa.</p>
+                
+                <p>One consequence of this has been that Stevenson's influence on other writers has too often been neglected. The writer and poet Oscar Wilde was deeply influenced by Stevenson, even though he declared that Stevenson would have produced better work if he had lived in London rather than Samoa. Stevenson tends to stick in the throat even of those writers who would like to spit him out, such as Shaw, who claimed to have learned from him that the romantic hero is always mocked by reality. Likewise, the writer Galsworthy, who began as a determined critic, later changed his mind and said that the superiority of Stevenson over the novelist Hardy was that Stevenson was all life and Hardy all death. The influence on the novelist Chesterton would also repay detailed study, for it was through him that Stevenson has managed to cross the ages, emerging as an influence on the modernist movement and our own contemporary Latin American school of 'magical realism'.</p>
+                
+                <p>When making an assessment of his life and work one question must inevitably be asked: was Robert Louis Stevenson Scotland's greatest writer of English prose? For most commentators this honour falls to Sir Walter Scott, author of Ivanhoe among many other classic novels and it is true that in terms of craftsmanship, precision and the ability to minutely regulate language to create the desired effect, Scott takes the Prize. However, this is not the same thing at all as inherent talent: by way of comparison, one may take the example of the two great Russian composers Shostakovich and Prokofiev, of whom the former had learned more precise skills of execution but the latter's intrinsic genius was greater, and so it seems to be with Scott and Stevenson. Admittedly, Scott's detailed style does permit his stories to explore levels of tragedy that are beyond Stevenson's reach, but in this regard, they have the musty smell of the museum, somehow artificial and removed from modern day reality. On the other hand, Stevenson's skill with plotting and narrative give his books a timeless quality, so that they still live today. And Stevenson was also the shrewder judge of behaviour and psychology. For example, his compelling descriptions of a man with a split personality in The Strange Case of Dr. Jekyll and Mr. Hyde have proved so accessible and accurate that the expression 'Jekyll and Hyde' has entered common English usage. Even if we do not see a revival of critical interest in this great Scottish writer, it is to be hoped that readers go back to Robert Louis Stevenson's magnificent stories and reassess this neglected genius.</p>
+            </div>
+        </div>
+        
+        <div class="divider" id="divider"><div class="divider-handle"></div></div>
+
+        <div class="questions-container" id="questions-container">
+            
+            <div class="question">
+                <div class="question-rubric">
+                    <h3>Questions 27–31</h3>
+                    <p>Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.</p>
+                    <p>Write the correct letter in boxes <strong>27–31</strong> on your answer sheet.</p>
+                </div>
+                <div class="question-content">
+                    
+                    <div class="question-item">
+                        <p><span class="question-number">27</span> In the opinion of the writer, the biographers Balfour and Crouch</p>
+                        <ul class="question-options">
+                            <li><input type="radio" name="q27" id="q27_A" value="A"><label for="q27_A">A understated the role played by Stevenson's family.</label></li>
+                            <li><input type="radio" name="q27" id="q27_B" value="B"><label for="q27_B">B misunderstood Stevenson's religious beliefs.</label></li>
+                            <li><input type="radio" name="q27" id="q27_C" value="C"><label for="q27_C">C overestimated other writers' influence on Stevenson.</label></li>
+                            <li><input type="radio" name="q27" id="q27_D" value="D"><label for="q27_D">D elevated Stevenson above his true status as a writer.</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="question-item">
+                        <p><span class="question-number">28</span> What point does the writer make about Stevenson in the second paragraph?</p>
+                        <ul class="question-options">
+                            <li><input type="radio" name="q28" id="q28_A" value="A"><label for="q28_A">A The public judged him more fairly than the critics.</label></li>
+                            <li><input type="radio" name="q28" id="q28_B" value="B"><label for="q28_B">B Recent criticism of him has been justified.</label></li>
+                            <li><input type="radio" name="q28" id="q28_C" value="C"><label for="q28_C">C Critics argued that his style covered up his faults.</label></li>
+                            <li><input type="radio" name="q28" id="q28_D" value="D"><label for="q28_D">D The ethical nature of his stories was often criticized.</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="question-item">
+                        <p><span class="question-number">29</span> According to the writer, the adventure story</p>
+                        <ul class="question-options">
+                            <li><input type="radio" name="q29" id="q29_A" value="A"><label for="q29_A">A is more appropriate for books than films.</label></li>
+                            <li><input type="radio" name="q29" id="q29_B" value="B"><label for="q29_B">B can be used by writers to tell moral stories.</label></li>
+                            <li><input type="radio" name="q29" id="q29_C" value="C"><label for="q29_C">C is more fashionable today than in the past.</label></li>
+                            <li><input type="radio" name="q29" id="q29_D" value="D"><label for="q29_D">D has been used by other writers but not Stevenson.</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="question-item">
+                        <p><span class="question-number">30</span> What point does the writer make about Stevenson and Scotland?</p>
+                        <ul class="question-options">
+                            <li><input type="radio" name="q30" id="q30_A" value="A"><label for="q30_A">A His ideas contrasted with those of many Scots.</label></li>
+                            <li><input type="radio" name="q30" id="q30_B" value="B"><label for="q30_B">B He demonstrated great sympathy for Scotland's problems.</label></li>
+                            <li><input type="radio" name="q30" id="q30_C" value="C"><label for="q30_C">C He was not considered a true Scot as he was not born there.</label></li>
+                            <li><input type="radio" name="q30" id="q30_D" value="D"><label for="q30_D">D His unflattering stories about Scotland angered many Scots.</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="question-item">
+                        <p><span class="question-number">31</span> According to the writer, Stevenson's own lifestyle</p>
+                        <ul class="question-options">
+                            <li><input type="radio" name="q31" id="q31_A" value="A"><label for="q31_A">A was envied by his friends.</label></li>
+                            <li><input type="radio" name="q31" id="q31_B" value="B"><label for="q31_B">B was responsible for his early death.</label></li>
+                            <li><input type="radio" name="q31" id="q31_C" value="C"><label for="q31_C">C attracted more attention than his books.</label></li>
+                            <li><input type="radio" name="q31" id="q31_D" value="D"><label for="q31_D">D did not prepare him for living in Samoa.</label></li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-rubric">
+                    <h3>Questions 32–35</h3>
+                    <p>Do the following statements agree with the claims of the writer in Reading Passage 3?</p>
+                    <p>In boxes <strong>32–35</strong> on your answer sheet, write</p>
+                    <p><strong>YES</strong> if the statement agrees with the claims of the writer</p>
+                    <p><strong>NO</strong> if the statement contradicts with the claims of the writer</p>
+                    <p><strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this</p>
+                </div>
+                <div class="question-content">
+                    <div class="dropdown-question-row">
+                        <p><span class="question-number">32</span> Although Oscar Wilde admired Stevenson's work, he believed Stevenson could have written something better.</p>
+                        <select name="q32" id="q32">
+                            <option value="">--</option>
+                            <option value="YES">YES</option>
+                            <option value="NO">NO</option>
+                            <option value="NOT GIVEN">NOT GIVEN</option>
+                        </select>
+                    </div>
+                    <div class="dropdown-question-row">
+                        <p><span class="question-number">33</span> Stevenson encouraged Oscar Wilde to start writing.</p>
+                        <select name="q33" id="q33">
+                            <option value="">--</option>
+                            <option value="YES">YES</option>
+                            <option value="NO">NO</option>
+                            <option value="NOT GIVEN">NOT GIVEN</option>
+                        </select>
+                    </div>
+                    <div class="dropdown-question-row">
+                        <p><span class="question-number">34</span> Galsworthy had greater respect for Hardy than Stevenson.</p>
+                        <select name="q34" id="q34">
+                            <option value="">--</option>
+                            <option value="YES">YES</option>
+                            <option value="NO">NO</option>
+                            <option value="NOT GIVEN">NOT GIVEN</option>
+                        </select>
+                    </div>
+                    <div class="dropdown-question-row">
+                        <p><span class="question-number">35</span> More research is needed regarding Stevenson's influence on Chesterton.</p>
+                        <select name="q35" id="q35">
+                            <option value="">--</option>
+                            <option value="YES">YES</option>
+                            <option value="NO">NO</option>
+                            <option value="NOT GIVEN">NOT GIVEN</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-rubric">
+                    <h3>Questions 36–40</h3>
+                    <p>Complete the summary using the list of words, <strong>A–I</strong>, below.</p>
+                    <p>Write the correct letter, <strong>A–I</strong>, in boxes <strong>36–40</strong> on your answer sheet.</p>
+                </div>
+                <div class="question-content">
+                    <div class="option-list-box">
+                        <ul class="option-list">
+                            <li><strong>A</strong> natural ability</li>
+                            <li><strong>B</strong> critical acclaim</li>
+                            <li><strong>C</strong> humour</li>
+                            <li><strong>D</strong> romance</li>
+                            <li><strong>E</strong> colorful language</li>
+                            <li><strong>F</strong> technical control</li>
+                            <li><strong>G</strong> story telling</li>
+                            <li><strong>H</strong> depth</li>
+                            <li><strong>I</strong> human nature</li>
+                        </ul>
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-title">Robert Louis Stevenson and Sir Walter Scott</div>
+                        <p>
+                            Opinions differ as to whether Robert Louis Stevenson or Sir Walter Scott should be considered Scotland's best writer. Scott had greater 
+                            <span class="question-number">36</span> 
+                            <span class="summary-gap">
+                                <select name="q36" id="q36">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                                    <option value="G">G</option><option value="H">H</option><option value="I">I</option>
+                                </select>
+                            </span>
+                            but Stevenson had more
+                            <span class="question-number">37</span> 
+                            <span class="summary-gap">
+                                <select name="q37" id="q37">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                                    <option value="G">G</option><option value="H">H</option><option value="I">I</option>
+                                </select>
+                            </span>
+                            and the same distinction can be made between the two composers Shostakovich and Prokofiev. It is true that Scott's books showed more
+                            <span class="question-number">38</span> 
+                            <span class="summary-gap">
+                                <select name="q38" id="q38">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                                    <option value="G">G</option><option value="H">H</option><option value="I">I</option>
+                                </select>
+                            </span>
+                            when it came to tragedy though in an old-fashioned way while Stevenson's books are still popular because of his
+                            <span class="question-number">39</span> 
+                            <span class="summary-gap">
+                                <select name="q39" id="q39">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                                    <option value="G">G</option><option value="H">H</option><option value="I">I</option>
+                                </select>
+                            </span>.
+                            And Stevenson's understanding of
+                            <span class="question-number">40</span> 
+                            <span class="summary-gap">
+                                <select name="q40" id="q40">
+                                    <option value="">-</option>
+                                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                                    <option value="G">G</option><option value="H">H</option><option value="I">I</option>
+                                </select>
+                            </span>
+                            has resulted in the widespread use of an expression from one of his books.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <nav class="nav-row perScorableItem" aria-label="Questions">
+            <div class="footer__questionWrapper selected multiple" role="tablist">
+                <button role="tab" class="footer__questionNo" data-sectionid="sec1" tabindex="-1">
+                    <span><span aria-hidden="true" class="section-prefix">Part </span><span class="sectionNr" aria-hidden="true">3</span></span>
+                </button>
+                <div class="footer__subquestionWrapper">
+                    <button class="subQuestion" data-ordernumber="27" tabindex="0"><span class="sr-only">Question 27</span><span aria-hidden="true">27</span></button>
+                    <button class="subQuestion" data-ordernumber="28" tabindex="0"><span class="sr-only">Question 28</span><span aria-hidden="true">28</span></button>
+                    <button class="subQuestion" data-ordernumber="29" tabindex="0"><span class="sr-only">Question 29</span><span aria-hidden="true">29</span></button>
+                    <button class="subQuestion" data-ordernumber="30" tabindex="0"><span class="sr-only">Question 30</span><span aria-hidden="true">30</span></button>
+                    <button class="subQuestion" data-ordernumber="31" tabindex="0"><span class="sr-only">Question 31</span><span aria-hidden="true">31</span></button>
+                    <button class="subQuestion" data-ordernumber="32" tabindex="0"><span class="sr-only">Question 32</span><span aria-hidden="true">32</span></button>
+                    <button class="subQuestion" data-ordernumber="33" tabindex="0"><span class="sr-only">Question 33</span><span aria-hidden="true">33</span></button>
+                    <button class="subQuestion" data-ordernumber="34" tabindex="0"><span class="sr-only">Question 34</span><span aria-hidden="true">34</span></button>
+                    <button class="subQuestion" data-ordernumber="35" tabindex="0"><span class="sr-only">Question 35</span><span aria-hidden="true">35</span></button>
+                    <button class="subQuestion" data-ordernumber="36" tabindex="0"><span class="sr-only">Question 36</span><span aria-hidden="true">36</span></button>
+                    <button class="subQuestion" data-ordernumber="37" tabindex="0"><span class="sr-only">Question 37</span><span aria-hidden="true">37</span></button>
+                    <button class="subQuestion" data-ordernumber="38" tabindex="0"><span class="sr-only">Question 38</span><span aria-hidden="true">38</span></button>
+                    <button class="subQuestion" data-ordernumber="39" tabindex="0"><span class="sr-only">Question 39</span><span aria-hidden="true">39</span></button>
+                    <button class="subQuestion" data-ordernumber="40" tabindex="0"><span class="sr-only">Question 40</span><span aria-hidden="true">40</span></button>
+                </div>
+            </div>
+            <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton"><i class="fas fa-check"></i> Submit</button>
+        </nav>
+    </footer>
+
+</div>
+
+<div class="submission-modal" id="submissionModal">
+    <div class="submission-content">
+        <h2 id="submissionTitle">Test Results</h2>
+        <div class="score-display">
+            <div>Your Score:</div>
+            <div class="score-number" id="userScore">0</div>
+            <div class="score-total">out of <span id="totalQuestions">14</span></div>
+            <div class="band-score" id="bandScore">Band: 0.0</div>
+            <div class="performance-rating" id="performanceRating">Poor – Needs Improvement</div>
+        </div>
+        <div class="time-spent" id="timeSpent"></div>
+        <p id="submissionMessage">Here are your answers with the correct solutions:</p>
+        
+        <div class="answers-section">
+            <h3>Your Answers:</h3>
+            <div id="answersList"></div>
+        </div>
+        <div class="submission-buttons"><button class="confirm" id="closeSubmission">Close</button></div>
+    </div>
+</div>
+
+<div class="answer-comparison" id="answerComparison">
+    <h3>Answer Comparison</h3>
+    <p>Your answers are marked below. Correct answers are <span class="dropdown-answer correct">green</span>, incorrect are <span class="dropdown-answer incorrect">red</span>.</p>
+</div>
+
+<script>
+    // ===== Correct Answers (Robert Louis Stevenson) =====
+    const correctAnswers = {
+        27: "D",
+        28: "C",
+        29: "B",
+        30: "A",
+        31: "C",
+        32: "YES",
+        33: "NOT GIVEN",
+        34: "NO",
+        35: "YES",
+        36: "F", // technical control
+        37: "A", // natural ability
+        38: "H", // depth
+        39: "G", // story telling
+        40: "I"  // human nature
+    };
+
+    // ===== Timer (count up) =====
+    let totalSeconds = 0;
+    const timerElement = document.getElementById('testTimer');
+    let testSubmitted = false;
+    let userAnswers = {};
+    let startTime = new Date();
+    let resultsShown = false;
+
+    function updateTimer() {
+        if (testSubmitted) return;
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        timerElement.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+        totalSeconds++;
+    }
+    const timerInterval = setInterval(updateTimer, 1000);
+
+    // ===== Input Handling =====
+    document.querySelectorAll('select, input[type="radio"]').forEach(input => {
+        input.addEventListener('change', function() {
+            let qn = null;
+            if (this.name.startsWith('q')) qn = this.name.replace('q','');
+
+            if (qn) {
+                const btn = document.querySelector(`.subQuestion[data-ordernumber="${qn}"]`);
+                if (btn) {
+                    if (this.value || this.checked) btn.classList.add('attempted');
+                }
+            }
+        });
+    });
+
+    // ===== Submission / Scoring =====
+    function calculateBandScore(score) {
+        // Approximate Academic Reading Band Score for 14 items
+        if (score >= 13) return 9.0;
+        if (score >= 12) return 8.5;
+        if (score >= 11) return 8.0;
+        if (score >= 10) return 7.5;
+        if (score >= 9) return 7.0;
+        if (score >= 8) return 6.5;
+        if (score >= 7) return 6.0;
+        if (score >= 6) return 5.5;
+        if (score >= 5) return 5.0;
+        return 0.0;
+    }
+
+    function highlightAnswers(correctAnswers) {
+        // Highlight Radios (27-31)
+        for (let i = 27; i <= 31; i++) {
+            const correctOption = correctAnswers[i];
+            const selectedOption = userAnswers[i];
+            
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(radio => {
+                radio.disabled = true;
+                const label = radio.nextElementSibling;
+                
+                if(radio.value === correctOption) {
+                    const check = document.createElement('span');
+                    check.className = 'dropdown-answer correct';
+                    check.innerHTML = ' <i class="fas fa-check"></i> Correct';
+                    label.appendChild(check);
+                } else if (radio.checked && radio.value !== correctOption) {
+                    const cross = document.createElement('span');
+                    cross.className = 'dropdown-answer incorrect';
+                    cross.innerHTML = ' <i class="fas fa-times"></i>';
+                    label.appendChild(cross);
+                }
+            });
+        }
+
+        // Highlight Dropdowns (32-40)
+        for (let i = 32; i <= 40; i++) {
+            const select = document.querySelector(`select[name="q${i}"]`);
+            if(!select) continue;
+            const userAnswer = userAnswers[i];
+            const correctAnswer = correctAnswers[i];
+            
+            select.classList.remove('correct', 'incorrect');
+            select.disabled = true;
+
+            if (userAnswer && userAnswer !== 'Not answered') {
+                select.classList.add(userAnswer === correctAnswer ? 'correct' : 'incorrect');
+                const existingFeedback = select.nextElementSibling;
+                if(existingFeedback && existingFeedback.classList.contains('dropdown-answer')) existingFeedback.remove();
+
+                const feedback = document.createElement('span');
+                feedback.className = `dropdown-answer ${userAnswer === correctAnswer ? 'correct' : 'incorrect'}`;
+                feedback.textContent = userAnswer === correctAnswer ? '✓ Correct' : `✗ Correct: ${correctAnswer}`;
+                select.parentNode.appendChild(feedback);
+            }
+        }
+
+        document.getElementById('answerComparison').style.display = 'block';
+    }
+
+    function showSubmissionModal(title, message) {
+        const modal = document.getElementById('submissionModal');
+        document.getElementById('submissionTitle').textContent = title;
+        document.getElementById('submissionMessage').textContent = message;
+        
+        const endTime = new Date();
+        const diff = endTime - startTime;
+        const m = Math.floor(diff / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('timeSpent').textContent = `Time spent: ${m}m ${s}s`;
+
+        const answersList = document.getElementById('answersList');
+        answersList.innerHTML = '';
+        let score = 0;
+        userAnswers = {};
+
+        // Loop through all questions
+        for (let i = 27; i <= 40; i++) {
+            let ans = 'Not answered';
+            const select = document.querySelector(`select[name="q${i}"]`);
+            if (select) {
+                ans = select.value || 'Not answered';
+            } else {
+                const radio = document.querySelector(`input[name="q${i}"]:checked`);
+                if (radio) ans = radio.value;
+            }
+
+            userAnswers[i] = ans;
+            const ok = ans === correctAnswers[i];
+            if (ok) score++;
+
+            const el = document.createElement('div');
+            el.className = `answer-item ${ok ? 'correct' : 'incorrect'}`;
+            el.innerHTML = `<div class="answer-text">Q${i}: ${ans}</div><span class="${ok ? 'correct-status' : 'incorrect-status'}">(${ok ? 'Correct' : `Correct: ${correctAnswers[i]}`})</span>`;
+            answersList.appendChild(el);
+        }
+
+        // Totals
+        document.getElementById('userScore').textContent = score;
+        document.getElementById('totalQuestions').textContent = '14';
+        const band = calculateBandScore(score);
+        document.getElementById('bandScore').textContent = `Band: ${band.toFixed(1)}`;
+        
+        let rating = 'Poor – Needs Improvement', cls = 'poor';
+        if (score >= 13) { rating = 'Excellent!'; cls = 'excellent'; }
+        else if (score >= 11) { rating = 'Very Good'; cls = 'very-good'; }
+        else if (score >= 9) { rating = 'Good'; cls = 'good'; }
+        else if (score >= 7) { rating = 'Fair'; cls = 'fair'; }
+        
+        const pr = document.getElementById('performanceRating');
+        pr.textContent = rating;
+        pr.className = `performance-rating ${cls}`;
+
+        if (testSubmitted) highlightAnswers(correctAnswers);
+        
+        modal.style.display = 'flex';
+        resultsShown = true;
+        const submitBtn = document.getElementById('deliver-button');
+        submitBtn.innerHTML = '<i class="fas fa-eye"></i> Show My Results';
+        submitBtn.disabled = false;
+    }
+
+    document.getElementById('deliver-button').addEventListener('click', function() {
+        if (resultsShown) {
+            document.getElementById('submissionModal').style.display = 'flex';
+            return;
+        }
+        if (testSubmitted) return;
+        if (confirm("Are you sure you want to submit your test?")) {
+            clearInterval(timerInterval);
+            testSubmitted = true;
+            showSubmissionModal('Test Submitted', 'Thank you for completing the test.');
+        }
+    });
+
+    document.getElementById('closeSubmission').addEventListener('click', function() {
+        document.getElementById('submissionModal').style.display = 'none';
+    });
+
+    // ===== Utils (Settings, Divider, Nav) =====
+    const settingsButton = document.getElementById('settingsButton');
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsClose = document.getElementById('settingsClose');
+
+    settingsButton.addEventListener('click', () => settingsModal.style.display = 'flex');
+    settingsClose.addEventListener('click', () => settingsModal.style.display = 'none');
+    window.addEventListener('click', (e) => {
+        if (e.target === settingsModal) settingsModal.style.display = 'none';
+        if (e.target === document.getElementById('submissionModal')) document.getElementById('submissionModal').style.display = 'none';
+    });
+
+    const divider = document.getElementById('divider');
+    const passageContainer = document.getElementById('passage-container');
+    let isDragging = false, startX = 0, startWidth = 0;
+
+    divider.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startWidth = parseInt(getComputedStyle(passageContainer).width, 10);
+        document.body.style.cursor = 'col-resize';
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+        e.preventDefault();
+    });
+
+    function onMouseMove(e) {
+        if (!isDragging) return;
+        const containerWidth = document.querySelector('.test-container').offsetWidth;
+        const newWidth = startWidth + e.clientX - startX;
+        if (newWidth >= containerWidth * 0.3 && newWidth <= containerWidth * 0.7)
+            passageContainer.style.width = `${newWidth}px`;
+    }
+
+    function onMouseUp() {
+        isDragging = false;
+        document.body.style.cursor = '';
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+    }
+
+    document.querySelectorAll('.subQuestion').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.subQuestion').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            const n = parseInt(this.dataset.ordernumber, 10);
+            let qIndex = 0;
+            if (n >= 27 && n <= 31) qIndex = 0;
+            else if (n >= 32 && n <= 35) qIndex = 1;
+            else if (n >= 36 && n <= 40) qIndex = 2;
+            
+            document.querySelectorAll('.question')[qIndex].scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // ===== Highlighting Logic =====
+    const highlightToolbar = document.getElementById('highlightToolbar');
+    let selectedText = '', selectedRange = null, currentHighlightColor = null;
+
+    function handleTextSelection() {
+        if(testSubmitted) return;
+        const sel = window.getSelection();
+        selectedText = sel.toString().trim();
+        
+        if (selectedText.length > 0 && sel.rangeCount) {
+            const range = sel.getRangeAt(0);
+            const rect = range.getBoundingClientRect();
+            if(rect.width === 0) return;
+            
+            selectedRange = range;
+            highlightToolbar.style.display = 'block';
+            highlightToolbar.style.top = `${rect.top + window.scrollY - 40}px`;
+            highlightToolbar.style.left = `${rect.left + window.scrollX + (rect.width / 2)}px`;
+        } else {
+            highlightToolbar.style.display = 'none';
+        }
+    }
+
+    document.addEventListener('mouseup', handleTextSelection);
+    document.addEventListener('mousedown', (e) => {
+        if (!highlightToolbar.contains(e.target)) highlightToolbar.style.display = 'none';
+    });
+
+    document.querySelectorAll('.highlight-color').forEach(btn => btn.addEventListener('click', function() {
+        currentHighlightColor = this.dataset.color;
+        if (selectedText.length > 0 && selectedRange) {
+            const span = document.createElement('span');
+            span.className = `highlight ${currentHighlightColor}`;
+            selectedRange.surroundContents(span);
+            window.getSelection().removeAllRanges();
+            highlightToolbar.style.display = 'none';
+        }
+    }));
+
+    document.querySelector('.highlight-toolbar .remove').addEventListener('click', function(){
+        if (selectedText.length > 0 && selectedRange) {
+            document.execCommand('removeFormat');
+            highlightToolbar.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>

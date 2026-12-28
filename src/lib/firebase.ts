@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
+import { isStandaloneHtmlMode } from './standaloneDb';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -74,4 +75,6 @@ export async function testConnection(): Promise<boolean> {
   }
 }
 
-void testConnection();
+if (!isStandaloneHtmlMode()) {
+  void testConnection();
+}

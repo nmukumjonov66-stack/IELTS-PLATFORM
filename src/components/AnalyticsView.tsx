@@ -428,6 +428,61 @@ export function AnalyticsView({ store }: AnalyticsViewProps) {
         </div>
       </div>
 
+      {/* Personal Best Records */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          [
+            'Best Reading Mock',
+            store.readingMockAttempts.length > 0
+              ? `Band ${Math.max(...store.readingMockAttempts.map((r) => r.band)).toFixed(1)}`
+              : '—',
+            'text-violet-600 dark:text-violet-400',
+            store.readingMockAttempts.length > 0
+              ? `${Math.max(...store.readingMockAttempts.map((r) => r.score))}/40 top score`
+              : 'No mock yet',
+          ],
+          [
+            'Best Listening Mock',
+            store.listeningMockAttempts.length > 0
+              ? `Band ${Math.max(...store.listeningMockAttempts.map((l) => l.band)).toFixed(1)}`
+              : '—',
+            'text-blue-600 dark:text-blue-400',
+            store.listeningMockAttempts.length > 0
+              ? `${Math.max(...store.listeningMockAttempts.map((l) => l.score))}/40 top score`
+              : 'No mock yet',
+          ],
+          [
+            'Best Reading Passage',
+            store.readingAttempts.length > 0
+              ? `Band ${Math.max(...store.readingAttempts.map((p) => p.band)).toFixed(1)}`
+              : '—',
+            'text-emerald-600 dark:text-emerald-400',
+            store.readingAttempts.length > 0
+              ? `${store.readingAttempts.length} passages logged`
+              : 'No passage yet',
+          ],
+          [
+            'Best Overall Mock',
+            store.mockTests.length > 0
+              ? `Band ${Math.max(...store.mockTests.map((m) => m.overall)).toFixed(1)}`
+              : '—',
+            'text-amber-600 dark:text-amber-400',
+            store.mockTests.length > 0
+              ? `${store.mockTests.length} full logs`
+              : 'No overall log yet',
+          ],
+        ].map(([title, value, colorCls, sub]) => (
+          <div
+            key={title}
+            className="p-4 rounded-xl bg-white dark:bg-[#0d111c] border border-slate-200 dark:border-[#1e2638]"
+          >
+            <p className="text-xs text-slate-500 dark:text-slate-400">{title}</p>
+            <p className={`mt-1 text-xl font-mono font-semibold tabular-nums ${colorCls}`}>{value}</p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{sub}</p>
+          </div>
+        ))}
+      </div>
+
       {/* Daily / Weekly / Monthly Cadence Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 rounded-lg bg-white dark:bg-[#0d111c] border border-slate-200 dark:border-[#1e2638]">

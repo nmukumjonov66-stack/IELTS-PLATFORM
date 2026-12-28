@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading Test - Youth Homelessness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Enhanced and Modernized Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(145deg, #f0f4ff, #d9e7ff);
+            color: #2d3748;
+            line-height: 1.6;
+            overflow: hidden;
+        }
+        .test-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .test-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        /* Header Styles */
+        .header {
+            background: #ffffff;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .header__logo img {
+            height: 50px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .header__logo img:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+        .header__timer {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a73e8;
+            background: #e6f0ff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid #90caf9;
+            transition: all 0.3s ease;
+        }
+        .header__timer.timer-warning {
+            color: #d32f2f;
+            background: #ffebee;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .header__icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .header__icon {
+            font-size: 1.5rem;
+            color: #4b5563;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .header__icon:hover {
+            color: #1a73e8;
+            transform: scale(1.1);
+        }
+        /* Settings Modal */
+        .settings-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .settings-content {
+            background: #ffffff;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.4s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .settings-header {
+            background: linear-gradient(to right, #1a73e8, #3b82f6);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffffff;
+        }
+        .settings-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .settings-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #ffffff;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .settings-close:hover {
+            color: #ffca28;
+        }
+        .settings-body {
+            padding: 1.5rem;
+            background: #f8fafc;
+        }
+        .settings-option {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #edf2f7;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .settings-option:hover {
+            background: #e6f0ff;
+            transform: translateX(5px);
+        }
+        .settings-option:last-child {
+            border-bottom: none;
+        }
+        .settings-option i {
+            margin-right: 1rem;
+            width: 1.5rem;
+            text-align: center;
+            color: #1a73e8;
+        }
+        .settings-option span {
+            font-size: 1.1rem;
+            color: #2d3748;
+        }
+        /* Section Rubric */
+        .sectionRubric {
+            margin: 1.5rem;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .sectionRubric h2 {
+            font-size: 1.5rem;
+            color: #1a73e8;
+            margin-bottom: 0.75rem;
+        }
+        .sectionRubric p {
+            margin: 0;
+            color: #4b5563;
+        }
+        /* Passage Container */
+        .passage-container {
+            width: 45%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 2rem;
+            background: #f1f5f9;
+            border-right: 2px solid #e2e8f0;
+            box-sizing: border-box;
+            user-select: text;
+            -webkit-user-select: text;
+            scrollbar-width: thin;
+            scrollbar-color: #a0aec0 #f1f5f9;
+        }
+        .passage-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .passage-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .passage-container::-webkit-scrollbar-thumb {
+            background: #a0aec0;
+            border-radius: 4px;
+        }
+        /* Questions Container */
+        .questions-container {
+            flex: 1;
+            height: 100%;
+            overflow-y: auto;
+            padding: 2rem;
+            background: #f1f5f9;
+            box-sizing: border-box;
+            user-select: text;
+            -webkit-user-select: text;
+            scrollbar-width: thin;
+            scrollbar-color: #a0aec0 #f1f5f9;
+        }
+        .questions-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .questions-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .questions-container::-webkit-scrollbar-thumb {
+            background: #a0aec0;
+            border-radius: 4px;
+        }
+        /* Highlight Styles */
+        .highlight {
+            border-radius: 4px;
+            padding: 0 3px;
+            margin: 0 -3px;
+            transition: background 0.2s ease;
+        }
+        .highlight.yellow { background: rgba(255, 234, 0, 0.3); }
+        .highlight.green { background: rgba(72, 187, 120, 0.3); }
+        .highlight.pink { background: rgba(244, 63, 94, 0.3); }
+        .highlight.blue { background: rgba(59, 130, 246, 0.3); }
+        .highlight-toolbar {
+            position: fixed;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 1000;
+            padding: 0.5rem;
+            transform: translate(-50%, -100%);
+            margin-top: -10px;
+        }
+        .highlight-toolbar button {
+            background: none;
+            border: none;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            margin: 0 4px;
+            border-radius: 6px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .highlight-toolbar button:hover {
+            background: #e6f0ff;
+            transform: scale(1.1);
+        }
+        .highlight-toolbar button.remove {
+            color: #d32f2f;
+        }
+        /* Divider Styling */
+        .divider {
+            width: 14px;
+            background: #edf2f7;
+            cursor: col-resize;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+        .divider:hover {
+            background: #d1d5db;
+        }
+        .divider-handle {
+            width: 6px;
+            height: 60px;
+            background: #6b7280;
+            border-radius: 4px;
+            position: absolute;
+            top: 50%;
+            left: 4px;
+            transform: translateY(-50%);
+        }
+        /* Question Styling */
+        .question {
+            margin-bottom: 2.5rem;
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .question:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+        }
+        .question-rubric {
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .question-options {
+            list-style-type: none;
+            padding: 0;
+        }
+        .question-options li {
+            margin: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+        .question-options li:hover {
+            background: #f1f5f9;
+        }
+        .question-options li input[type="radio"] {
+            margin-right: 0.75rem;
+            accent-color: #1a73e8;
+        }
+        /* Summary Completion Styles */
+        .summary-completion-container {
+            margin-top: 1.5rem;
+        }
+        .summary-text p {
+            line-height: 2.5;
+            font-size: 1rem;
+            color: #4b5563;
+        }
+        .summary-select {
+            width: 100px;
+            padding: 0.5rem;
+            border: 2px solid #a0aec0;
+            border-radius: 8px;
+            margin: 0 0.5rem;
+            font-size: 1rem;
+            background: #ffffff;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+        .summary-select.correct {
+            border-color: #22c55e;
+            background: #ecfdf5;
+        }
+        .summary-select.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        .summary-feedback {
+            display: inline-block;
+            margin-left: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .summary-feedback.correct {
+            color: #22c55e;
+        }
+        .summary-feedback.incorrect {
+            color: #ef4444;
+        }
+        /* True/False/Not Given Styles */
+        .tfng-option {
+            display: flex;
+            align-items: center;
+            margin: 0.75rem 0;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+        .tfng-option:hover {
+            background: #f1f5f9;
+        }
+        .tfng-option select {
+            margin-left: 0.75rem;
+            padding: 0.5rem;
+            border: 2px solid #a0aec0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #ffffff;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+        .tfng-option select.correct {
+            border-color: #22c55e;
+            background: #ecfdf5;
+        }
+        .tfng-option select.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+        /* Footer Styles */
+        .footer {
+            background: #ffffff;
+            border-top: 2px solid #e2e8f0;
+            padding: 1rem;
+            box-shadow: 0 -4px 6px rgba(0,0,0,0.05);
+        }
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer__questionWrapper {
+            display: flex;
+            align-items: center;
+        }
+        .footer__questionNo {
+            background: none;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #1a73e8;
+            transition: color 0.3s ease;
+        }
+        .footer__questionNo:hover {
+            color: #2563eb;
+        }
+        .footer__subquestionWrapper {
+            display: flex;
+            flex-wrap: wrap;
+            margin-left: 1rem;
+        }
+        .subQuestion {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e2e8f0;
+            background: #f1f5f9;
+            margin: 0.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .subQuestion.active {
+            background: #1a73e8;
+            color: #ffffff;
+            border-color: #1a73e8;
+            transform: scale(1.05);
+        }
+        .subQuestion.attempted {
+            background: #60a5fa;
+            color: #ffffff;
+            border-color: #60a5fa;
+        }
+        .footer__deliverButton {
+            background: #1a73e8;
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .footer__deliverButton:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        .footer__deliverButton:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        /* Highlight Color Buttons */
+        .highlight-color {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 4px;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .highlight-color:hover {
+            transform: scale(1.15);
+            border-color: #1a73e8;
+        }
+        .highlight-color.yellow { background: #ffea00; }
+        .highlight-color.green { background: #48bb78; }
+        .highlight-color.pink { background: #f43f5e; }
+        .highlight-color.blue { background: #3b82f6; }
+        /* Submission Modal Styles */
+        .submission-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .submission-content {
+            background: #ffffff;
+            width: 90%;
+            max-width: 950px;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeInUp 0.4s ease-out;
+        }
+        .submission-content h2 {
+            margin: 0 0 1rem;
+            color: #1a73e8;
+            border-bottom: 3px solid #1a73e8;
+            padding-bottom: 0.75rem;
+            font-size: 2rem;
+        }
+        .submission-content p {
+            color: #4b5563;
+            font-size: 1.1rem;
+        }
+        .answers-section {
+            margin-top: 2rem;
+        }
+        .answers-section h3 {
+            color: #1a73e8;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .answer-item {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 8px;
+            border-left: 6px solid #d1d5db;
+            background: #f7fafc;
+            transition: background 0.3s ease;
+        }
+        .answer-item.correct {
+            border-left-color: #22c55e;
+            background: #ecfdf5;
+        }
+        .answer-item.incorrect {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+        .answer-text {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .correct-answer {
+            color: #22c55e;
+            margin-left: 0.75rem;
+        }
+        .incorrect-answer {
+            color: #ef4444;
+            margin-left: 0.75rem;
+        }
+        .answer-status {
+            float: right;
+            margin-left: 1rem;
+            font-size: 1.2rem;
+        }
+        .correct-status {
+            color: #22c55e;
+        }
+        .incorrect-status {
+            color: #ef4444;
+        }
+        .submission-buttons {
+            margin-top: 2rem;
+            text-align: right;
+        }
+        .submission-buttons button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .submission-buttons .confirm {
+            background: #1a73e8;
+            color: #ffffff;
+            border: none;
+        }
+        .submission-buttons .confirm:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        /* Disabled State */
+        input:disabled, select:disabled {
+            background: #f1f5f9;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        /* Score Display Styles */
+        .score-display {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #e6f0ff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .score-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #1a73e8;
+            margin: 1rem 0;
+        }
+        .score-total {
+            font-size: 1.5rem;
+            color: #4b5563;
+        }
+        .band-score {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a73e8;
+            margin: 1rem 0;
+        }
+        .performance-rating {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1rem 0;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+        .excellent {
+            color: #15803d;
+            background: #ecfdf5;
+        }
+        .very-good {
+            color: #16a34a;
+            background: #ecfdf5;
+        }
+        .good {
+            color: #65a30d;
+            background: #f7fee7;
+        }
+        .fair {
+            color: #ea580c;
+            background: #ffedd5;
+        }
+        .poor {
+            color: #dc2626;
+            background: #fef2f2;
+        }
+        /* Correct/Incorrect Highlight */
+        .correct-highlight {
+            background: rgba(34, 197, 94, 0.2);
+            padding: 3px;
+            border-radius: 4px;
+        }
+        .incorrect-highlight {
+            background: rgba(239, 68, 68, 0.2);
+            padding: 3px;
+            border-radius: 4px;
+        }
+        /* Answer Comparison Section */
+        .answer-comparison {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-radius: 12px;
+            display: none;
+        }
+        .answer-comparison h3 {
+            margin: 0 0 1rem;
+            color: #1a73e8;
+        }
+        /* Time Spent Indicator */
+        .time-spent {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        /* Dropdown Answer Display */
+        .dropdown-answer {
+            display: inline-block;
+            margin-left: 0.75rem;
+            font-weight: normal;
+        }
+        .dropdown-answer.correct {
+            color: #22c55e;
+        }
+        .dropdown-answer.incorrect {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-wrapper">
+        <header class="header">
+            <div class="header__logo">
+                <img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS Logo">
+                <a href="https://t.me/DIYORBEKSIELTSLC" target="_blank" style="text-decoration: none; color: #1a73e8; font-weight: bold; margin-left: 15px; display: inline-flex; align-items: center; gap: 5px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-.38.24-1.07.7-.96.66-1.89 1.28-1.89 1.28s-.17.11-.49.03c-.32-.08-.72-.26-1.16-.47-.54-.26-1.17-.53-1.17-.53s-.87-.55.62-1.14c.32-.13 1.96-.84 2.99-1.2 1.05-.37 2.86-1.01 2.86-1.01s1.02-.4 1.02 0z" fill="#1a73e8"/>
+                    </svg>
+                    @DIYORBEKSIELTSLC
+                </a>
+            </div>
+            <div class="header__timer" id="testTimer">00:00</div>
+            <div class="header__icons">
+                <i class="fas fa-wifi header__icon"></i>
+                <i class="fas fa-bell header__icon"></i>
+                <i class="fas fa-cog header__icon" id="settingsButton"></i>
+            </div>
+        </header>
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <div class="settings-header">
+                    <h2>Options</h2>
+                    <button class="settings-close" id="settingsClose">&times;</button>
+                </div>
+                <div class="settings-body">
+                    <div class="settings-option">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Go to submission page</span>
+                    </div>
+                    <div class="settings-option" id="contrastOption">
+                        <i class="fas fa-adjust"></i>
+                        <span>Contrast</span>
+                    </div>
+                    <div class="settings-option" id="textSizeOption">
+                        <i class="fas fa-search-plus"></i>
+                        <span>Text size</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="test-container">
+            <div class="passage-container" id="passage-container">
+                <div class="sectionRubric" id="sectionRubric">
+                    <h2>Reading Passage 3</h2>
+                    <p>Answer Questions 33-46, which are based on Reading Passage 3.</p>
+                </div>
+                <div class="highlight-toolbar" id="highlightToolbar">
+                    <button class="highlight-color yellow" data-color="yellow" title="Yellow highlight"></button>
+                    <button class="highlight-color green" data-color="green" title="Green highlight"></button>
+                    <button class="highlight-color pink" data-color="pink" title="Pink highlight"></button>
+                    <button class="highlight-color blue" data-color="blue" title="Blue highlight"></button>
+                    <button class="remove" title="Remove highlight"><i class="fas fa-times"></i></button>
+                </div>
+                <div id="passageContent">
+                    <h2 style="text-align: center;">Youth homelessness</h2>
+                    <p style="text-align: center; font-style: italic;">A look at the problems in assessing the scale of homelessness among young people in Britain, and the explanations that have been put forward to account for it</p>
+                    <p>Youth homelessness did not emerge as a public problem in Britain until the second half of the 20th century. In 1975, a television programme called Johnny Go Home shocked the public by showing the risks faced by a runaway child in London, and placed the problem of youth homelessness firmly on the public agenda, although policy initiatives were not forthcoming. Behind the rise in homelessness among young people were the problems of youth unemployment, a reduction in state benefits, and a shortage of suitable housing.</p>
+                    <p>Government responses to youth homelessness generally involve encouraging voluntary agencies to set up schemes. The proportions of young people affected vary from region to region, as do the underlying economic structures, making comparison difficult. However, homeless youngsters all over Britain face many of the same risks as they move between relatives, institutions and the street.</p>
+                    <p>Statistics are an integral part of accounts of social issues, whether they be in the press or in the reports of agencies and academic commentators. The reaction of policy makers to a social problem also depends largely on the number of people it is thought to affect. However, there are very few agreed statistics on homelessness. One reason for this is that there are a number of practical difficulties with measuring it. Young people who are staying temporarily with friends, for example, may not contact homelessness agencies, so their housing problem goes unrecorded. In addition, some may be homeless for just a night or two, others for months or years. There is also no globally accepted definition of homelessness. For example, in Britain someone is deemed homeless by a local authority if they have no accommodation that they are entitled to occupy, but they must also fulfil a number of other criteria: they must have a local connection of some sort, they must not be intentionally homeless, and they must show that they are in “priority need” of accommodation. Official statistics therefore exclude large numbers of homeless people.</p>
+                    <p>Explanations of the causes of youth homelessness also vary considerably. Structural explanations account for youth homelessness by reference to societal structures, such as changes in the housing market. This is crucial since, by definition, homelessness is a housing issue. In particular, there has been a substantial decline in rented housing in recent years. The economic power of young people is also significant. Both unemployment and low pay are frequently viewed as being integral to homelessness and both factors affect young people in Britain. However, unemployment is not directly the issue - rather it is a question of the subsequent low income that unemployment incurs. As such, the state benefit system is also seen to be fundamental to the rise in youth homelessness, because young people's benefits have been heavily restricted in a number of ways. As a result, many young people may be heavily in debt. These various difficulties have been further compounded by a number of demographic changes, such as the expanding number of single-person households. Consequently, while there has been a huge reduction in the supply of affordable accommodation, there has been an increase in the demand for such housing.</p>
+                    <p>However, the problem of youth homelessness is often explained in more personal terms, which relate it to the individual behaviors of homeless people. A wide variety of such personal factors are often introduced to help explain youth homelessness, such as leaving home, mental illness, crime, and drug abuse, although there is usually disagreement over how these factors should be interpreted.</p>
+                    <p>Four approaches can be taken towards the explanation of youth homelessness. One is the 'political' model, which sees homelessness as stemming primarily from the way society is organized. This is a view widely adopted in academic circles, but there are also a number of criticisms that can be made of it. Firstly, only by looking in detail at the individual features of the situation is it possible to assess the impact of these structural features on the homeless and to identify appropriate provision. In addition, this approach tends to treat young homeless people as powerless victims, which patronizes them and ignores the fact that they are still capable of self-determination.</p>
+                    <p>The 'individual culpability' model sees homelessness as having little or nothing to do with societal structures but as resulting from the individual behavior of young homeless people themselves. Young homeless people, it is argued, do not have to leave home. As individuals in a free society they are accountable to themselves for their decisions. The advantage of this perspective is that it gives some credibility to the self-determination of young homeless people. However, because such an approach allocates blame to an individual, it also carries punitive implications.</p>
+                    <p>In the 'pathology' model, the individual's situation is perceived to be a consequence of personality disorders that may result from early childhood experiences. According to this model, young homeless people have specific problems and they therefore require specialist support. This approach can present a misleading picture of the young homeless – many of whom have no problems other than one of accommodation.</p>
+                    <p>Finally, according to the 'child' model, young people become homeless because they are simply too immature to cope with life. However, there is evidence to suggest that many homeless youngsters show considerable resilience and maturity in learning to cope with and survive homelessness.</p>
+                </div>
+            </div>
+            <div class="divider" id="divider">
+                <div class="divider-handle"></div>
+            </div>
+            <div class="questions-container" id="questions-container">
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 33-37</h3>
+                        <p>Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.</p>
+                        <p>Write the correct letter in boxes <strong>33-37</strong> on your answer sheet.</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="question-item">
+                            <p><span class="question-number">33</span> How did the TV programme Johnny Go Home affect attitudes to youth homelessness in Britain?</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q33" id="q33_A" value="A">
+                                    <label for="q33_A">A It raised awareness of the issue on a wide scale.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q33" id="q33_B" value="B">
+                                    <label for="q33_B">B It led to official measures to deal with the situation.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q33" id="q33_C" value="C">
+                                    <label for="q33_C">C It discouraged many young people from leaving home.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q33" id="q33_D" value="D">
+                                    <label for="q33_D">D It made people aware of the real causes of the problem.</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">34</span> Comparison of homelessness in different regions is difficult, partly because of variations in</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q34" id="q34_A" value="A">
+                                    <label for="q34_A">A the places homeless children go to.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q34" id="q34_B" value="B">
+                                    <label for="q34_B">B government responses.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q34" id="q34_C" value="C">
+                                    <label for="q34_C">C economic structures.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q34" id="q34_D" value="D">
+                                    <label for="q34_D">D the work done by voluntary agencies.</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">35</span> Why is the lack of agreed statistics on homelessness a problem?</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q35" id="q35_A" value="A">
+                                    <label for="q35_A">A Accounts of the problem by the press are ineffective.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q35" id="q35_B" value="B">
+                                    <label for="q35_B">B Policy makers may not respond appropriately to the situation.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q35" id="q35_C" value="C">
+                                    <label for="q35_C">C Academic commentary on the issue becomes unclear.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q35" id="q35_D" value="D">
+                                    <label for="q35_D">D Agencies may not be able to provide funding.</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">36</span> The lack of statistics on homelessness may partly be caused by</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q36" id="q36_A" value="A">
+                                    <label for="q36_A">A disagreement over the type of data needed.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q36" id="q36_B" value="B">
+                                    <label for="q36_B">B reluctance of the homeless to identify themselves.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q36" id="q36_C" value="C">
+                                    <label for="q36_C">C lack of time to carry out surveys.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q36" id="q36_D" value="D">
+                                    <label for="q36_D">D difficulty in identifying the homeless.</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">37</span> The writer describes the criteria for classifying someone as homeless in Britain to illustrate</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q37" id="q37_A" value="A">
+                                    <label for="q37_A">A the different ways of collecting statistics.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q37" id="q37_B" value="B">
+                                    <label for="q37_B">B the fact that too many people are defined as homeless.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q37" id="q37_C" value="C">
+                                    <label for="q37_C">C the variation there is in different parts of the country.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q37" id="q37_D" value="D">
+                                    <label for="q37_D">D the fact that official statistics may be misleading.</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 38-42</h3>
+                        <p>Complete the summary using the list of words and phrases, <strong>A-J</strong>, below.</p>
+                        <p>Write the correct letter, <strong>A-J</strong>, in boxes <strong>38-42</strong> on your answer sheet.</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="summary-completion-container">
+                            <div class="summary-text">
+                                <p><strong>Explanations for youth homelessness</strong></p>
+                                <p>There are various explanations for youth homelessness. Firstly, the reduction in <span class="question-number">38</span> <select class="summary-select" id="q38" name="q38">
+                                    <option value="">--</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                    <option value="E">E</option>
+                                    <option value="F">F</option>
+                                    <option value="G">G</option>
+                                    <option value="H">H</option>
+                                    <option value="I">I</option>
+                                    <option value="J">J</option>
+                                </select> was caused by changes in the housing market and is one of a number of <span class="question-number">39</span> <select class="summary-select" id="q39" name="q39">
+                                    <option value="">--</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                    <option value="E">E</option>
+                                    <option value="F">F</option>
+                                    <option value="G">G</option>
+                                    <option value="H">H</option>
+                                    <option value="I">I</option>
+                                    <option value="J">J</option>
+                                </select> for youth homelessness. There may also be <span class="question-number">40</span> <select class="summary-select" id="q40" name="q40">
+                                    <option value="">--</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                    <option value="E">E</option>
+                                    <option value="F">F</option>
+                                    <option value="G">G</option>
+                                    <option value="H">H</option>
+                                    <option value="I">I</option>
+                                    <option value="J">J</option>
+                                </select> for developments, such as the increased demand for single-person accommodation. Thirdly, some young people may find it difficult to get state benefits, and do not have jobs. These are <span class="question-number">41</span> <select class="summary-select" id="q41" name="q41">
+                                    <option value="">--</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                    <option value="E">E</option>
+                                    <option value="F">F</option>
+                                    <option value="G">G</option>
+                                    <option value="H">H</option>
+                                    <option value="I">I</option>
+                                    <option value="J">J</option>
+                                </select> for homelessness. Lastly, factors such as crime and mental illness are examples of <span class="question-number">42</span> <select class="summary-select" id="q42" name="q42">
+                                    <option value="">--</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                    <option value="E">E</option>
+                                    <option value="F">F</option>
+                                    <option value="G">G</option>
+                                    <option value="H">H</option>
+                                    <option value="I">I</option>
+                                    <option value="J">J</option>
+                                </select>.</p>
+                                <p><strong>Options:</strong></p>
+                                <p>A demographic explanations<br>B government support<br>C bank loans<br>D solutions<br>E money owed<br>F economic explanations<br>G personal explanations<br>H structural explanations<br>I income<br>J property to rent</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 43-46</h3>
+                        <p>Do the following statements agree with the claims of the writer in Reading Passage 3?</p>
+                        <p>Write <strong>YES</strong> if the statement agrees with the claims of the writer, <strong>NO</strong> if the statement contradicts the claims of the writer, or <strong>NOT GIVEN</strong> if it is impossible to know what the writer thinks about this.</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="tfng-option">
+                            <p><span class="question-number">43</span> The 'political' model is unpopular among academics.</p>
+                            <select name="q43" id="q43">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="tfng-option">
+                            <p><span class="question-number">44</span> The 'political' model may lead to young homeless people being regarded as having hardly any control over their lives.</p>
+                            <select name="q44" id="q44">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="tfng-option">
+                            <p><span class="question-number">45</span> The disadvantages of the 'individual culpability' model far outweigh the advantages.</p>
+                            <select name="q45" id="q45">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="tfng-option">
+                            <p><span class="question-number">46</span> The 'child' model is an accurate representation of the situation of many young homeless people.</p>
+                            <select name="q46" id="q46">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <nav class="nav-row perScorableItem" aria-label="Questions">
+                <div class="footer__questionWrapper selected multiple" role="tablist">
+                    <button role="tab" class="footer__questionNo" data-sectionid="128121930" tabindex="-1">
+                        <span>
+                            <span aria-hidden="true" class="section-prefix">Part </span>
+                            <span class="sectionNr" aria-hidden="true">3</span>
+                        </span>
+                    </button>
+                    <div class="footer__subquestionWrapper">
+                        <button class="subQuestion" data-ordernumber="33" tabindex="0">
+                            <span class="sr-only">Question 33</span>
+                            <span aria-hidden="true">33</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="34" tabindex="0">
+                            <span class="sr-only">Question 34</span>
+                            <span aria-hidden="true">34</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="35" tabindex="0">
+                            <span class="sr-only">Question 35</span>
+                            <span aria-hidden="true">35</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="36" tabindex="0">
+                            <span class="sr-only">Question 36</span>
+                            <span aria-hidden="true">36</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="37" tabindex="0">
+                            <span class="sr-only">Question 37</span>
+                            <span aria-hidden="true">37</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="38" tabindex="0">
+                            <span class="sr-only">Question 38</span>
+                            <span aria-hidden="true">38</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="39" tabindex="0">
+                            <span class="sr-only">Question 39</span>
+                            <span aria-hidden="true">39</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="40" tabindex="0">
+                            <span class="sr-only">Question 40</span>
+                            <span aria-hidden="true">40</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="41" tabindex="0">
+                            <span class="sr-only">Question 41</span>
+                            <span aria-hidden="true">41</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="42" tabindex="0">
+                            <span class="sr-only">Question 42</span>
+                            <span aria-hidden="true">42</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="43" tabindex="0">
+                            <span class="sr-only">Question 43</span>
+                            <span aria-hidden="true">43</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="44" tabindex="0">
+                            <span class="sr-only">Question 44</span>
+                            <span aria-hidden="true">44</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="45" tabindex="0">
+                            <span class="sr-only">Question 45</span>
+                            <span aria-hidden="true">45</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-ordernumber="46" tabindex="0">
+                            <span class="sr-only">Question 46</span>
+                            <span aria-hidden="true">46</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton">
+                    <i class="fas fa-check"></i> Submit
+                </button>
+            </nav>
+        </footer>
+    </div>
+    <div class="submission-modal" id="submissionModal">
+        <div class="submission-content">
+            <h2 id="submissionTitle">Test Results</h2>
+            <div class="score-display">
+                <div>Your Score:</div>
+                <div class="score-number" id="userScore">0</div>
+                <div class="score-total">out of <span id="totalQuestions">14</span></div>
+                <div class="band-score" id="bandScore">Band: 0.0</div>
+                <div class="performance-rating" id="performanceRating">Poor - Needs Improvement</div>
+            </div>
+            <div class="time-spent" id="timeSpent"></div>
+            <p id="submissionMessage">Here are your answers with the correct solutions:</p>
+            <div class="answers-section">
+                <h3>Your Answers:</h3>
+                <div id="answersList"></div>
+            </div>
+            <div class="submission-buttons">
+                <button class="confirm" id="closeSubmission">Close</button>
+            </div>
+        </div>
+    </div>
+    <div class="answer-comparison" id="answerComparison">
+        <h3>Answer Comparison</h3>
+        <p>Your answers are highlighted below. Correct answers are marked in <span class="correct-highlight">green</span>, incorrect answers in <span class="incorrect-highlight">red</span>.</p>
+    </div>
+    <script>
+        // Correct answers
+        const correctAnswers = {
+            33: "A",
+            34: "C",
+            35: "B",
+            36: "B",
+            37: "D",
+            38: "J", // property to rent
+            39: "H", // structural explanations
+            40: "A", // demographic explanations
+            41: "F", // economic explanations
+            42: "G", // personal explanations
+            43: "NO",
+            44: "YES",
+            45: "NOT GIVEN",
+            46: "NO"
+        };
+        // Timer functionality - stopwatch (count up from zero)
+        let totalSeconds = 0;
+        const timerElement = document.getElementById('testTimer');
+        let testSubmitted = false;
+        let userAnswers = {};
+        let startTime = new Date();
+        let resultsShown = false;
+        
+        function updateTimer() {
+            if (testSubmitted) return;
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            timerElement.textContent = formattedTime;
+            totalSeconds++;
+        }
+
+        function disableAllInputs() {
+            document.querySelectorAll('input[type="text"], input[type="radio"], select').forEach(input => {
+                input.disabled = true;
+            });
+            document.getElementById('deliver-button').disabled = true;
+            document.removeEventListener('mouseup', handleTextSelection);
+        }
+
+        function showSubmissionModal(title, message) {
+            const modal = document.getElementById('submissionModal');
+            document.getElementById('submissionTitle').textContent = title;
+            document.getElementById('submissionMessage').textContent = message;
+
+            // Calculate time spent
+            const endTime = new Date();
+            const timeDiff = endTime - startTime;
+            const minutes = Math.floor(timeDiff / 60000);
+            const seconds = Math.floor((timeDiff % 60000) / 1000);
+            document.getElementById('timeSpent').textContent = `Time spent: ${minutes}m ${seconds}s`;
+
+            const answersList = document.getElementById('answersList');
+            answersList.innerHTML = '';
+            let score = 0;
+            userAnswers = {};
+
+            // Process Multiple Choice questions (33-37)
+            for (let i = 33; i <= 37; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`)?.value || 'Not answered';
+                userAnswers[i] = selectedOption;
+                const correctAnswer = correctAnswers[i];
+                const isCorrect = selectedOption === correctAnswer;
+                if (isCorrect) score++;
+                const answerItem = document.createElement('div');
+                answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                answerItem.innerHTML = `
+                    <div class="answer-text">Question ${i}: ${selectedOption}</div>
+                    <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${correctAnswer})</span>
+                    <span class="answer-status ${isCorrect ? 'correct-status' : 'incorrect-status'}">
+                        ${isCorrect ? '✓' : '✗'}
+                    </span>
+                `;
+                answersList.appendChild(answerItem);
+            }
+
+            // Process Summary Completion questions (38-42)
+            for (let i = 38; i <= 42; i++) {
+                const select = document.querySelector(`select[name="q${i}"]`);
+                const userAnswer = select.value || 'Not answered';
+                userAnswers[i] = userAnswer;
+                const correctAnswer = correctAnswers[i];
+                const isCorrect = userAnswer === correctAnswer;
+                if (isCorrect) score++;
+                const answerItem = document.createElement('div');
+                answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                answerItem.innerHTML = `
+                    <div class="answer-text">Question ${i}: ${userAnswer}</div>
+                    <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${correctAnswer})</span>
+                    <span class="answer-status ${isCorrect ? 'correct-status' : 'incorrect-status'}">
+                        ${isCorrect ? '✓' : '✗'}
+                    </span>
+                `;
+                answersList.appendChild(answerItem);
+            }
+
+            // Process True/False/Not Given questions (43-46)
+            for (let i = 43; i <= 46; i++) {
+                const select = document.querySelector(`select[name="q${i}"]`);
+                const userAnswer = select.value || 'Not answered';
+                userAnswers[i] = userAnswer;
+                const correctAnswer = correctAnswers[i];
+                const isCorrect = userAnswer === correctAnswer;
+                if (isCorrect) score++;
+                const answerItem = document.createElement('div');
+                answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                answerItem.innerHTML = `
+                    <div class="answer-text">Question ${i}: ${userAnswer}</div>
+                    <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${correctAnswer})</span>
+                    <span class="answer-status ${isCorrect ? 'correct-status' : 'incorrect-status'}">
+                        ${isCorrect ? '✓' : '✗'}
+                    </span>
+                `;
+                answersList.appendChild(answerItem);
+            }
+
+            // Update score display
+            document.getElementById('userScore').textContent = score;
+            document.getElementById('totalQuestions').textContent = "14";
+
+            // Calculate IELTS band score
+            const bandScore = calculateBandScore(score);
+            document.getElementById('bandScore').textContent = `Band: ${bandScore.toFixed(1)}`;
+
+            // Calculate performance rating
+            const percentage = (score / 14) * 100;
+            let rating, ratingClass;
+            if (score >= 13) {
+                rating = "Excellent!";
+                ratingClass = "excellent";
+            } else if (score >= 11) {
+                rating = "Very Good";
+                ratingClass = "very-good";
+            } else if (score >= 9) {
+                rating = "Good";
+                ratingClass = "good";
+            } else if (score >= 7) {
+                rating = "Fair";
+                ratingClass = "fair";
+            } else {
+                rating = "Poor - Needs Improvement";
+                ratingClass = "poor";
+            }
+            const ratingElement = document.getElementById('performanceRating');
+            ratingElement.textContent = rating;
+            ratingElement.className = `performance-rating ${ratingClass}`;
+
+            // Highlight answers if submitted
+            if (testSubmitted) {
+                highlightAnswers(correctAnswers);
+            }
+
+            modal.style.display = 'flex';
+            resultsShown = true;
+            const submitButton = document.getElementById('deliver-button');
+            submitButton.innerHTML = '<i class="fas fa-eye"></i> Show My Results';
+            submitButton.disabled = false;
+        }
+
+        function calculateBandScore(score) {
+            if (score >= 13) return 9.0;
+            if (score >= 12) return 8.5;
+            if (score >= 11) return 8.0;
+            if (score >= 10) return 7.5;
+            if (score >= 9) return 7.0;
+            if (score >= 8) return 6.5;
+            if (score >= 7) return 6.0;
+            if (score >= 6) return 5.5;
+            if (score >= 5) return 5.0;
+            return 0.0;
+        }
+
+        function highlightAnswers(correctAnswers) {
+            // Highlight Multiple Choice questions (33-37)
+            for (let i = 33; i <= 37; i++) {
+                const selectedOption = userAnswers[i];
+                const correctOption = correctAnswers[i];
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(radio => {
+                    radio.classList.remove('correct', 'incorrect');
+                    if (radio.checked) {
+                        radio.classList.add(selectedOption === correctOption ? 'correct' : 'incorrect');
+                    }
+                    const label = radio.nextElementSibling;
+                    const feedback = document.createElement('span');
+                    feedback.className = `dropdown-answer ${radio.value === correctOption ? 'correct' : 'incorrect'}`;
+                    feedback.textContent = radio.value === correctOption ? '✓ Correct' : `✗`;
+                    if (!label.nextElementSibling || !label.nextElementSibling.classList.contains('dropdown-answer')) {
+                        label.parentNode.appendChild(feedback);
+                    }
+                });
+            }
+
+            // Highlight Summary Completion and True/False/Not Given questions (38-46)
+            for (let i = 38; i <= 46; i++) {
+                const select = document.querySelector(`select[name="q${i}"]`);
+                const userAnswer = userAnswers[i];
+                const correctAnswer = correctAnswers[i];
+                select.classList.remove('correct', 'incorrect');
+                if (userAnswer && userAnswer !== 'Not answered') {
+                    select.classList.add(userAnswer === correctAnswer ? 'correct' : 'incorrect');
+                    const feedback = document.createElement('span');
+                    feedback.className = `dropdown-answer ${userAnswer === correctAnswer ? 'correct' : 'incorrect'}`;
+                    feedback.textContent = userAnswer === correctAnswer ? '✓ Correct' : `✗ Correct: ${correctAnswer}`;
+                    if (!select.nextElementSibling || !select.nextElementSibling.classList.contains('dropdown-answer')) {
+                        select.parentNode.appendChild(feedback);
+                    }
+                }
+            }
+            document.getElementById('answerComparison').style.display = 'block';
+        }
+
+        // Handle manual submission
+        document.getElementById('deliver-button').addEventListener('click', function() {
+            if (resultsShown) {
+                document.getElementById('submissionModal').style.display = 'flex';
+                return;
+            }
+            if (testSubmitted) return;
+            if (confirm('Are you sure you want to submit your test? You won\'t be able to make changes after submission.')) {
+                clearInterval(timerInterval);
+                testSubmitted = true;
+                disableAllInputs();
+                showSubmissionModal('Test Submitted', 'Thank you for completing the test.');
+            }
+        });
+
+        // Close submission modal and show answer comparison
+        document.getElementById('closeSubmission').addEventListener('click', function() {
+            document.getElementById('submissionModal').style.display = 'none';
+            highlightAnswers(correctAnswers);
+        });
+
+        // Start the timer
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // Settings Modal functionality
+        const settingsButton = document.getElementById('settingsButton');
+        const settingsModal = document.getElementById('settingsModal');
+        const settingsClose = document.getElementById('settingsClose');
+
+        settingsButton.addEventListener('click', function() {
+            settingsModal.style.display = 'flex';
+        });
+
+        settingsClose.addEventListener('click', function() {
+            settingsModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === settingsModal) {
+                settingsModal.style.display = 'none';
+            }
+            if (event.target === document.getElementById('submissionModal')) {
+                document.getElementById('submissionModal').style.display = 'none';
+            }
+        });
+
+        // Draggable Divider Functionality
+        const divider = document.getElementById('divider');
+        const passageContainer = document.getElementById('passage-container');
+        const questionsContainer = document.getElementById('questions-container');
+        let isDragging = false;
+        let startX, startPassageWidth;
+
+        divider.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startPassageWidth = parseInt(document.defaultView.getComputedStyle(passageContainer).width, 10);
+            document.body.style.cursor = 'col-resize';
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+            e.preventDefault();
+        });
+
+        function onMouseMove(e) {
+            if (!isDragging) return;
+            const containerWidth = document.querySelector('.test-container').offsetWidth;
+            const newPassageWidth = startPassageWidth + e.clientX - startX;
+            const minWidth = containerWidth * 0.3;
+            const maxWidth = containerWidth * 0.7;
+            if (newPassageWidth >= minWidth && newPassageWidth <= maxWidth) {
+                passageContainer.style.width = `${newPassageWidth}px`;
+            }
+        }
+
+        function onMouseUp() {
+            isDragging = false;
+            document.body.style.cursor = '';
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        }
+
+        divider.addEventListener('selectstart', (e) => {
+            if (isDragging) e.preventDefault();
+        });
+
+        // Question navigation functionality
+        document.querySelectorAll('.subQuestion').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.subQuestion').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                const questionNumber = parseInt(this.textContent.trim());
+                if (questionNumber >= 33 && questionNumber <= 37) {
+                    document.querySelector('.question:nth-of-type(1)').scrollIntoView({ behavior: 'smooth' });
+                } else if (questionNumber >= 38 && questionNumber <= 42) {
+                    document.querySelector('.question:nth-of-type(2)').scrollIntoView({ behavior: 'smooth' });
+                } else if (questionNumber >= 43 && questionNumber <= 46) {
+                    document.querySelector('.question:nth-of-type(3)').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Enhanced Highlighting functionality
+        const highlightToolbar = document.getElementById('highlightToolbar');
+        let selectedText = '';
+        let selectedRange = null;
+        let currentHighlightColor = null;
+
+        document.querySelectorAll('#passageContent, .questions-container').forEach(element => {
+            element.style.userSelect = 'text';
+            element.style.webkitUserSelect = 'text';
+        });
+
+        function handleTextSelection() {
+            const selection = window.getSelection();
+            selectedText = selection.toString().trim();
+            if (selectedText.length > 0 && isTextInContent(selection)) {
+                selectedRange = selection.getRangeAt(0);
+                const rangeRect = selectedRange.getBoundingClientRect();
+                highlightToolbar.style.display = 'block';
+                highlightToolbar.style.top = `${rangeRect.top + window.scrollY - 40}px`;
+                highlightToolbar.style.left = `${rangeRect.left + window.scrollX + (rangeRect.width / 2)}px`;
+            } else {
+                highlightToolbar.style.display = 'none';
+            }
+        }
+
+        function isTextInContent(selection) {
+            if (!selection.rangeCount) return false;
+            const range = selection.getRangeAt(0);
+            const contentAreas = document.querySelectorAll('#passageContent, .question-content');
+            return Array.from(contentAreas).some(area => area.contains(range.commonAncestorContainer));
+        }
+
+        document.addEventListener('mouseup', handleTextSelection);
+        document.addEventListener('mousedown', function(e) {
+            if (!highlightToolbar.contains(e.target)) {
+                highlightToolbar.style.display = 'none';
+            }
+        });
+
+        document.querySelectorAll('.highlight-color').forEach(button => {
+            button.addEventListener('click', function() {
+                currentHighlightColor = this.dataset.color;
+                applyHighlight();
+            });
+        });
+
+        function applyHighlight() {
+            if (selectedText.length > 0 && selectedRange) {
+                const hasHighlights = checkForHighlightsInRange(selectedRange);
+                if (hasHighlights) {
+                    removeHighlightsInRange(selectedRange);
+                } else if (currentHighlightColor) {
+                    const span = document.createElement('span');
+                    span.className = `highlight ${currentHighlightColor}`;
+                    selectedRange.surroundContents(span);
+                }
+                window.getSelection().removeAllRanges();
+                highlightToolbar.style.display = 'none';
+            }
+        }
+
+        function checkForHighlightsInRange(range) {
+            const documentFragment = range.cloneContents();
+            const tempDiv = document.createElement('div');
+            tempDiv.appendChild(documentFragment);
+            return tempDiv.querySelector('.highlight') !== null;
+        }
+
+        function removeHighlightsInRange(range) {
+            const documentFragment = range.cloneContents();
+            const tempDiv = document.createElement('div');
+            tempDiv.appendChild(documentFragment);
+            const highlights = tempDiv.querySelectorAll('.highlight');
+            if (highlights.length > 0) {
+                const newRange = range.cloneRange();
+                const fragment = newRange.extractContents();
+                const textFragment = document.createDocumentFragment();
+                extractTextNodes(fragment, textFragment);
+                newRange.insertNode(textFragment);
+            }
+        }
+
+        function extractTextNodes(source, destination) {
+            const walker = document.createTreeWalker(
+                source,
+                NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+                null,
+                false
+            );
+            let node;
+            while (node = walker.nextNode()) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    destination.appendChild(document.createTextNode(node.nodeValue));
+                } else if (!node.classList.contains('highlight')) {
+                    const container = node.cloneNode(false);
+                    extractTextNodes(node, container);
+                    destination.appendChild(container);
+                }
+            }
+        }
+
+        document.querySelector('.highlight-toolbar .remove').addEventListener('click', function() {
+            if (selectedText.length > 0 && selectedRange) {
+                removeHighlightsInRange(selectedRange);
+                window.getSelection().removeAllRanges();
+                highlightToolbar.style.display = 'none';
+            }
+        });
+
+        // Mark questions as attempted when answered
+        document.querySelectorAll('select, input[type="radio"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const questionNumber = this.name.replace('q', '');
+                const button = document.querySelector(`.subQuestion[data-ordernumber="${questionNumber}"]`);
+                if (button && this.value) {
+                    button.classList.add('attempted');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

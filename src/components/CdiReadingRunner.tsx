@@ -13,6 +13,8 @@ import {
   parseInlineRuns,
 } from '../lib/cdiHighlightUtils';
 import { ReadingAttempt, ReadingMode } from '../types/ielts';
+import { deleteReadingDraft, loadReadingDraft, saveReadingDraft } from '../lib/draftStore';
+import { resolveAssetUrl } from '../lib/standaloneDb';
 import {
   CONTRAST_THEMES,
   CdiQuestionSection,
@@ -175,6 +177,48 @@ export function CdiReadingRunner({
     }
   }, [initialAttempt, passage.questionIds]);
 
+  // Restore unfinished session draft from local SQLite / localStorage on mount
+  const draftLoadedRef = useRef(false);
+  useEffect(() => {
+    if (isInitialReview || draftLoadedRef.current) return;
+    draftLoadedRef.current = true;
+    void loadReadingDraft(passage.id, mode).then((draft) => {
+      if (!draft) return;
+      const hasAnswers = Object.values(draft.answers ?? {}).some((v) => String(v ?? '').trim().length > 0);
+      const hasNotes = Boolean(draft.scratchpad?.trim()) || (draft.annotations?.length ?? 0) > 0;
+      if (!hasAnswers && !hasNotes) return;
+      setAnswers(draft.answers);
+      if (typeof draft.secondsLeft === 'number' && draft.secondsLeft > 0 && draft.secondsLeft <= initialTotalSecs) {
+        setSecondsLeft(draft.secondsLeft);
+      }
+      if (typeof draft.scratchpad === 'string') setScratchpad(draft.scratchpad);
+      if (Array.isArray(draft.annotations)) setAnnotations(draft.annotations);
+    });
+  }, [isInitialReview, passage.id, mode, initialTotalSecs]);
+
+  // Auto-save unfinished draft whenever answers, annotations, notes, or timer update
+  useEffect(() => {
+    if (phase !== 'testing') return;
+    const hasContent =
+      Object.values(answers).some((v) => v.trim().length > 0) ||
+      scratchpad.trim().length > 0 ||
+      annotations.length > 0;
+    if (!hasContent) return;
+    const id = window.setTimeout(() => {
+      saveReadingDraft({
+        passageId: passage.id,
+        passageTitle: passage.title,
+        mode,
+        answers,
+        secondsLeft: secondsLeftRef.current,
+        scratchpad,
+        annotations,
+        updatedAt: new Date().toISOString(),
+      });
+    }, 600);
+    return () => window.clearTimeout(id);
+  }, [phase, passage.id, passage.title, mode, answers, scratchpad, annotations]);
+
   const gradeAndSubmit = useCallback(
     async (forcedByTimeout = false) => {
       if (phase === 'review' || submitting) return;
@@ -226,6 +270,7 @@ export function CdiReadingRunner({
         wrongIds,
       });
 
+      deleteReadingDraft(passage.id, mode);
       setSubmitting(false);
     },
     [phase, submitting, passage, correctMap, initialTotalSecs, onSaveAttempt, mode]
@@ -281,8 +326,12 @@ export function CdiReadingRunner({
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  const toggleFullscreen = async () => {
+  const toggleFullscreen = useCallback(async () => {
     try {
+      if (window.desktopAPI) {
+        await window.desktopAPI.toggleFullscreen();
+        return;
+      }
       if (!document.fullscreenElement) {
         await document.documentElement.requestFullscreen();
       } else {
@@ -291,7 +340,46 @@ export function CdiReadingRunner({
     } catch {
       // Ignore if iframe restricts fullscreen
     }
-  };
+  }, []);
+
+  // Exam & Practice keyboard shortcuts (Alt+ArrowLeft/Right, Escape, Ctrl+S)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey && e.key === 'ArrowRight') {
+        e.preventDefault();
+        const idx = passage.questionIds.indexOf(activeQid);
+        const next = passage.questionIds[Math.min(passage.questionIds.length - 1, idx + 1)];
+        if (next !== undefined) {
+          setActiveQid(next);
+          setVisitedIds((prev) => new Set(prev).add(next));
+        }
+      } else if (e.altKey && e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const idx = passage.questionIds.indexOf(activeQid);
+        const prevQ = passage.questionIds[Math.max(0, idx - 1)];
+        if (prevQ !== undefined) {
+          setActiveQid(prevQ);
+          setVisitedIds((prev) => new Set(prev).add(prevQ));
+        }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && phase === 'testing') {
+        e.preventDefault();
+        saveReadingDraft({
+          passageId: passage.id,
+          passageTitle: passage.title,
+          mode,
+          answers: answersRef.current,
+          secondsLeft: secondsLeftRef.current,
+          scratchpad,
+          annotations,
+          updatedAt: new Date().toISOString(),
+        });
+      } else if (e.key === 'Escape' && phase === 'testing' && !optionsOpen && !notesOpen && !confirmSubmitOpen) {
+        setConfirmExitOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [passage.id, passage.title, passage.questionIds, activeQid, phase, mode, scratchpad, annotations, optionsOpen, notesOpen, confirmSubmitOpen]);
 
   // Close selection popover when clicking outside
   useEffect(() => {
@@ -928,7 +1016,7 @@ export function CdiReadingRunner({
             )}
             {passage.heroImage && (
               <div className="mb-4 max-w-[360px] border rounded overflow-hidden" style={{ borderColor: theme.border }}>
-                <img src={passage.heroImage} alt={passage.title} className="w-full h-auto block" />
+                <img src={resolveAssetUrl(passage.heroImage)} alt={passage.title} className="w-full h-auto block" />
               </div>
             )}
 

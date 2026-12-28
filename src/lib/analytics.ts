@@ -1,5 +1,4 @@
 import {
-  ArticleReadingLog,
   DateRangeKey,
   DistractionLog,
   FocusSession,
@@ -14,7 +13,6 @@ import {
   StudySession,
   StudySkill,
   TaskItem,
-  VocabCardItem,
   WeeklyReview,
 } from '../types/ielts';
 
@@ -602,8 +600,6 @@ export interface ActivityFeedItem {
     | 'reading-mock'
     | 'reading-passage'
     | 'listening-mock'
-    | 'article-read'
-    | 'vocab'
     | 'focus'
     | 'task'
     | 'habit'
@@ -629,8 +625,6 @@ export function buildUnifiedActivityFeed(params: {
   distractions: DistractionLog[];
   goals: GoalItem[];
   weeklyReviews: WeeklyReview[];
-  articleLogs?: ArticleReadingLog[];
-  vocabCards?: VocabCardItem[];
 }): ActivityFeedItem[] {
   const items: ActivityFeedItem[] = [];
 
@@ -776,32 +770,6 @@ export function buildUnifiedActivityFeed(params: {
     });
   }
 
-  for (const al of params.articleLogs ?? []) {
-    items.push({
-      id: `artlog-${al.id}`,
-      type: 'article-read',
-      title: `Article Read: ${al.articleTitle}`,
-      subtitle: `${al.category} · Progress ${al.progressAfter}%${al.completed ? ' · Completed' : ''}`,
-      date: al.date,
-      badgeText: `${al.minutes}m`,
-      section: 'articles',
-    });
-  }
-
-  for (const vc of params.vocabCards ?? []) {
-    if (!vc.id.startsWith('voc_')) {
-      items.push({
-        id: `vocab-${vc.id}`,
-        type: 'vocab',
-        title: `Vocabulary Saved: ${vc.word}`,
-        subtitle: `${vc.uzbekMeaning}${vc.articleTitle ? ` · ${vc.articleTitle}` : ''}`,
-        date: vc.dateAdded,
-        badgeText: vc.mastery,
-        section: 'articles',
-      });
-    }
-  }
-
   return items.sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -814,8 +782,7 @@ export function buildRecentTimeline(
   goals: GoalItem[],
   readingMockAttempts: ReadingMockAttempt[] = [],
   listeningMockAttempts: ListeningMockAttempt[] = [],
-  readingAttempts: ReadingAttempt[] = [],
-  articleLogs: ArticleReadingLog[] = []
+  readingAttempts: ReadingAttempt[] = []
 ): ActivityFeedItem[] {
   return buildUnifiedActivityFeed({
     studySessions,
@@ -829,7 +796,6 @@ export function buildRecentTimeline(
     distractions,
     goals,
     weeklyReviews: [],
-    articleLogs,
   }).slice(0, 12);
 }
 

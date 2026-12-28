@@ -593,10 +593,12 @@ export function ReadingLibraryView({ store }: ReadingLibraryViewProps) {
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="px-2 py-0.5 text-[11px] font-semibold rounded bg-violet-500/10 text-violet-600 dark:text-violet-300 border border-violet-500/20">
-                        {passage.difficulty}
-                      </span>
-                      <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded bg-violet-500/10 text-violet-600 dark:text-violet-300 border border-violet-500/20">
+                          {passage.difficulty}
+                        </span>
+                      </div>
+                      <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 shrink-0">
                         Q{passage.questionRangeLabel} · {passage.questionIds.length} Qs
                       </span>
                     </div>

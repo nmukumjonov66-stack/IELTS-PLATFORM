@@ -4,9 +4,10 @@ export type TaskSkill = IeltsSkill | 'General';
 
 export type NavSection =
   | 'overview'
-  | 'articles'
   | 'reading'
   | 'listening'
+  | 'mistakes'
+  | 'vocabulary'
   | 'study'
   | 'tasks'
   | 'habits'
@@ -217,109 +218,6 @@ export interface ListeningMockAttempt {
   updatedAt?: unknown;
 }
 
-export type HighlightColor = 'amber' | 'violet' | 'emerald' | 'blue';
-export type ArticleLevel = 'B1' | 'B2' | 'B2–C1' | 'C1' | 'C2' | 'IELTS';
-export type ArticleSourceType = 'pdf' | 'docx' | 'txt' | 'manual';
-export type VocabMastery = 'new' | 'learning' | 'mastered';
-
-export interface ArticleHighlight {
-  id: string;
-  paragraphIndex: number;
-  text: string;
-  color: HighlightColor;
-  note: string;
-  createdDate: string;
-}
-
-export interface ArticleBookmark {
-  id: string;
-  paragraphIndex: number;
-  excerpt: string;
-  label: string;
-  createdDate: string;
-}
-
-export interface ArticleCollocation {
-  phrase: string;
-  meaning: string;
-}
-
-export interface ArticlePrompt {
-  type: 'speaking' | 'writing';
-  label: string;
-  question: string;
-}
-
-export interface ArticleComprehension {
-  summary: string;
-  mainIdeas: string[];
-  notes: string;
-  promptResponses: Record<string, string>;
-  understanding: number; // 0 (unrated) .. 5
-}
-
-export interface ArticleItem {
-  id: string;
-  userId: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  level: ArticleLevel;
-  sourceType: ArticleSourceType;
-  pdfUrl: string;
-  paragraphs: string[];
-  collocations: ArticleCollocation[];
-  prompts: ArticlePrompt[];
-  highlights: ArticleHighlight[];
-  bookmarks: ArticleBookmark[];
-  comprehension: ArticleComprehension;
-  wordCount: number;
-  estimatedMins: number;
-  readingProgress: number; // 0..100
-  timeSpentMins: number;
-  favorite: boolean;
-  completed: boolean;
-  isBuiltIn: boolean;
-  addedDate: string; // YYYY-MM-DD
-  lastReadDate: string; // '' or YYYY-MM-DD
-  completedDate: string; // '' or YYYY-MM-DD
-  createdAt?: unknown;
-  updatedAt?: unknown;
-}
-
-export interface VocabCardItem {
-  id: string;
-  userId: string;
-  articleId: string;
-  articleTitle: string;
-  word: string;
-  partOfSpeech: string;
-  phonetic: string;
-  uzbekMeaning: string;
-  englishDefinition: string;
-  synonyms: string[];
-  exampleSentence: string;
-  mastery: VocabMastery;
-  reviewCount: number;
-  dateAdded: string; // YYYY-MM-DD
-  createdAt?: unknown;
-  updatedAt?: unknown;
-}
-
-export interface ArticleReadingLog {
-  id: string;
-  userId: string;
-  articleId: string;
-  articleTitle: string;
-  category: string;
-  minutes: number;
-  progressAfter: number;
-  completed: boolean;
-  date: string; // YYYY-MM-DD
-  createdAt?: unknown;
-  updatedAt?: unknown;
-}
-
 export interface ToastItem {
   id: string;
   type: 'success' | 'error' | 'info';
@@ -342,7 +240,4 @@ export interface BackupPayload {
   readingAttempts?: Omit<ReadingAttempt, 'createdAt' | 'updatedAt'>[];
   readingMockAttempts?: Omit<ReadingMockAttempt, 'createdAt' | 'updatedAt'>[];
   listeningMockAttempts?: Omit<ListeningMockAttempt, 'createdAt' | 'updatedAt'>[];
-  articles?: Omit<ArticleItem, 'createdAt' | 'updatedAt'>[];
-  vocabCards?: Omit<VocabCardItem, 'createdAt' | 'updatedAt'>[];
-  articleLogs?: Omit<ArticleReadingLog, 'createdAt' | 'updatedAt'>[];
 }

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading &ndash; Deserts and Desert Life</title>
+<style>
+:root{
+  --fs:16px; --scale:1;
+  --ink:#000; --muted:#535353; --faint:#8a8a8a; --bg:#fff; --bg-2:#f5f5f5; --field:#fff;
+  --line:#e2e2e2; --line-2:#cfcfcf; --field-line:#535353;
+  --banner-bg:#F1F2EC; --banner-line:#D5D5D5; --sel:#BBD8F0; --focus:#418EC8; --ok:#358E14;
+  --todo:#D7D7D7; --deliver-bg:#EFEFEF; --arrow-off:#DDDDDD; --brand:#E4002B; --red:#E31937;
+  --good:#1e7d32; --good-bg:#e3f4e6; --bad:#c62828; --bad-bg:#fdeaea;
+}
+html[data-theme="dark"]{
+  --ink:#f2f2f2; --muted:#b9bec6; --faint:#8a9099; --bg:#000; --bg-2:#16181b; --field:#0d0e10;
+  --line:#2d3036; --line-2:#3a3d44; --field-line:#8a9099;
+  --banner-bg:#1b1d21; --banner-line:#3a3d44; --sel:#1f4a6e; --focus:#6aa8ff; --ok:#3fc27a;
+  --todo:#3a3d44; --deliver-bg:#22252a; --arrow-off:#3a3d44;
+  --good:#7ee08f; --good-bg:#12301a; --bad:#ff8a8a; --bad-bg:#3a1414;
+}
+html[data-theme="yellow"]{
+  --ink:#FFE500; --muted:#e8d000; --faint:#bfae00; --bg:#000; --bg-2:#111; --field:#000;
+  --line:#5c5300; --line-2:#7a6e00; --field-line:#FFE500;
+  --banner-bg:#000; --banner-line:#FFE500; --sel:#4d4500; --focus:#FFE500; --ok:#FFE500;
+  --todo:#444; --deliver-bg:#111; --arrow-off:#333;
+  --good:#FFE500; --good-bg:#2a2600; --bad:#ff8a8a; --bad-bg:#3a1414;
+}
+*{box-sizing:border-box;}
+html,body{margin:0; height:100%;}
+body{font-family:Arial, sans-serif; font-size:calc(var(--fs) * var(--scale)); line-height:1.5; color:var(--ink); background:var(--bg); overflow:hidden;}
+button{font-family:inherit;}
+.hidden{display:none !important;}
+
+/* ---------- header ---------- */
+.appbar{height:56px; display:flex; align-items:center; gap:18px; padding:0 16px; background:var(--bg); flex:0 0 auto;}
+.wordmark{font-weight:700; font-size:22px; color:var(--brand); letter-spacing:-.3px; white-space:nowrap;}
+.hstatus{line-height:1.25; min-width:0;}
+.hname{font-size:16px; font-weight:700; white-space:nowrap;}
+.hsub{font-size:13px; display:flex; align-items:center; gap:6px; white-space:nowrap; margin-top:2px;}
+.hsub svg{width:13px; height:13px;}
+.hsub .hdot{color:var(--faint);}
+.hsub .warn{color:var(--brand); font-weight:700;}
+.bar-right{margin-left:auto; display:flex; align-items:center; gap:4px;}
+.iconbtn{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border:0; background:transparent; color:var(--ink); cursor:pointer; text-decoration:none;}
+.iconbtn svg{width:21px; height:21px;}
+.iconbtn:hover{opacity:.7;}
+
+/* ---------- screens ---------- */
+.screen{height:100vh; display:flex; flex-direction:column;}
+.intro-body{flex:1 1 auto; overflow-y:auto; border-top:1px solid var(--line);}
+.intro{width:min(820px,92vw); margin:0 auto; padding:34px 0 60px; font-size:calc(16px * var(--scale));}
+.intro h1{font-size:calc(26px * var(--scale)); margin:0 0 6px;}
+.intro .itime{margin:0 0 26px; font-size:calc(17px * var(--scale));}
+.intro h3{font-size:calc(16px * var(--scale)); letter-spacing:.3px; margin:22px 0 8px; padding-top:18px; border-top:1px solid var(--line);}
+.intro ul{margin:0; padding-left:22px;} .intro li{margin:6px 0;}
+.intro .ifoot{margin-top:34px; padding-top:22px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+.intro .ifoot span{color:var(--muted); font-size:14px;}
+.intro .tg{color:var(--muted); font-size:14px;} .intro .tg a{color:var(--focus);}
+.blkbtn{display:inline-flex; align-items:center; gap:10px; background:#000; color:#fff; border:0; border-radius:3px; padding:10px 26px; font-size:15px; font-weight:700; cursor:pointer;}
+.blkbtn svg{width:16px; height:16px;}
+html[data-theme="dark"] .blkbtn, html[data-theme="yellow"] .blkbtn{background:var(--ink); color:var(--bg);}
+
+/* ---------- test layout ---------- */
+.banner{margin:16px; padding:12px 16px; background:var(--banner-bg); border:1px solid var(--banner-line); border-radius:4px; flex:0 0 auto;}
+.banner b{display:block; font-size:calc(16px * var(--scale)); margin:0 0 4px;}
+.banner span{font-size:calc(16px * var(--scale));}
+.body-area{flex:1 1 auto; min-height:0; display:flex; position:relative;}
+.pane{flex:1 1 auto; overflow-y:auto; padding:4px 24px 110px; min-width:0;}
+.part{display:none; max-width:1100px;} .part.show{display:block;}
+.q-head{font-size:calc(16px * var(--scale)); font-weight:700; margin:22px 0 4px;}
+.q-head:first-child{margin-top:4px;}
+.q-instr p{margin:0 0 4px;}
+.q-title{font-size:calc(17.6px * var(--scale)); font-weight:700; margin:14px 0 12px;}
+.q-num{font-weight:700; display:inline-block; min-width:26px; text-align:center; line-height:18px; border:1.6px solid transparent; border-radius:3px; padding:2px 4px; margin-right:6px;}
+.q-num.cur{border-color:var(--focus);}
+.answer-input{width:172px; height:24px; border:1px solid var(--field-line); border-radius:3px; padding:0 8px; font:inherit; font-size:calc(16px * var(--scale)); background:var(--field); color:var(--ink); margin:1px 4px; vertical-align:baseline;}
+.answer-input::placeholder{color:var(--ink); font-weight:700; opacity:1;}
+.answer-input:placeholder-shown{text-align:center;}
+.answer-input:focus{outline:0; border-color:var(--focus); box-shadow:0 0 0 1px var(--focus);}
+.answer-input.short{width:132px;}
+/* form + notes */
+.form-table{border-collapse:collapse; margin:6px 0 10px;}
+.form-table td{padding:6px 28px 6px 0; vertical-align:baseline;}
+.notes-box{margin:6px 0 10px;}
+.notes-box ul{list-style:none; padding:0; margin:4px 0 12px;}
+.notes-box li{margin:10px 0; padding-left:20px; position:relative;}
+.notes-box li::before{content:"–"; position:absolute; left:0;}
+.notes-box h4{font-size:calc(16px * var(--scale)); margin:16px 0 4px;}
+/* option boxes */
+.legend-box{display:inline-block; border:1px solid var(--banner-line); border-radius:3px; padding:10px 18px; margin:8px 0 12px;}
+.legend-box h4{margin:0 0 6px; font-size:calc(16px * var(--scale)); text-align:center;}
+.legend-box div{margin:4px 0;} .legend-box b{display:inline-block; width:22px;}
+/* single choice */
+.single-choice{margin:18px 0;}
+.single-choice .stem{display:flex; align-items:flex-start;}
+.opt{margin:0 0 1px; padding-left:38px;}
+.opt label{display:flex; align-items:center; gap:10px; padding:9px 8px 9px 10px; border-radius:3px; cursor:pointer;}
+.opt label:has(input:checked){background:var(--sel);}
+.opt input{margin:0; width:14px; height:14px; accent-color:#333; flex:0 0 auto;}
+html[data-theme="dark"] .opt input, html[data-theme="yellow"] .opt input{accent-color:var(--focus);}
+.opt .lt{font-weight:700; margin-right:8px;}
+/* grids (matching / map) */
+.map-radio-table{border-collapse:collapse; margin:8px 0 14px;}
+.map-radio-table th, .map-radio-table td{border:1px solid var(--line-2); padding:7px 10px; text-align:center;}
+.map-radio-table th{background:var(--banner-bg); font-weight:700;}
+.map-radio-table td.lbl{text-align:left; min-width:200px;}
+.map-radio-table td.cell{cursor:pointer; width:40px;}
+.map-radio-table td.cell:has(input:checked){background:var(--sel);}
+.map-radio-table input{accent-color:#333; width:15px; height:15px; cursor:pointer; margin:0;}
+.example{margin:6px 0 2px;} .example b{margin-left:28px;}
+.map-layout{display:flex; gap:28px; align-items:flex-start; flex-wrap:nowrap;}
+.map-col{position:sticky; top:0; flex:0 1 540px; min-width:0;}
+.map-grid{flex:0 0 auto;}
+.map-col img{max-width:100%; max-height:calc(100vh - 240px); display:block; border:1px solid var(--line);}
+body.script-open .map-layout{display:block;} body.script-open .map-col{position:static;}
+@media (max-width:900px){ .map-layout{display:block;} .map-col{position:static;} }
+/* pick two */
+.checkbox-group{margin:14px 0 18px;}
+.checkbox-group .stem{display:flex; align-items:flex-start; margin-bottom:4px;}
+/* table */
+.act-table{border-collapse:collapse; margin:8px 0 14px; width:100%; max-width:1050px;}
+.act-table th, .act-table td{border:1px solid var(--line-2); padding:8px 10px; vertical-align:top; text-align:left;}
+.act-table th{background:var(--banner-bg);}
+.act-table .answer-input{width:132px;}
+
+/* ---------- marking after submit ---------- */
+.answer-input.ok{border-color:var(--good); background:var(--good-bg); color:var(--good);}
+.answer-input.no{border-color:var(--bad); background:var(--bad-bg); color:var(--bad);}
+.key{display:inline-block; font-size:13px; font-weight:700; border-radius:3px; padding:1px 7px; margin-left:6px; vertical-align:middle;}
+.key.ok{background:var(--good-bg); color:var(--good);}
+.key.no{background:var(--bad-bg); color:var(--bad);}
+.opt label.right{outline:2px solid var(--good);} .opt label.wrong{background:var(--bad-bg) !important;}
+td.cell.right{outline:2px solid var(--good); outline-offset:-3px;} td.cell.wrong{background:var(--bad-bg) !important;}
+.locked input{pointer-events:none;}
+.resultbar{margin:0 16px 8px; padding:10px 16px; border:1px solid var(--banner-line); border-radius:4px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; flex:0 0 auto;}
+.resultbar .sc{font-size:18px; font-weight:700;}
+.resultbar .bd{font-size:18px; font-weight:700; color:var(--focus);}
+.resultbar .rb{margin-left:auto; display:flex; gap:8px; align-items:center;}
+.ghost{background:transparent; color:var(--ink); border:1px solid var(--field-line); border-radius:3px; padding:7px 14px; cursor:pointer; font-size:14px;}
+.review-audio{display:flex; align-items:center; gap:10px; flex:1 1 360px; min-width:260px;}
+.review-audio button{width:34px; height:34px; border-radius:50%; border:0; background:var(--ink); color:var(--bg); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;}
+.review-audio button svg{width:14px; height:14px;}
+.review-audio input{flex:1 1 auto; accent-color:var(--ink);}
+.review-audio span{font-size:13px; color:var(--muted); min-width:92px; text-align:right;}
+
+/* ---------- footer nav ---------- */
+.navrow{height:53px; display:flex; align-items:stretch; box-shadow:0 -1px 0 var(--line); background:var(--bg); flex:0 0 auto; position:relative; z-index:20;}
+.navscroll{flex:1 1 auto; display:flex; min-width:0;}
+.navgroup{flex:1 1 0; min-width:0; padding:0 14px; display:flex; align-items:center; overflow:hidden;}
+.navgroup.cur{min-width:max-content;}
+.navgroup.dim{justify-content:center; cursor:pointer;}
+.navgroup.dim:hover{background:var(--bg-2);}
+.navgroup .gl{font-size:16px; font-weight:600; margin-right:14px; white-space:nowrap;}
+.partchip{color:var(--muted); font-size:16px; white-space:nowrap;}
+body.script-open .navgroup.dim .partchip{display:none;}
+body.script-open .navgroup{padding:0 8px;}
+body.script-open .navgroup .gl{margin-right:8px;}
+.qbtns{display:flex; align-items:center; gap:1px;}
+.qbtn{position:relative; min-width:24px; height:27px; padding:2px 4px; font-size:16px; line-height:1; border:1.6px solid transparent; border-radius:3px; background:transparent; color:var(--ink); cursor:pointer;}
+.qbtn::before{content:""; position:absolute; left:2px; right:2px; top:-13px; height:3px; background:var(--todo);}
+.qbtn.answered::before{background:var(--ok);}
+.qbtn.current{border-color:var(--focus); font-weight:700;}
+.qbtn.r-ok::before{background:var(--good);} .qbtn.r-no::before{background:var(--bad);}
+.deliver{width:77px; border:0; background:var(--deliver-bg); color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center;}
+.deliver svg{width:22px; height:22px;}
+.arrows{position:absolute; right:31px; bottom:35px; display:flex; gap:3px; z-index:15;}
+.arrow{width:56px; height:56px; border-radius:3px; border:0; background:var(--ink); color:var(--bg); font-size:30px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+.arrow.off{background:var(--arrow-off); color:#fff; cursor:default;}
+
+/* ---------- overlays ---------- */
+#playOverlay{position:fixed; inset:0; z-index:450; background:rgba(0,0,0,.7); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding:20px;}
+#playOverlay svg.hp{width:92px; height:92px; margin-bottom:14px;}
+#playOverlay p{margin:0 0 14px; font-size:16px; font-weight:700; max-width:980px;}
+#playOverlay button{display:inline-flex; align-items:center; gap:9px; background:#000; color:#fff; border:0; border-radius:3px; padding:10px 20px; font-size:14px; cursor:pointer; margin-top:4px;}
+#playOverlay button svg{width:22px; height:22px;}
+#playOverlay .err{color:#ffb4b4; font-weight:400; font-size:14px;}
+#optPage{position:fixed; inset:0; z-index:500; background:var(--bg); color:var(--ink); overflow-y:auto;}
+.op-top{height:60px; display:flex; align-items:center; justify-content:center; position:relative;}
+.op-top h2{margin:0; font-size:22px; font-weight:400;}
+.op-x{position:absolute; right:14px; top:8px; width:44px; height:44px; border:0; background:transparent; color:var(--ink); cursor:pointer;}
+.op-x svg{width:20px; height:20px;}
+.op-back{position:absolute; left:10px; top:12px; display:flex; align-items:center; gap:4px; border:0; background:transparent; color:var(--ink); font-size:18px; cursor:pointer; padding:6px 8px;}
+.op-back svg{width:16px; height:16px;}
+.op-card{width:min(560px,92vw); margin:6px auto 12px; border:1px solid var(--banner-line); border-radius:3px; overflow:hidden;}
+.op-row{display:flex; align-items:center; gap:22px; width:100%; min-height:61px; padding:0 28px; border:0; border-top:1px solid var(--banner-line); background:var(--bg); color:var(--ink); font-size:15px; cursor:pointer; text-align:left;}
+.op-row:first-child{border-top:0;}
+.op-row:hover{background:var(--bg-2);}
+.op-row > svg{width:18px; height:18px; color:#9a9a9a; flex:0 0 auto;}
+.op-row .chev{margin-left:auto; width:16px; height:16px; color:var(--ink);}
+.op-row .tick{width:16px; flex:0 0 auto; font-weight:700;}
+.op-row.op-red{background:var(--red); color:#fff; border:0;}
+.op-row.op-red > svg, .op-row.op-red .chev{color:#fff;}
+.op-row .sw{margin-left:auto; width:32px; height:22px; border:1px solid #999; border-radius:2px; flex:0 0 auto;}
+.sw-light{background:repeating-linear-gradient(#fff 0 4px,#333 4px 6px);}
+.sw-dark{background:repeating-linear-gradient(#000 0 4px,#fff 4px 6px);}
+.sw-yellow{background:repeating-linear-gradient(#000 0 4px,#FFE500 4px 6px);}
+.op-vol{display:flex; align-items:center; gap:14px; padding:20px 28px;}
+.op-vol svg{width:18px; height:18px;}
+.op-vol input{flex:1 1 auto; accent-color:var(--ink);}
+.op-submit{border-bottom:1px solid var(--line); padding:26px 0 34px;}
+.op-submit .in{width:min(760px,92vw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+.op-submit p{margin:0; font-size:16px;}
+.op-submit .sub2{color:var(--muted); font-size:14px; margin-top:4px;}
+.toast{position:fixed; left:50%; top:70px; transform:translateX(-50%); z-index:600; background:#222; color:#fff; padding:10px 18px; border-radius:4px; font-size:14px; max-width:90vw;}
+
+/* ---------- highlight + notes (Inspera) ---------- */
+mark.user-hl{background:#7D4A5A; color:#fff; border-radius:0; padding:0; cursor:pointer;}
+mark.user-hl.user-note{background:#1E46BE; color:#fff;}
+html[data-theme="yellow"] mark.user-hl{background:#FFE500; color:#000;}
+.ctxmenu{position:fixed; display:flex; padding:0; background:#fff; border:1px solid #737373; border-radius:4px; box-shadow:0 2px 10px rgba(0,0,0,.25); z-index:300;}
+.ctxmenu::before, .ctxmenu::after{content:""; position:absolute; left:var(--ax,50%); width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; margin-left:-7px;}
+.ctxmenu::before{top:-7px; border-bottom:7px solid #737373;}
+.ctxmenu::after{top:-6px; border-bottom:7px solid #fff;}
+.ctxmenu.up::before{top:auto; bottom:-7px; border-bottom:0; border-top:7px solid #737373;}
+.ctxmenu.up::after{top:auto; bottom:-6px; border-bottom:0; border-top:7px solid #fff;}
+.ctxmenu button{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:45px; padding:10px 10px 7px; border:0; background:transparent; color:#737373; font:12px Arial, sans-serif; cursor:pointer; white-space:nowrap;}
+.ctxmenu button svg{width:16px; height:16px;}
+.ctxmenu button:hover{color:#000;}
+#notesPanel{position:fixed; top:0; right:0; bottom:0; width:300px; background:#E8E8E8; color:#000; z-index:70; display:none; flex-direction:column;}
+body.notes-open #notesPanel{display:flex;}
+body.notes-open #scTest{margin-right:300px;}
+.np-head{height:56px; flex:0 0 auto; display:flex; align-items:center; padding:0 6px 0 16px; font-size:16px;}
+.np-head button{margin-left:auto; border:0; background:transparent; font-size:24px; font-weight:700; cursor:pointer; width:44px; height:44px; color:#000;}
+.np-list{flex:1 1 auto; overflow-y:auto; padding:3px 0 12px 3px;}
+.np-empty{height:100%; display:flex; flex-direction:column; justify-content:center; text-align:center; padding:0 30px; font-size:16px;}
+.np-empty b{font-size:22px; font-weight:400; margin-bottom:14px; line-height:1.15;}
+.ncard{background:#fff; color:#000; border-radius:3px; padding:20px 15px; margin:0 3px 3px 0; cursor:pointer; font-size:16px;}
+.ncard.on{background:#1E46BE; color:#fff;}
+.ncard .nc-h{margin-bottom:10px;} .ncard .nc-h i{margin-left:6px;}
+.ncard textarea{width:100%; min-height:45px; font:16px Arial, sans-serif; border:1.6px solid #4B90C5; border-radius:3px; padding:3px 6px; resize:vertical; color:#000; background:#fff;}
+.ncard textarea:focus{outline:0;}
+.ncard .nc-del{display:block; margin:10px 0 0 auto; border:0; background:transparent; color:inherit; font-size:16px; cursor:pointer; padding:0;}
+
+/* ---------- audio script panel ---------- */
+#scriptPanel{position:fixed; top:0; right:0; bottom:0; width:min(44vw,640px); background:var(--bg); border-left:1px solid var(--line-2); z-index:80; display:none; flex-direction:column;}
+body.script-open #scriptPanel{display:flex;}
+body.script-open #scTest{margin-right:min(44vw,640px);}
+.sp-head{height:56px; display:flex; align-items:center; padding:0 6px 0 18px; border-bottom:1px solid var(--line); flex:0 0 auto;}
+.sp-head b{font-size:17px;}
+.sp-head button{margin-left:auto; border:0; background:transparent; color:var(--ink); font-size:24px; font-weight:700; cursor:pointer; width:44px; height:44px;}
+.sp-tabs{display:flex; gap:4px; padding:10px 14px 0; border-bottom:1px solid var(--line); flex:0 0 auto;}
+.sp-tabs button{border:1px solid var(--line-2); border-bottom:0; background:var(--bg-2); color:var(--ink); padding:7px 14px; border-radius:3px 3px 0 0; cursor:pointer; font-size:14px;}
+.sp-tabs button.on{background:var(--bg); font-weight:700; position:relative; top:1px;}
+.sp-body{flex:1 1 auto; overflow-y:auto; padding:14px 20px 40px; font-size:calc(15px * var(--scale)); line-height:1.6;}
+.sp-body p{margin:0 0 9px;}
+.sp-body .spk{font-weight:700; margin-right:4px;}
+.sp-body .nar{font-style:italic; color:var(--muted);}
+.ans{background:#fff3b0; color:#000; border-radius:2px; padding:0 2px;}
+html[data-theme="dark"] .ans, html[data-theme="yellow"] .ans{background:#5a4d00; color:#fff;}
+.qb{display:inline-block; background:#000; color:#fff; font-size:11px; font-weight:700; border-radius:3px; padding:0 5px; margin-right:4px; vertical-align:1px;}
+
+/* ================= READING (split screen) ================= */
+.split{flex:1 1 auto; min-height:0; display:flex; position:relative;}
+#pPane{flex:0 0 50%; padding:4px 16px 110px 16px;}
+#qPane{flex:1 1 0; padding:4px 16px 110px 16px;}
+.resizer{flex:0 0 16px; position:relative; cursor:ew-resize; z-index:5;}
+.resizer::before{content:""; position:absolute; top:0; bottom:0; left:7px; width:2px; background:rgba(0,0,0,.5);}
+html[data-theme="dark"] .resizer::before{background:rgba(255,255,255,.45);} html[data-theme="yellow"] .resizer::before{background:#FFE500;}
+.resizer .grip{position:absolute; top:50%; left:-8px; width:32px; height:32px; margin-top:-16px; border:1.6px solid #535353; background:#F9F9F9; color:#535353; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700;}
+html[data-theme="dark"] .resizer .grip, html[data-theme="yellow"] .resizer .grip{background:var(--bg); color:var(--ink); border-color:var(--ink);}
+body.dragging{cursor:ew-resize; user-select:none;}
+.pset, .qset{display:none;} .pset.show, .qset.show{display:block;}
+.passage-title{font-size:calc(17.6px * var(--scale)); font-weight:700; margin:0 0 14px; line-height:1.2;}
+.passage-subtitle{font-style:italic; margin:-6px 0 16px;}
+.passage-text p{margin:0 0 16px; line-height:1.5;}
+.para-label{font-weight:700; margin-right:10px;}
+/* answer evidence: hidden during the test, shown after submitting */
+.t-qmark, .t-note{display:none;}
+body.reviewed .t-hl{background:#fff3b0; color:#000; border-radius:2px;}
+body.reviewed .t-hl.active{background:#ffd54f; box-shadow:0 0 0 2px #f0b400;}
+body.reviewed .t-qmark{display:inline-block; background:#000; color:#fff; font-size:11px; font-weight:700; border-radius:3px; padding:0 5px; margin-right:4px; vertical-align:1px;}
+body.reviewed .t-note{display:inline; font-size:13px; font-style:italic; color:#0b6b3a; margin-left:4px;}
+body.reviewed.no-evidence .t-hl{background:none; box-shadow:none; color:inherit;}
+body.reviewed.no-evidence .t-qmark, body.reviewed.no-evidence .t-note{display:none;}
+/* question groups from the original file */
+.q-group{margin:0 0 8px;}
+.q-group-header{font-size:calc(16px * var(--scale)); font-weight:700; margin:22px 0 4px;}
+.q-group:first-child .q-group-header{margin-top:4px;}
+.q-instruction p{margin:0 0 4px;}
+.q-item{display:flex; align-items:flex-start; gap:6px; margin:16px 0;}
+.q-item .q-num{flex:0 0 auto;}
+.q-body{flex:1 1 auto;}
+.q-body p{margin:0 0 6px;}
+.tf-question{margin:16px 0;}
+.tf-question-line{display:flex; align-items:flex-start; gap:6px; margin-bottom:2px;}
+.tf-question-number{font-weight:700; display:inline-block; min-width:26px; text-align:center; line-height:18px; border:1.6px solid transparent; border-radius:3px; padding:2px 4px; flex:0 0 auto;}
+.tf-question-number.cur{border-color:var(--focus);}
+.tf-options{padding-left:38px;}
+.tf-option{display:flex; align-items:center; gap:10px; padding:9px 8px 9px 10px; border-radius:3px; cursor:pointer; margin:0 0 1px;}
+.tf-option:has(input:checked){background:var(--sel);}
+.tf-option input, .multi-choice-option input{margin:0; width:14px; height:14px; accent-color:#333; flex:0 0 auto;}
+html[data-theme="dark"] .tf-option input, html[data-theme="yellow"] .tf-option input, html[data-theme="dark"] .multi-choice-option input, html[data-theme="yellow"] .multi-choice-option input{accent-color:var(--focus);}
+.mcq-item{display:block;}
+.mcq-item > p strong:first-child{display:inline-block; min-width:26px; text-align:center; line-height:18px; border:1.6px solid transparent; border-radius:3px; padding:2px 4px;}
+.mcq-item > p strong.cur{border-color:var(--focus);}
+.multi-choice-option{padding-left:38px; margin:0 0 1px;}
+.multi-choice-option label{display:flex; align-items:center; gap:10px; padding:9px 8px 9px 10px; border-radius:3px; cursor:pointer;}
+.multi-choice-option label:has(input:checked){background:var(--sel);}
+.match-list-table{border-collapse:collapse; margin:10px 0 14px; border:1px solid var(--banner-line);}
+.match-list-table th{text-align:center; padding:8px 14px; font-weight:700; background:var(--banner-bg); border-bottom:1px solid var(--banner-line);}
+.match-list-table td{padding:4px 14px; vertical-align:top;}
+.match-list-table td:first-child{font-weight:700; width:42px;}
+.matching-table{border-collapse:collapse; margin:8px 0 14px;}
+.matching-table th, .matching-table td{border:1px solid var(--line-2); padding:6px 8px; text-align:center;}
+.matching-table th{background:var(--banner-bg); font-weight:700; min-width:30px;}
+.matching-table td.statement, .matching-table th.statement{text-align:left; min-width:150px;}
+.matching-table td:not(.statement){cursor:pointer; padding:0;}
+.matching-table td:not(.statement) label{padding:8px 6px; display:block;}
+.matching-table td:has(input:checked){background:var(--sel);}
+.matching-table input{accent-color:#333; width:15px; height:15px; margin:0; cursor:pointer;}
+.matching-table td.statement strong:first-child{display:inline-block; min-width:26px; text-align:center; border:1.6px solid transparent; border-radius:3px; padding:2px 4px;}
+.matching-table td.statement strong.cur{border-color:var(--focus);}
+.summary-box{margin:8px 0 14px; line-height:2.1;}
+.summary-box p{margin:0 0 6px;}
+.summary-title{font-size:calc(17.6px * var(--scale)); font-weight:700; margin:12px 0 8px; line-height:1.3;}
+.notes-block p{margin:12px 0;}
+.answer-input{max-width:100%;}
+/* marking */
+.tf-option.right, .multi-choice-option label.right{outline:2px solid var(--good);}
+.tf-option.wrong, .multi-choice-option label.wrong{background:var(--bad-bg) !important;}
+.matching-table td.right{outline:2px solid var(--good); outline-offset:-3px;}
+.matching-table td.wrong{background:var(--bad-bg) !important;}
+body.notes-open #scTest{margin-right:300px;}
+.navgroup.cur{flex:0 0 auto; overflow:visible;}
+.qcur{border-color:var(--focus) !important;}
+.q-num{border:1.6px solid transparent;}
+</style>
+</head>
+<body>
+
+<!-- ======================= INSTRUCTIONS ======================= -->
+<div id="scIntro" class="screen">
+  <div class="appbar" data-bar="I"></div>
+  <div class="intro-body"><div class="intro">
+    <h1>IELTS Academic Reading</h1>
+    <p class="itime">Time: 20 minutes</p>
+    <h3>INSTRUCTIONS TO CANDIDATES</h3>
+    <ul><li>Answer <b>all</b> the questions.</li><li>You can change your answers at any time during the test.</li></ul>
+    <h3>INFORMATION FOR CANDIDATES</h3>
+    <ul>
+      <li>There are 13 questions in this test.</li>
+      <li>Each question carries one mark.</li>
+      <li>There is one part to the test.</li>
+      <li>The test clock will show you when there are 5 minutes remaining.</li>
+      <li>When the time is up, your answers are submitted automatically.</li>
+    </ul>
+    <div class="ifoot">
+      <span class="tg">Telegram: <a href="https://t.me/ieltswithkhmdv" target="_blank" rel="noopener">@ieltswithkhmdv</a></span>
+      <button class="blkbtn" onclick="startTest()">Start test</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ======================= TEST ======================= -->
+<div id="scTest" class="screen hidden">
+  <div class="appbar" data-bar="T"></div>
+  <div class="banner" id="banner"></div>
+  <div class="resultbar hidden" id="resultBar"></div>
+  <div class="split" id="split">
+    <div class="pane" id="pPane">
+      <div class="pset show" data-part="1">
+<p class="passage-title">Deserts and Desert Life</p>
+<div class="passage-text"><div>
+<p>Among the desert's most famous survivors are camels, sometimes called the &ldquo;ships of the desert.&rdquo; They possess a unique set of anatomical features that make them perfectly suited to sand and drought. Their broad feet are equipped with thick pads of skin stretched between the toes, which keep them from sinking into loose dunes. Their nostrils are designed to close almost completely, shielding their lungs from swirling storms of dust and sand. On their backs rise distinctive humps, storing fat that can later be metabolised into water and energy. Unlike human beings, camels rarely perspire, an absence of sweat helping conserve precious body fluid.</p>
+<p>Another master of desert adaptation is the fennec fox, whose oversized ears not only provide acute hearing but also dissipate heat. Many desert plants, like cacti, have evolved to store water in thick stems and reduce leaf surface area to minimize evaporation. Some species, such as the creosote bush, secrete chemicals into the soil to inhibit the growth of competing plants nearby &ndash; a phenomenon known as allelopathy.</p>
+<p>Human cultures have also adapted ingeniously to arid environments. Nomadic groups like the Bedouins have historically moved with seasonal water and grazing sources, using camels for transport, milk, and wool. Traditional architecture in desert regions often features thick mud-brick walls that insulate against extreme temperatures, and wind towers that capture and funnel cool breezes into living spaces. In modern times, technology has enabled large-scale settlement and agriculture in deserts through irrigation, desalination, and solar energy harnessing, though such projects raise questions about long-term sustainability.</p>
+<p>Despite their harsh conditions, deserts are ecologically rich and sensitive. They host specially adapted flora and fauna, many of which are endangered by climate change, overgrazing, and urban expansion. Conservation efforts now focus on protecting desert biodiversity while supporting the livelihoods of indigenous peoples. As climate patterns shift, understanding desert ecosystems and the survival strategies of their inhabitants becomes ever more critical for our planet's future.</p>
+</div></div>
+      </div>
+    </div>
+    <div class="resizer" id="resizer" title="Drag to resize"><span class="grip">&harr;</span></div>
+    <div class="pane" id="qPane">
+      <div class="qset show" data-part="1">
+<div class="q-group" id="group-q1">
+<p class="q-group-header">Questions 1&ndash;5</p>
+<div class="q-instruction"><p>Do the following statements agree with the information given in the Reading Passage?</p><p>In boxes 1&ndash;5 on your answer sheet, write</p><p><strong>TRUE</strong> if the statement agrees with the information<br><strong>FALSE</strong> if the statement contradicts the information<br><strong>NOT GIVEN</strong> if there is no information on this</p></div>
+<div class="tf-question" id="item-q1">
+<div class="tf-question-line"><span class="tf-question-number">1</span><span class="tf-question-text">Camels are sometimes referred to as the ships of the desert.</span></div>
+<div class="tf-options"><label class="tf-option"><input type="radio" name="q1" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q1" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q1" value="NOT GIVEN"> NOT GIVEN</label></div></div>
+<div class="tf-question" id="item-q2">
+<div class="tf-question-line"><span class="tf-question-number">2</span><span class="tf-question-text">Camels sink easily into loose dunes because their feet are narrow.</span></div>
+<div class="tf-options"><label class="tf-option"><input type="radio" name="q2" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q2" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q2" value="NOT GIVEN"> NOT GIVEN</label></div></div>
+<div class="tf-question" id="item-q3">
+<div class="tf-question-line"><span class="tf-question-number">3</span><span class="tf-question-text">Fennec foxes use their large ears to help release heat.</span></div>
+<div class="tf-options"><label class="tf-option"><input type="radio" name="q3" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q3" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q3" value="NOT GIVEN"> NOT GIVEN</label></div></div>
+<div class="tf-question" id="item-q4">
+<div class="tf-question-line"><span class="tf-question-number">4</span><span class="tf-question-text">Desalination is cheaper than irrigation in most desert regions.</span></div>
+<div class="tf-options"><label class="tf-option"><input type="radio" name="q4" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q4" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q4" value="NOT GIVEN"> NOT GIVEN</label></div></div>
+<div class="tf-question" id="item-q5">
+<div class="tf-question-line"><span class="tf-question-number">5</span><span class="tf-question-text">Desert biodiversity is threatened by climate change, overgrazing and urban expansion.</span></div>
+<div class="tf-options"><label class="tf-option"><input type="radio" name="q5" value="TRUE"> TRUE</label><label class="tf-option"><input type="radio" name="q5" value="FALSE"> FALSE</label><label class="tf-option"><input type="radio" name="q5" value="NOT GIVEN"> NOT GIVEN</label></div></div>
+</div>
+<div class="q-group" id="group-q6">
+<p class="q-group-header">Questions 6&ndash;9</p>
+<div class="q-instruction"><p>Complete the notes below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p></div>
+<p class="summary-title">Camel adaptations and human uses</p>
+<div class="notes-block">
+<p id="item-q6"><strong>6</strong>&nbsp;&nbsp; Wide feet contain tough <input type="text" id="q6" class="answer-input" placeholder="6" autocomplete="off" style="width:150px;"> between the toes.</p>
+<p id="item-q7"><strong>7</strong>&nbsp;&nbsp; Specially adapted <input type="text" id="q7" class="answer-input" placeholder="7" autocomplete="off" style="width:150px;"> can be tightly closed against dust.</p>
+<p id="item-q8"><strong>8</strong>&nbsp;&nbsp; <input type="text" id="q8" class="answer-input" placeholder="8" autocomplete="off" style="width:150px;"> on their backs store food in the form of fat.</p>
+<p id="item-q9"><strong>9</strong>&nbsp;&nbsp; Survival is aided by the absence of <input type="text" id="q9" class="answer-input" placeholder="9" autocomplete="off" style="width:150px;">.</p>
+</div>
+</div>
+<div class="q-group" id="group-q10">
+<p class="q-group-header">Questions 10&ndash;13</p>
+<div class="q-instruction"><p>Complete the summary below.</p><p>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.</p></div>
+<div class="notes-block">
+<p id="item-q10"><strong>10</strong>&nbsp;&nbsp; Besides camels, other desert species have evolved special traits. The <input type="text" id="q10" class="answer-input" placeholder="10" autocomplete="off" style="width:150px;"> fox uses its large ears for cooling.</p>
+<p id="item-q11"><strong>11</strong>&nbsp;&nbsp; Many plants store water in thick <input type="text" id="q11" class="answer-input" placeholder="11" autocomplete="off" style="width:150px;">.</p>
+<p id="item-q12"><strong>12</strong>&nbsp;&nbsp; Some plants release chemicals to prevent competition, a process called <input type="text" id="q12" class="answer-input" placeholder="12" autocomplete="off" style="width:150px;">.</p>
+<p id="item-q13"><strong>13</strong>&nbsp;&nbsp; Human adaptations include nomadic lifestyles, traditional architecture with <input type="text" id="q13" class="answer-input" placeholder="13" autocomplete="off" style="width:150px;"> walls, and modern technologies like irrigation and solar energy.</p>
+</div>
+</div>
+      </div>
+    </div>
+    <div class="arrows"><button class="arrow off" id="prevBtn" onclick="stepQ(-1)" title="Previous">&larr;</button><button class="arrow" id="nextBtn" onclick="stepQ(1)" title="Next">&rarr;</button></div>
+  </div>
+  <div class="navrow"><div class="navscroll" id="nav"></div><button class="deliver" title="Submit" onclick="openOptions(event,'submit')" id="deliverBtn"></button></div>
+</div>
+
+<div id="optPage" class="hidden"></div>
+<div id="notesPanel"><div class="np-head">Notes<button onclick="toggleNotes()" title="Close">&times;</button></div><div class="np-list" id="npList"></div></div>
+<div id="ctxMenu" class="ctxmenu hidden"></div>
+
+<script>
+const PARTS = [{"n": 1, "range": [1, 13], "text": "Read the text and answer questions 1–13."}];
+const TEST_SECONDS = 20*60;
+const KEY = {
+  "q1": "TRUE",
+  "q2": "FALSE",
+  "q3": "TRUE",
+  "q4": "NOT GIVEN",
+  "q5": "TRUE",
+  "q6": [
+    "pads"
+  ],
+  "q7": [
+    "nostrils"
+  ],
+  "q8": [
+    "humps"
+  ],
+  "q9": [
+    "sweat"
+  ],
+  "q10": [
+    "fennec"
+  ],
+  "q11": [
+    "stems"
+  ],
+  "q12": [
+    "allelopathy"
+  ],
+  "q13": [
+    "mud-brick",
+    "mud brick"
+  ]
+};
+const QA = 1, QB = 13, QN = 13;
+const TG_URL = "https://t.me/ieltswithkhmdv", TG_NAME = "@ieltswithkhmdv";
+
+const $ = id => document.getElementById(id);
+const qsa = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICONS = {
+  wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12.2a10 10 0 0 1 13 0"/><path d="M9 15.8a5 5 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1.4" fill="currentColor" stroke="none"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>',
+  tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1.1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.5z"/></svg>',
+  speaker:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>',
+  chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  chevL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>',
+  contrast:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+  zoom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 8v5M8 10.5h5"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  note:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.5" y="2" width="13" height="9.5" rx="1"/><path d="M4.5 11.5v3l3-3M4.5 5.5h7M4.5 8h5"/></svg>',
+  hl:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M9.5 2.5l4 4-6 6H4V9z"/><path d="M2 14.5h12"/></svg>',
+  del:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+};
+
+function toast(t, ms){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(), ms||2600); }
+
+let curPart = 1, curQ = QA, started = false, submitted = false, left = TEST_SECONDS, timer = null, textScale = 1;
+function toggleScript(){}
+
+/* ---------- header ---------- */
+function paintBars(){
+  qsa('[data-bar]').forEach(b=>{
+    const t = b.dataset.bar==='T';
+    b.innerHTML = `
+      <span class="wordmark">IELTS Mock Test</span>
+      <div class="hstatus"><div class="hname">Test taker</div>
+        <div class="hsub">${t ? '<span id="clockTxt">20 minutes left</span>' : 'Academic Reading'}</div></div>
+      <div class="bar-right">
+        <a class="iconbtn" href="${TG_URL}" target="_blank" rel="noopener" title="${esc(TG_NAME)} on Telegram">${ICONS.tg}</a>
+        <span class="iconbtn" title="Connected">${ICONS.wifi}</span>
+        <button class="iconbtn" title="Messages" onclick="toast('There are no messages at the moment.')">${ICONS.bell}</button>
+        ${t ? `<button class="iconbtn" title="Options" onclick="openOptions(event)">${ICONS.menu}</button>
+        <button class="iconbtn" title="Show notes" onclick="toggleNotes(event)">${ICONS.pencil}</button>` : ''}
+      </div>`;
+  });
+  $('deliverBtn').innerHTML = ICONS.check;
+}
+
+/* ---------- answers ---------- */
+function getAns(q){
+  const t = $('q'+q);
+  if(t && t.tagName==='INPUT' && t.type!=='radio') return t.value.trim();
+  const r = document.querySelector(`input[name="q${q}"]:checked`);
+  return r ? r.value : '';
+}
+const norm = s => String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,;:!?"()]/g,' ').replace(/\s+/g,' ').trim();
+function isRight(q, given){
+  if(!given) return false;
+  const k = KEY['q'+q];
+  const alts = Array.isArray(k) ? k : [k];
+  const g = norm(given);
+  return alts.some(a => norm(a)===g);
+}
+function keyText(q){ const k = KEY['q'+q]; return Array.isArray(k) ? k.join(' / ') : k; }
+
+/* ---------- navigation ---------- */
+function buildNav(){
+  $('nav').innerHTML = PARTS.map(p=>{
+    if(p.n===curPart){
+      let b=''; for(let q=p.range[0]; q<=p.range[1]; q++) b += `<button class="qbtn" data-nav="${q}" onclick="goQ(${q})">${q}</button>`;
+      return `<div class="navgroup cur"><span class="gl">Part ${p.n}</span><span class="qbtns">${b}</span></div>`;
+    }
+    return `<div class="navgroup dim" onclick="goQ(${p.range[0]})"><span class="gl">Part ${p.n}</span><span class="partchip" data-pc="${p.n}"></span></div>`;
+  }).join('');
+  refreshNav();
+}
+function refreshNav(){
+  qsa('.qbtn').forEach(b=>{
+    const q=+b.dataset.nav;
+    b.classList.toggle('answered', !!getAns(q));
+    b.classList.toggle('current', q===curQ);
+    if(submitted){ const ok=isRight(q, getAns(q)); b.classList.toggle('r-ok', ok); b.classList.toggle('r-no', !ok); }
+  });
+  qsa('.partchip').forEach(c=>{
+    const p = PARTS[c.dataset.pc-1]; let a=0;
+    for(let q=p.range[0]; q<=p.range[1]; q++) if(submitted ? isRight(q,getAns(q)) : getAns(q)) a++;
+    c.textContent = `${a} of ${p.range[1]-p.range[0]+1}`;
+  });
+  $('prevBtn').classList.toggle('off', curQ<=QA);
+  $('nextBtn').classList.toggle('off', curQ>=QB);
+}
+function partOf(q){ return PARTS.find(p=>q>=p.range[0] && q<=p.range[1]).n; }
+function showPart(n){
+  const changed = n!==curPart;
+  curPart = n;
+  qsa('.pset, .qset').forEach(d=>d.classList.toggle('show', +d.dataset.part===n));
+  $('banner').innerHTML = `<b>Part ${n}</b><span>${PARTS[n-1].text}</span>`;
+  if(changed){ $('pPane').scrollTop = 0; $('qPane').scrollTop = 0; }
+  buildNav();
+}
+function qEl(q){ return $('item-q'+q) || $('q'+q); }
+function numEl(el){ return el && el.querySelector && el.querySelector('.q-num, .tf-question-number, td.statement strong, :scope > p > strong'); }
+function setCur(q, scroll){
+  curQ = q;
+  qsa('.qcur').forEach(x=>x.classList.remove('qcur'));
+  const el = qEl(q), n = numEl(el);
+  if(n) n.classList.add('qcur');
+  if(el && scroll) el.scrollIntoView({block:'center', behavior:'smooth'});
+  if(submitted) showEvidence(q);
+  refreshNav();
+}
+function goQ(q){
+  const p = partOf(q);
+  if(p!==curPart) showPart(p);
+  setCur(q, true);
+  const inp = $('q'+q);
+  if(inp && inp.tagName==='INPUT' && inp.type!=='radio' && !submitted) setTimeout(()=>inp.focus({preventScroll:true}), 250);
+}
+function stepQ(d){ const q = Math.min(QB, Math.max(QA, curQ+d)); if(q!==curQ) goQ(q); }
+function qFromTarget(t){
+  if(!t || !t.closest) return 0;
+  if(t.id && /^q\d+$/.test(t.id)) return +t.id.slice(1);
+  const it = t.closest('[id^="item-q"]'); if(it) return +it.id.slice(6);
+  const inp = t.closest('label') && t.closest('label').querySelector('input[name^="q"]'); if(inp) return +inp.name.slice(1);
+  return 0;
+}
+document.addEventListener('focusin', e=>{ if(!e.target.closest || !e.target.closest('#qPane')) return; const q=qFromTarget(e.target); if(q && q!==curQ) setCur(q,false); });
+document.addEventListener('click', e=>{ if(!e.target.closest || !e.target.closest('#qPane')) return; const q=qFromTarget(e.target); if(q && q!==curQ) setCur(q,false); });
+document.addEventListener('input', e=>{ if(e.target.closest && e.target.closest('#qPane')) refreshNav(); });
+document.addEventListener('change', e=>{ if(e.target.closest && e.target.closest('#qPane')) refreshNav(); });
+
+/* ---------- divider ---------- */
+(function(){
+  const rz = $('resizer'), L = $('pPane'), split = $('split');
+  let on = false;
+  rz.addEventListener('mousedown', e=>{ on = true; document.body.classList.add('dragging'); e.preventDefault(); });
+  window.addEventListener('mousemove', e=>{
+    if(!on) return;
+    const r = split.getBoundingClientRect();
+    const pct = Math.min(80, Math.max(20, (e.clientX - r.left) / r.width * 100));
+    L.style.flex = '0 0 ' + pct + '%';
+  });
+  window.addEventListener('mouseup', ()=>{ on = false; document.body.classList.remove('dragging'); });
+})();
+
+/* ---------- flow ---------- */
+function enterFS(){
+  if(document.fullscreenElement || document.webkitFullscreenElement) return;
+  const d = document.documentElement, req = d.requestFullscreen || d.webkitRequestFullscreen;
+  if(req){ try{ const r=req.call(d); if(r && r.catch) r.catch(()=>{}); }catch(e){} }
+}
+function startTest(){
+  enterFS();
+  $('scIntro').classList.add('hidden');
+  $('scTest').classList.remove('hidden');
+  curPart = 0; showPart(1); setCur(1,false);
+  started = true; paintClock();
+  timer = setInterval(()=>{
+    left--; paintClock();
+    if(left===600) toast('You have 10 minutes left.', 3500);
+    if(left===300) toast('You have 5 minutes left.', 3500);
+    if(left<=0){ clearInterval(timer); submitTest(true); }
+  }, 1000);
+}
+function paintClock(){
+  const c = $('clockTxt'); if(!c) return;
+  if(submitted){ c.textContent = 'Test submitted'; c.classList.remove('warn'); return; }
+  const m = Math.ceil(left/60);
+  c.textContent = left>=60 ? `${m} minute${m===1?'':'s'} left` : `${Math.max(0,left)} seconds left`;
+  c.classList.toggle('warn', left<=300);
+}
+
+/* ===================================================================
+   OPTIONS PAGE
+   =================================================================== */
+let optView = 'main';
+function curTheme(){ return document.documentElement.getAttribute('data-theme') || 'light'; }
+function applyTheme(t){ document.documentElement.setAttribute('data-theme', t); renderOptions(); }
+function setScale(v){ textScale = v; document.documentElement.style.setProperty('--scale', v); renderOptions(); }
+function openOptions(e, view){ if(e) e.stopPropagation(); if(submitted && view==='submit') return; optView = view||'main'; renderOptions(); $('optPage').classList.remove('hidden'); }
+function closeOptions(){ $('optPage').classList.add('hidden'); }
+function renderOptions(){
+  const o = $('optPage');
+  const top = (title, back) => `<div class="op-top">${back?`<button class="op-back" onclick="openOptions(null,'main')">${ICONS.chevL}Options</button>`:''}<h2>${title}</h2><button class="op-x" onclick="closeOptions()" title="Close">${ICONS.close}</button></div>`;
+  const pick = (on, label, click, extra) => `<button class="op-row" onclick="${click}"><span class="tick">${on?'&#10003;':''}</span><span>${label}</span>${extra||''}</button>`;
+  const th = curTheme();
+  if(optView==='contrast'){
+    o.innerHTML = top('Contrast', true) + `<div class="op-card">
+      ${pick(th==='light','Black on white',"applyTheme('light')",'<i class="sw sw-light"></i>')}
+      ${pick(th==='dark','White on black',"applyTheme('dark')",'<i class="sw sw-dark"></i>')}
+      ${pick(th==='yellow','Yellow on black',"applyTheme('yellow')",'<i class="sw sw-yellow"></i>')}</div>`;
+  }else if(optView==='size'){
+    o.innerHTML = top('Text size', true) + `<div class="op-card">
+      ${pick(textScale===1,'Regular','setScale(1)')}${pick(textScale===1.15,'Large','setScale(1.15)')}${pick(textScale===1.3,'Extra large','setScale(1.3)')}</div>`;
+  }else if(optView==='volume'){
+    const v = Math.round(player.volume*100);
+    o.innerHTML = top('Volume', true) + `<div class="op-card"><div class="op-vol">${ICONS.speaker}<input type="range" min="0" max="100" value="${v}" oninput="setVolume(this.value)"><span id="volReadout">${v}%</span></div></div>`;
+  }else if(optView==='submit'){
+    let a=0; for(let q=QA;q<=QB;q++) if(getAns(q)) a++;
+    o.innerHTML = top('', false) + `<div class="op-submit"><div class="in">
+      <div><p>Click next to continue</p><div class="sub2">You have answered ${a} of ${QN} questions. You cannot change your answers after you submit.</div></div>
+      <button class="blkbtn" onclick="closeOptions(); submitTest(false)">${ICONS.plane}Next</button></div></div>`;
+  }else{
+    o.innerHTML = top('Options', false) + `
+      ${submitted ? '' : `<div class="op-card"><button class="op-row op-red" onclick="openOptions(null,'submit')">${ICONS.plane}<span>Go to submission page</span>${ICONS.chev}</button></div>`}
+      <div class="op-card">
+        <button class="op-row" onclick="openOptions(null,'contrast')">${ICONS.contrast}<span>Contrast</span>${ICONS.chev}</button>
+        <button class="op-row" onclick="openOptions(null,'size')">${ICONS.zoom}<span>Text size</span>${ICONS.chev}</button>
+      </div>`;
+  }
+}
+
+
+/* ===================================================================
+   SUBMIT + MARKING
+   =================================================================== */
+function band(s){ s = Math.round(s/QN*40);
+  const t=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1]];
+  for(const [m,b] of t) if(s>=m) return b; return 0;
+}
+function submitTest(auto){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timer);
+  closeOptions(); hideCtx();
+  document.body.classList.remove('notes-open');
+  let score = 0;
+  for(let q=QA; q<=QB; q++){
+    const g = getAns(q), ok = isRight(q, g); if(ok) score++;
+    const inp = $('q'+q);
+    if(inp && inp.tagName==='INPUT' && inp.type!=='radio'){
+      inp.readOnly = true; inp.classList.add(ok?'ok':'no');
+      inp.insertAdjacentHTML('afterend', ok ? `<span class="key ok">&#10003;</span>` : `<span class="key no">${esc(keyText(q))}</span>`);
+      continue;
+    }
+    const k = KEY['q'+q];
+    qsa(`input[type=radio][name="q${q}"]`).forEach(r=>{
+      r.disabled = true;
+      const box = r.closest('td') || r.closest('label');
+      if(r.value===k) box.classList.add('right'); else if(r.checked) box.classList.add('wrong');
+    });
+  }
+  window.__score = score;
+  $('resultBar').innerHTML = `<span class="sc">Score: ${score} / ${QN}</span><span class="bd">Band ${band(score).toFixed(1)}</span>
+    <span style="color:var(--muted);font-size:14px">Click a question number to see where its answer is in the passage.</span>
+    <span class="rb"><button class="ghost" id="evBtn" onclick="toggleEvidence()">Hide answers in passage</button></span>`;
+  $('resultBar').classList.remove('hidden');
+  $('qPane').classList.add('locked');
+  document.body.classList.add('reviewed');
+  paintClock(); refreshNav();
+  showEvidence(curQ);
+  if(auto) toast('Time is up. Your answers have been submitted.', 3500);
+}
+function showEvidence(q){
+  qsa('.t-hl.active').forEach(x=>x.classList.remove('active'));
+  const h = document.querySelector(`.pset.show .t-hl[data-q="${q}"]`);
+  if(h && !document.body.classList.contains('no-evidence')){ h.classList.add('active'); h.scrollIntoView({block:'center', behavior:'smooth'}); }
+}
+function toggleEvidence(){
+  const off = document.body.classList.toggle('no-evidence');
+  $('evBtn').textContent = off ? 'Show answers in passage' : 'Hide answers in passage';
+  if(!off) showEvidence(curQ);
+}
+
+/* ===================================================================
+   HIGHLIGHT + NOTES (Inspera style)
+   =================================================================== */
+var ctxShownAt = 0, hlTarget = null;
+const PD = 'onmousedown="event.preventDefault()"';
+function hideCtx(){ $('ctxMenu').classList.add('hidden'); }
+function showAdder(rect, html){
+  const m = $('ctxMenu');
+  m.innerHTML = html; m.classList.remove('hidden');
+  const w = m.offsetWidth || 112, h = m.offsetHeight || 54, cx = rect.left + rect.width/2;
+  const left = Math.max(6, Math.min(window.innerWidth - w - 6, cx - w/2));
+  let top = rect.bottom + 10, up = false;
+  if(top + h > window.innerHeight - 60){ top = rect.top - h - 10; up = true; }
+  m.classList.toggle('up', up);
+  m.style.left = left + 'px'; m.style.top = Math.max(6, top) + 'px';
+  m.style.setProperty('--ax', Math.max(12, Math.min(w-12, cx-left)) + 'px');
+  ctxShownAt = Date.now();
+}
+function selInPane(){
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed || !sel.toString().trim() || !sel.rangeCount) return null;
+  const n = sel.getRangeAt(0).commonAncestorContainer, el = n.nodeType===1 ? n : n.parentElement;
+  return el && el.closest ? el.closest('.pane') : null;
+}
+function adderForSelection(){
+  const r = window.getSelection().getRangeAt(0), rs = r.getClientRects();
+  const pane = selInPane();
+  const noteBtn = pane ? `<button ${PD} onclick="doNote()">${ICONS.note}<span>Note</span></button>` : '';
+  showAdder(rs.length ? rs[rs.length-1] : r.getBoundingClientRect(), noteBtn + `<button ${PD} onclick="doHighlight()">${ICONS.hl}<span>Highlight</span></button>`);
+}
+document.addEventListener('mouseup', e=>{
+  if(e.button!==0) return;
+  if(e.target.closest && e.target.closest('#ctxMenu')) return;
+  if(selInPane()){ adderForSelection(); return; }
+  const mk = e.target.closest && e.target.closest('.pane mark.user-hl');
+  if(mk){
+    if(mk.dataset.note){ openNote(mk.dataset.note); return; }
+    hlTarget = mk;
+    showAdder(mk.getBoundingClientRect(), `<button ${PD} onclick="removeHL()">${ICONS.del}<span>Remove</span></button>`);
+  }
+});
+document.addEventListener('click', e=>{ if(Date.now()-ctxShownAt > 400 && !(e.target.closest && e.target.closest('#ctxMenu'))) hideCtx(); });
+document.addEventListener('contextmenu', e=>{ if(e.target.closest && e.target.closest('.pane') && selInPane()){ e.preventDefault(); adderForSelection(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') hideCtx(); });
+document.addEventListener('wheel', ()=>{ if(Date.now()-ctxShownAt > 400) hideCtx(); }, {passive:true, capture:true});
+function wrapSel(extra){
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed || !sel.rangeCount) return [];
+  const range = sel.getRangeAt(0);
+  let root = range.commonAncestorContainer; if(root.nodeType!==1) root = root.parentNode;
+  const nodes = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(n){
+    if(!n.nodeValue.trim() || !range.intersectsNode(n)) return NodeFilter.FILTER_REJECT;
+    const pe = n.parentElement;
+    if(!pe || !pe.closest('.pane') || pe.closest('input,textarea,select,button,script,style,mark.user-hl,.q-num,.qb,.key')) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; }});
+  while(w.nextNode()) nodes.push(w.currentNode);
+  const sc=range.startContainer, so=range.startOffset, ec=range.endContainer, eo=range.endOffset, g='g'+Date.now(), made=[];
+  nodes.forEach(n=>{
+    let a = n===sc ? so : 0, b = n===ec ? eo : n.nodeValue.length;
+    if(b<=a) return;
+    let t = n; if(a>0){ t=t.splitText(a); b-=a; } if(b<t.nodeValue.length) t.splitText(b);
+    if(!t.nodeValue.trim()) return;
+    const mk = document.createElement('mark'); mk.className = 'user-hl'+(extra?' '+extra:''); mk.dataset.g = g;
+    t.parentNode.insertBefore(mk, t); mk.appendChild(t); made.push(mk);
+  });
+  sel.removeAllRanges();
+  return made;
+}
+function doHighlight(){ wrapSel(''); hideCtx(); }
+function unwrapHL(m){ const p=m.parentNode; if(!p) return; while(m.firstChild) p.insertBefore(m.firstChild,m); p.removeChild(m); if(p.normalize) p.normalize(); }
+function removeHL(){ if(hlTarget){ const g=hlTarget.dataset.g; (g?qsa('mark.user-hl[data-g="'+g+'"]'):[hlTarget]).forEach(unwrapHL); } hlTarget=null; hideCtx(); }
+const NOTES = []; let noteOn = null;
+function doNote(){
+  const text = window.getSelection().toString().replace(/\s+/g,' ').trim();
+  const marks = wrapSel('user-note'); hideCtx(); if(!marks.length) return;
+  const id = 'n'+Date.now(); marks.forEach(m=>m.dataset.note=id); marks[0].id = 'm'+id;
+  NOTES.push({id, part:curPart, text, note:''}); openNote(id);
+}
+function toggleNotes(e){ if(e) e.stopPropagation(); if(document.body.classList.contains('script-open')) toggleScript(false); document.body.classList.toggle('notes-open'); renderNotes(); }
+function openNote(id){
+  noteOn = id; toggleScript(false); document.body.classList.add('notes-open'); renderNotes();
+  const ta = document.querySelector('#npList .ncard.on textarea'); if(ta) ta.focus();
+  const mk = $('m'+id); if(mk) mk.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function setNote(id,v){ const n=NOTES.find(x=>x.id===id); if(n) n.note=v; }
+function delNote(id,e){ if(e) e.stopPropagation(); const i=NOTES.findIndex(x=>x.id===id); if(i>-1) NOTES.splice(i,1); qsa('mark.user-hl[data-note="'+id+'"]').forEach(unwrapHL); if(noteOn===id) noteOn=null; renderNotes(); }
+function goNote(id){ const n=NOTES.find(x=>x.id===id); if(!n) return; if(n.part!==curPart) showPart(n.part); openNote(id); }
+function renderNotes(){
+  const host = $('npList');
+  if(!NOTES.length){ host.innerHTML = '<div class="np-empty"><b>Your private notes will show here</b><span>Select text to highlight or create a note.</span></div>'; return; }
+  host.innerHTML = NOTES.map(n=>`<div class="ncard ${n.id===noteOn?'on':''}" onclick="if(event.target.tagName!=='TEXTAREA'&&event.target.tagName!=='BUTTON') goNote('${n.id}')">
+    <div class="nc-h"><b>Part ${n.part}</b><i>${esc(n.text.length>40?n.text.slice(0,40)+'…':n.text)}</i></div>
+    <textarea placeholder="Start typing your note" onfocus="noteOn='${n.id}'; qsa('#npList .ncard').forEach(c=>c.classList.remove('on')); this.closest('.ncard').classList.add('on');" oninput="setNote('${n.id}', this.value)">${esc(n.note)}</textarea>
+    <button class="nc-del" onclick="delNote('${n.id}', event)">Delete</button></div>`).join('');
+}
+
+
+window.addEventListener('beforeunload', e=>{ if(started && !submitted){ e.preventDefault(); e.returnValue=''; } });
+paintBars();
+showPart(1);
+</script>
+</body>
+</html>

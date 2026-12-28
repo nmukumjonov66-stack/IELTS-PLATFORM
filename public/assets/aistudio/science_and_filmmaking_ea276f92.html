@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IELTS Reading Test – Science & Filmmaking (CGI)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        /* ===== Base / Reset ===== */
+        :root {
+            --bg1: #eaf3ff;
+            --bg2: #c6ddff;
+            --card: #ffffff;
+            --text: #2d3748;
+            --muted: #4a5568;
+            --brand: #2b6cb0;
+            --brand-2: #2c5282;
+            --ring: #63b3ed;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(1000px 600px at 10% 10%, var(--bg2), transparent),
+                        radial-gradient(900px 600px at 90% 20%, #d7ecff, transparent),
+                        linear-gradient(145deg, var(--bg1), var(--bg2));
+            color: var(--text);
+            overflow: hidden;
+        }
+        .test-wrapper { display: flex; flex-direction: column; height: 100vh; }
+        .test-container { display: flex; flex: 1; overflow: hidden; backdrop-filter: saturate(1.05); }
+
+        /* ===== Telegram Mark Banner ===== */
+        .telegram-banner {
+            background: linear-gradient(135deg, #0088cc, #00a8e8);
+            color: #ffffff;
+            padding: 8px 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-bottom: 2px solid #0077b3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0, 136, 204, 0.3);
+        }
+        .telegram-banner i {
+            font-size: 1.2rem;
+        }
+        .telegram-banner a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+        .telegram-banner a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid #d6e3f5;
+            padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 10;
+            backdrop-filter: blur(6px);
+        }
+        .header__logo { display: flex; align-items: center; gap: 12px; }
+        .header__logo img { height: 44px; transition: transform .25s ease; }
+        .header__logo img:hover { transform: scale(1.1) rotate(-2deg); }
+        .header__title { font-weight: 800; letter-spacing: .3px; color: var(--brand-2); }
+        .header__timer {
+            font-size: 1.25rem; font-weight: 800; color: var(--brand);
+            background: #edf2ff; padding: 8px 18px; border-radius: 999px;
+            border: 1px solid var(--ring); box-shadow: var(--shadow);
+        }
+        .header__icons { display: flex; gap: 16px; }
+        .header__icon { font-size: 1.2rem; color: var(--muted); cursor: pointer; transition: .2s ease; }
+        .header__icon:hover { color: var(--brand); transform: translateY(-1px); }
+
+        /* ===== Panels ===== */
+        .passage-container, .questions-container {
+            padding: 28px; overflow: auto; background: #edf2ff; position: relative;
+        }
+        .passage-container { width: 48%; border-right: 1px dashed #cbd5e0; }
+        .questions-container { flex: 1; }
+
+        /* ===== Cards / Sections ===== */
+        .sectionRubric, .question { background: var(--card); border: 1px solid #d6e3f5; border-radius: 14px; box-shadow: var(--shadow); }
+        .sectionRubric { margin: 1.2rem; padding: 1.1rem 1.2rem; }
+        .sectionRubric h2 { margin: 0 0 .4rem; color: var(--brand-2); font-size: 1.15rem; }
+        .sectionRubric p { margin: 0; color: var(--muted); }
+
+        #passageContent { background: var(--card); border: 1px solid #d6e3f5; border-radius: 14px; padding: 22px; margin: 18px 0; box-shadow: var(--shadow); }
+        #passageContent h2 { text-align: center; margin: 0 0 6px; color: var(--brand-2); }
+        #passageContent p { line-height: 1.75; margin: 12px 0; }
+        #passageContent em { color: #1a365d; }
+
+        .question { margin: 18px 0; padding: 20px; transition: transform .15s ease; }
+        .question:hover { transform: translateY(-2px); }
+        .question-rubric { margin-bottom: 14px; }
+        .question-rubric h3 { margin: 0 0 6px; color: var(--brand-2); }
+        .question-rubric p { margin: 4px 0; color: var(--muted); }
+
+        .question-item { margin: 16px 0 26px; }
+        .question-number { font-weight: 800; color: var(--brand-2); margin-right: 6px; }
+        .question-options { list-style: none; padding: 0; margin: 10px 0 0; }
+        .question-options li { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+        .question-options input[type="radio"] { transform: translateY(1px); }
+
+        /* ===== Selects (YES/NO/NG) ===== */
+        .true-false-option { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+        .true-false-option select {
+            min-width: 130px; padding: 10px; border: 1px solid #cbd5e0; border-radius: 10px;
+            background: #fff; font-weight: 600; transition: border-color .2s ease;
+        }
+        .true-false-option select:focus { outline: none; border-color: var(--brand); }
+
+        /* ===== Summary (drag & drop) ===== */
+        .summary-completion-container { margin-top: 10px; }
+        .summary-text p { line-height: 2.4; font-size: 1.05rem; }
+        .summary-drop-zone {
+            display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+            min-width: 140px; height: 32px; margin: 0 8px; padding: 0 6px; font-weight: 700; color: #718096;
+            border: 2px dashed #90a3bf; border-radius: 10px; background: #e8f1ff; transition: all .2s ease;
+        }
+        .summary-drop-zone.filled { background: #eef7ff; border-style: solid; color: #1a202c; }
+        .summary-drop-zone.correct { background: #f0fff4; border-color: #48bb78; }
+        .summary-drop-zone.incorrect { background: #fff5f5; border-color: #f56565; }
+        .summary-feedback { display: inline-block; margin-left: 10px; font-size: .95rem; }
+        .summary-feedback.correct { color: #48bb78; }
+        .summary-feedback.incorrect { color: #f56565; }
+
+        .summary-options-bank { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; padding: 14px; border: 2px dashed #cbd5e0; border-radius: 14px; min-height: 64px; background: #f7fbff; }
+        .summary-options-bank .drag-item {
+            min-width: 120px; text-align: center; padding: 10px 14px; font-weight: 700;
+            background: #e6f0ff; border: 2px solid #4a90e2; border-radius: 10px; cursor: move; user-select: none; transition: .18s ease;
+        }
+        .summary-options-bank .drag-item:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(74, 144, 226, .18); }
+        .drag-item.dragging { opacity: .55; transform: scale(.98); }
+        .drop-hover { background: #e3f2fd !important; border-color: #4a90e2 !important; }
+
+        /* ===== Divider ===== */
+        .divider { width: 14px; background: #d7e3f3; cursor: col-resize; position: relative; }
+        .divider-handle { width: 6px; height: 64px; background: #8aa0bb; border-radius: 5px; position: absolute; top: 50%; left: 4px; transform: translateY(-50%); }
+
+        /* ===== Footer / Nav ===== */
+        .footer { background: rgba(255, 255, 255, 0.9); border-top: 1px solid #d6e3f5; padding: 16px; box-shadow: 0 -8px 18px rgba(0,0,0,.05); }
+        .nav-row { display: flex; align-items: center; justify-content: space-between; }
+        .footer__questionWrapper { display: flex; align-items: center; }
+        .footer__questionNo { background: none; border: none; padding: 10px 18px; font-weight: 800; color: var(--brand-2); cursor: pointer; }
+        .footer__subquestionWrapper { display: flex; flex-wrap: wrap; gap: 8px; margin-left: 8px; }
+        .subQuestion {
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid #cbd5e0; background: #edf2f7; color: #334155; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: .2s ease;
+        }
+        .subQuestion:hover { transform: translateY(-1px); }
+        .subQuestion.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+        .subQuestion.attempted { background: #63b3ed; color: #fff; }
+        .footer__deliverButton { background: var(--brand); color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-weight: 800; cursor: pointer; transition: .2s ease; }
+        .footer__deliverButton:hover { background: var(--brand-2); transform: translateY(-2px); }
+        .footer__deliverButton:disabled { background: #cbd5e0; cursor: not-allowed; }
+
+        /* ===== Toolbar for highlights ===== */
+        .highlight { position: relative; border-radius: 4px; padding: 0 3px; margin: 0 -3px; }
+        .highlight.yellow { background: rgba(255,234,0,.4); }
+        .highlight.green { background: rgba(72,187,120,.35); }
+        .highlight.pink { background: rgba(255,99,132,.35); }
+        .highlight.blue { background: rgba(66,153,225,.35); }
+        .highlight-toolbar {
+            position: fixed; background: #fff; border: 1px solid #cbd5e0; border-radius: 10px; box-shadow: var(--shadow);
+            display: none; z-index: 1000; padding: 8px; transform: translate(-50%, -100%); margin-top: -8px;
+        }
+        .highlight-toolbar button { background: none; border: none; width: 28px; height: 28px; cursor: pointer; margin: 0 4px; border-radius: 7px; transition: .2s ease; }
+        .highlight-toolbar button:hover { background: #e6f0ff; transform: scale(1.08); }
+        .highlight-toolbar .remove { color: #f56565; }
+        .highlight-color { width: 26px; height: 26px; border-radius: 50%; display: inline-block; border: 1px solid #cbd5e0; cursor: pointer; }
+        .highlight-color.yellow { background: #ffea00; }
+        .highlight-color.green { background: #48bb78; }
+        .highlight-color.pink { background: #ff6390; }
+        .highlight-color.blue { background: #4299e1; }
+
+        /* ===== Modals ===== */
+        .settings-modal, .submission-modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 2000; align-items: center; justify-content: center;
+        }
+        .settings-content, .submission-content {
+            background: #fff; border-radius: 16px; box-shadow: var(--shadow); animation: slideIn .35s ease-out;
+        }
+        .settings-content { width: 90%; max-width: 560px; overflow: hidden; }
+        .settings-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: #fff; }
+        .settings-body { padding: 18px 20px; background: #f7fafc; }
+        .settings-option { display: flex; align-items: center; gap: 12px; padding: 12px; border-bottom: 1px solid #edf2f7; cursor: pointer; border-radius: 10px; }
+        .settings-option:hover { background: #ecf5ff; }
+        .settings-option i { color: var(--brand); }
+        .settings-close { background: none; border: none; font-size: 2rem; color: #fff; cursor: pointer; }
+
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .submission-content { width: 92%; max-width: 980px; padding: 34px; max-height: 90vh; overflow: auto; }
+        .submission-content h2 { margin: 0; color: var(--brand-2); border-bottom: 2px solid var(--brand-2); padding-bottom: 12px; }
+        .score-display { text-align: center; margin: 18px 0 14px; padding: 18px; background: #eaf2ff; border-radius: 12px; }
+        .score-number { font-size: 3.4rem; font-weight: 900; color: var(--brand); margin: 10px 0; }
+        .score-total { font-size: 1.1rem; color: var(--muted); }
+        .band-score { font-size: 2rem; font-weight: 900; color: var(--brand-2); margin: 10px 0; }
+        .performance-rating { font-size: 1.2rem; font-weight: 800; padding: 10px 14px; border-radius: 10px; display: inline-block; }
+        .excellent { color: #2f855a; background: #f0fff4; }
+        .very-good { color: #2d6a4f; background: #ecfff5; }
+        .good { color: #1c7c54; background: #e9fff6; }
+        .fair { color: #b7791f; background: #fff7ed; }
+        .poor { color: #c53030; background: #fff5f5; }
+        .answers-section h3 { color: var(--brand-2); margin-bottom: 10px; }
+        .answer-item { background: #f7fafc; border-left: 6px solid #cbd5e0; border-radius: 10px; padding: 12px; margin: 10px 0; }
+        .answer-item.correct { border-left-color: #48bb78; background: #f0fff4; }
+        .answer-item.incorrect { border-left-color: #f56565; background: #fff5f5; }
+        .answer-status { float: right; margin-left: 12px; }
+        .correct-status { color: #48bb78; }
+        .incorrect-status { color: #f56565; }
+        .submission-buttons { text-align: right; margin-top: 14px; }
+        .submission-buttons .confirm { background: var(--brand); color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+
+        .answer-comparison { margin: 14px 0 18px; padding: 16px; background: #f6fbff; border-radius: 12px; border: 1px dashed #cbd5e0; display: none; }
+        .dropdown-answer { display: inline-block; margin-left: 10px; }
+        .dropdown-answer.correct { color: #48bb78; }
+        .dropdown-answer.incorrect { color: #f56565; }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    </style>
+</head>
+<body>
+    <div class="test-wrapper">
+        <!-- ===== Telegram Banner ===== -->
+        <div class="telegram-banner">
+            <i class="fab fa-telegram"></i>
+            <span>@Siroj_Notes</span>
+            <a href="https://t.me/Siroj_Notes" target="_blank" rel="noopener noreferrer">t.me/Siroj_Notes</a>
+        </div>
+
+        <!-- ===== Header ===== -->
+        <header class="header">
+            <div class="header__logo">
+                <img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS Logo" />
+                <div class="header__title">Reading – Part 3: <span style="font-weight:700">Science & Filmmaking (CGI)</span></div>
+            </div>
+            <div class="header__timer" id="testTimer">00:00</div>
+            <div class="header__icons">
+                <i class="fas fa-wifi header__icon" title="Connection"></i>
+                <i class="fas fa-bell header__icon" title="Notifications"></i>
+                <i class="fas fa-cog header__icon" id="settingsButton" title="Options"></i>
+            </div>
+        </header>
+
+        <!-- ===== Settings Modal ===== -->
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <div class="settings-header">
+                    <h2>Options</h2>
+                    <button class="settings-close" id="settingsClose">&times;</button>
+                </div>
+                <div class="settings-body">
+                    <div class="settings-option"><i class="fas fa-paper-plane"></i><span>Go to submission page</span></div>
+                    <div class="settings-option" id="contrastOption"><i class="fas fa-adjust"></i><span>Contrast</span></div>
+                    <div class="settings-option" id="textSizeOption"><i class="fas fa-search-plus"></i><span>Text size</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-container">
+            <!-- ===== Passage ===== -->
+            <div class="passage-container" id="passage-container">
+                <div class="sectionRubric" id="sectionRubric">
+                    <h2>Part 3</h2>
+                    <p>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.</p>
+                </div>
+                <div class="highlight-toolbar" id="highlightToolbar">
+                    <button class="highlight-color yellow" data-color="yellow" title="Yellow highlight"></button>
+                    <button class="highlight-color green" data-color="green" title="Green highlight"></button>
+                    <button class="highlight-color pink" data-color="pink" title="Pink highlight"></button>
+                    <button class="highlight-color blue" data-color="blue" title="Blue highlight"></button>
+                    <button class="remove" title="Remove highlight"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div id="passageContent">
+                    <h2>Science and filmmaking</h2>
+                    <p style="text-align:center; font-style: italic;">Academics are now working more with filmmakers who are impressed by the results of their research in computer‑generated imagery (CGI)</p>
+                    <p>Every year the film academy in the USA celebrates the outstanding achievements of the year in a ceremony known as the Oscars. An increasingly important component of the ceremony is the presentation of the Scientific and Technical awards. In 2004 a notable event took place: the academic world met the cinematographic world when researchers from Stanford University in the USA were awarded an Oscar. These researchers, led by Steve Marschner, were from the field of Computer Graphics at Stanford. They were part of a growing cohort of computer scientists that has become fundamental to moviemaking.</p>
+                    <p>Films have shown that it is possible to use CGI to make actors look younger, older, weaker or stronger than they actually are in a surprisingly realistic manner. At least, it is possible if the altered actors are not filmed too closely. This is because the difficulty of recreating the textures of both skin and fabric means that the effect is less convincing when seen close up. The work of Marschner and his colleagues has greatly improved the accurate and realistic modeling of both skin and fabric. They recognized that one of the difficulties of creating lifelike characters in the computer world is that in CGI the characters’ skin is opaque (two-dimensional) whereas real skin is in fact translucent (three-dimensional), that is to say it is semi-transparent.</p>
+                    <p>Marschner and his colleagues received the Oscar for their work in successfully producing a CGI model that simulates translucency; this is when light penetrates skin and then scatters below the skin’s surface before re‑emerging. This is called subsurface scattering, and the mathematics for the model goes back many decades to the time when it was used in astrophysics. Because human skin is naturally translucent, it was necessary to be able to create this artificially in order to simulate the soft appearance of real skin. Previous CGI models, which assumed that skin was entirely opaque, resulted in characters with a plastic appearance. The scientists’ new model of CGI was so important in bringing digital characters to life that, within two years of their original research paper, all the major special‑effects studios had incorporated it into their digital rendering systems.</p>
+                    <p>However, despite their award, the scientists, with admirable tenacity, continued their search for perfection, as they still did not feel that they had yet satisfactorily recreated the subtle ways light is reflected. To do this, they began to look in detail at the way skins and fabrics reflect light differently according to their make‑up: the exact arrangement of fibers in fabric and the network of fibers in skin. Marschner and his team of friends to do this by using computerized tomography – which is most familiar as a medical technique for examining people’s internal organs. Like classical radiology it uses X‑rays, but because the image is constructed inside a computer using exposures taken from many different positions, rather than a single exposure on photographic film, it can capture fine details that are invisible in classical radiography.</p>
+                    <p>Unfortunately, the scientists understood that at this point in time they could not use computer tomography on skin, because a very high intensity X‑ray is needed to show the kind of detail they wanted and this would be very dangerous for human skin. They have, however, had some success with fabric. Using this new method of imaging, they are able to accurately record the three‑dimensional structure of all the fibers in a number of small pieces of fabric. These same pieces of fabric, through the use of CGI, can then be patched together to form an entire garment inside a computer, in the same way that a small group of actors can be made to look like hundreds of people gathered together. A garment created through CGI is therefore made up of pieces of fabric whose internal structure has been pre‑recorded. This means that the way light is reflected by the garment can be calculated far more realistically than if the scientists just made a computer model of what they thought the interior of the fabric looked like.</p>
+                    <p>Cinematography will benefit from this because, although it may take some years to be able to use computerized tomographic imaging of skin, for the moment the movement of a virtual cloak or the lifting of a computerized hat should look far more realistic.</p>
+                    <p>In the meantime, according to Marschner’s colleague Kavita Bala, the technology might have an application in online retailing. At the moment people buying clothes over the internet have only a standard photograph to help them choose their purchases. It is hoped that if online shoppers can view items which have been presented through the use of computerized tomography graphics, they will have a much better understanding of what the material the item is made of is really like.</p>
+                    <p>Marschner is now working on the way light is scattered from individual hairs. He says, ‘I feel lucky to be working in this niche. I’m a visual person and to be able to spend my time scrutinizing the world around me, trying to understand why it looks the way it does, is very rewarding’.</p>
+                </div>
+            </div>
+
+            <!-- ===== Divider ===== -->
+            <div class="divider" id="divider"><div class="divider-handle"></div></div>
+
+            <!-- ===== Questions ===== -->
+            <div class="questions-container" id="questions-container">
+                <!-- Q27–32 Multiple Choice -->
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 27–32</h3>
+                        <p>Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.</p>
+                        <p>Write the correct letter in boxes <strong>27–32</strong> on your answer sheet.</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="question-item">
+                            <p><span class="question-number">27</span> What is the writer’s main point in the first paragraph?</p>
+                            <ul class="question-options">
+                                <li><input type="radio" name="q27" id="q27_A" value="A" /><label for="q27_A">A Computer scientists are rarely represented at the Oscars.</label></li>
+                                <li><input type="radio" name="q27" id="q27_B" value="B" /><label for="q27_B">B Film industry awards hold little interest for computer scientists.</label></li>
+                                <li><input type="radio" name="q27" id="q27_C" value="C" /><label for="q27_C">C The USA rewards film actors more than computer scientists.</label></li>
+                                <li><input type="radio" name="q27" id="q27_D" value="D" /><label for="q27_D">D Computer scientists are becoming a vital part of the film industry.</label></li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">28</span> When describing the way CGI changes actors’ appearance, what does the writer suggest?</p>
+                            <ul class="question-options">
+                                <li><input type="radio" name="q28" id="q28_A" value="A" /><label for="q28_A">A CGI looks best from a distance.</label></li>
+                                <li><input type="radio" name="q28" id="q28_B" value="B" /><label for="q28_B">B CGI interferes with actors’ facial expressions.</label></li>
+                                <li><input type="radio" name="q28" id="q28_C" value="C" /><label for="q28_C">C Audiences expect too much of CGI.</label></li>
+                                <li><input type="radio" name="q28" id="q28_D" value="D" /><label for="q28_D">D The scientists had hoped for more convincing results.</label></li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">29</span> What does the writer suggest about the scientists’ attitude to their work in the fourth paragraph?</p>
+                            <ul class="question-options">
+                                <li><input type="radio" name="q29" id="q29_A" value="A" /><label for="q29_A">A They were motivated to get as near to reality as possible.</label></li>
+                                <li><input type="radio" name="q29" id="q29_B" value="B" /><label for="q29_B">B They were interested in gaining recognition for their work.</label></li>
+                                <li><input type="radio" name="q29" id="q29_C" value="C" /><label for="q29_C">C They thought it could have medical applications.</label></li>
+                                <li><input type="radio" name="q29" id="q29_D" value="D" /><label for="q29_D">D They hoped to receive further funding for their research.</label></li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">30</span> What are we told about computerized tomography?</p>
+                            <ul class="question-options">
+                                <li><input type="radio" name="q30" id="q30_A" value="A" /><label for="q30_A">A It has only recently been used by doctors.</label></li>
+                                <li><input type="radio" name="q30" id="q30_B" value="B" /><label for="q30_B">B It is similar to X‑rays in the way it works.</label></li>
+                                <li><input type="radio" name="q30" id="q30_C" value="C" /><label for="q30_C">C Filmmakers have used it for many years for special lighting effects.</label></li>
+                                <li><input type="radio" name="q30" id="q30_D" value="D" /><label for="q30_D">D It can be administered using traditional radiography machines.</label></li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">31</span> Which of these advantages does the writer attribute to the current use of computerized tomography?</p>
+                            <ul class="question-options">
+                                <li><input type="radio" name="q31" id="q31_A" value="A" /><label for="q31_A">A It is most effective when used to create images of skin.</label></li>
+                                <li><input type="radio" name="q31" id="q31_B" value="B" /><label for="q31_B">B It can make a few people seem like a crowd.</label></li>
+                                <li><input type="radio" name="q31" id="q31_C" value="C" /><label for="q31_C">C It allows clothes designers to create new designs.</label></li>
+                                <li><input type="radio" name="q31" id="q31_D" value="D" /><label for="q31_D">D It is practical because of the time it takes.</label></li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">32</span> The writer mentions Kavita Bala in order to</p>
+                            <ul class="question-options">
+                                <li><input type="radio" name="q32" id="q32_A" value="A" /><label for="q32_A">A comment on the success of CGI in commercial contexts.</label></li>
+                                <li><input type="radio" name="q32" id="q32_B" value="B" /><label for="q32_B">B highlight the link between CGI and photography.</label></li>
+                                <li><input type="radio" name="q32" id="q32_C" value="C" /><label for="q32_C">C show that Marschner’s team are uncertain about the future of CGI.</label></li>
+                                <li><input type="radio" name="q32" id="q32_D" value="D" /><label for="q32_D">D demonstrate a use for CGI outside the film industry.</label></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q33–36 YES/NO/NOT GIVEN -->
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 33–36</h3>
+                        <p>Do the following statements agree with the claims of the writer in Reading Passage 3?</p>
+                        <p>In boxes <strong>33–36</strong> on your answer sheet, write</p>
+                        <p><strong>YES</strong> if the statement agrees with the claims of the writer</p>
+                        <p><strong>NO</strong> if the statement contradicts the claims of the writer</p>
+                        <p><strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="true-false-option">
+                            <p><span class="question-number">33</span> It used to be unusual for university researchers to receive a cinematography award.</p>
+                            <select name="q33" id="q33">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="true-false-option">
+                            <p><span class="question-number">34</span> CGI is popular among ageing actors.</p>
+                            <select name="q34" id="q34">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="true-false-option">
+                            <p><span class="question-number">35</span> The scientists’ success in generating images of complete CGI garments has won them many awards.</p>
+                            <select name="q35" id="q35">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="true-false-option">
+                            <p><span class="question-number">36</span> It will be a long time before computerised tomographic fabric is used by filmmakers.</p>
+                            <select name="q36" id="q36">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q37–40 Summary Completion -->
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 37–40</h3>
+                        <p>Complete the summary using the list of words, <strong>A–I</strong>, below.</p>
+                        <p>Write the correct letter, <strong>A–I</strong>, in boxes <strong>37–40</strong> on your answer sheet.</p>
+                        <p style="text-align:center; font-weight:700">The work of Marschner and his colleagues</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="summary-completion-container">
+                            <div class="summary-text">
+                                <p>For many years, CGI characters did not appear entirely lifelike as their skin appeared plastic. Marschner and his colleagues were the first to apply an understanding of how <span class="summary-drop-zone" data-q-start="37" data-dnd-group="summary-37-40"></span> interacts with human skin. Their CGI model is based on a novel application of principles of <span class="summary-drop-zone" data-q-start="38" data-dnd-group="summary-37-40"></span>, which had previously been applied in other scientific research. The importance of CGI to the film industry has led to the <span class="summary-drop-zone" data-q-start="39" data-dnd-group="summary-37-40"></span> of Marschner’s model by special‑effects studios. Marschner’s model has led to the <span class="summary-drop-zone" data-q-start="40" data-dnd-group="summary-37-40"></span> of cinematography.</p>
+                            </div>
+                            <div class="summary-options-bank" id="optionsBank">
+                                <div class="drag-item" draggable="true" data-value="A" id="option-A">light</div>
+                                <div class="drag-item" draggable="true" data-value="B" id="option-B">transparency</div>
+                                <div class="drag-item" draggable="true" data-value="C" id="option-C">age</div>
+                                <div class="drag-item" draggable="true" data-value="D" id="option-D">use</div>
+                                <div class="drag-item" draggable="true" data-value="E" id="option-E">astrophysics</div>
+                                <div class="drag-item" draggable="true" data-value="F" id="option-F">mathematics</div>
+                                <div class="drag-item" draggable="true" data-value="G" id="option-G">improvement</div>
+                                <div class="drag-item" draggable="true" data-value="H" id="option-H">colour</div>
+                                <div class="drag-item" draggable="true" data-value="I" id="option-I">translucency</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Footer / Navigator ===== -->
+        <footer class="footer">
+            <nav class="nav-row perScorableItem" aria-label="Questions">
+                <div class="footer__questionWrapper selected multiple" role="tablist">
+                    <button role="tab" class="footer__questionNo" data-sectionid="sec1" tabindex="-1">
+                        <span><span aria-hidden="true" class="section-prefix">Part </span><span class="sectionNr" aria-hidden="true">3</span></span>
+                    </button>
+                    <div class="footer__subquestionWrapper">
+                        <!-- 27–40 buttons -->
+                        <button class="subQuestion" data-ordernumber="27" tabindex="0"><span class="sr-only">Question 27</span><span aria-hidden="true">27</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="28" tabindex="0"><span class="sr-only">Question 28</span><span aria-hidden="true">28</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="29" tabindex="0"><span class="sr-only">Question 29</span><span aria-hidden="true">29</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="30" tabindex="0"><span class="sr-only">Question 30</span><span aria-hidden="true">30</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="31" tabindex="0"><span class="sr-only">Question 31</span><span aria-hidden="true">31</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="32" tabindex="0"><span class="sr-only">Question 32</span><span aria-hidden="true">32</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="33" tabindex="0"><span class="sr-only">Question 33</span><span aria-hidden="true">33</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="34" tabindex="0"><span class="sr-only">Question 34</span><span aria-hidden="true">34</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="35" tabindex="0"><span class="sr-only">Question 35</span><span aria-hidden="true">35</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="36" tabindex="0"><span class="sr-only">Question 36</span><span aria-hidden="true">36</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="37" tabindex="0"><span class="sr-only">Question 37</span><span aria-hidden="true">37</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="38" tabindex="0"><span class="sr-only">Question 38</span><span aria-hidden="true">38</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="39" tabindex="0"><span class="sr-only">Question 39</span><span aria-hidden="true">39</span><span class="sr-only">Not attempted</span></button>
+                        <button class="subQuestion" data-ordernumber="40" tabindex="0"><span class="sr-only">Question 40</span><span aria-hidden="true">40</span><span class="sr-only">Not attempted</span></button>
+                    </div>
+                </div>
+                <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton"><i class="fas fa-check"></i> Submit</button>
+            </nav>
+        </footer>
+    </div>
+
+    <!-- ===== Submission Modal ===== -->
+    <div class="submission-modal" id="submissionModal">
+        <div class="submission-content">
+            <h2 id="submissionTitle">Test Results</h2>
+            <div class="score-display">
+                <div>Your Score:</div>
+                <div class="score-number" id="userScore">0</div>
+                <div class="score-total">out of <span id="totalQuestions">14</span></div>
+                <div class="band-score" id="bandScore">Band: 0.0</div>
+                <div class="performance-rating" id="performanceRating">Poor – Needs Improvement</div>
+            </div>
+            <div class="time-spent" id="timeSpent"></div>
+            <p id="submissionMessage">Here are your answers with the correct solutions:</p>
+            <div class="answers-section">
+                <h3>Your Answers:</h3>
+                <div id="answersList"></div>
+            </div>
+            <div class="submission-buttons"><button class="confirm" id="closeSubmission">Close</button></div>
+        </div>
+    </div>
+
+    <div class="answer-comparison" id="answerComparison">
+        <h3>Answer Comparison</h3>
+        <p>Your answers are highlighted below. Correct answers are marked in <span class="dropdown-answer correct">green</span>, incorrect answers in <span class="dropdown-answer incorrect">red</span>.</p>
+    </div>
+
+    <script>
+        // ===== Correct Answers (updated for this passage) =====
+        const correctAnswers = {
+            27: "D",
+            28: "A",
+            29: "A",
+            30: "B",
+            31: "B",
+            32: "D",
+            33: "YES",
+            34: "NOT GIVEN",
+            35: "NO",
+            36: "NO",
+            37: "A", // light
+            38: "E", // astrophysics
+            39: "D", // use
+            40: "G"  // improvement
+        };
+
+        // ===== Timer (count up) =====
+        let totalSeconds = 0;
+        const timerElement = document.getElementById('testTimer');
+        let testSubmitted = false;
+        let userAnswers = {};
+        let startTime = new Date();
+        let resultsShown = false;
+
+        function updateTimer() {
+            if (testSubmitted) return;
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            timerElement.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+            totalSeconds++;
+        }
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // ===== Drag & Drop (Summary) =====
+        let draggedItem = null;
+        const dropZones = document.querySelectorAll('.summary-drop-zone');
+        const dragItems = document.querySelectorAll('.drag-item');
+        const optionsBank = document.getElementById('optionsBank');
+        const initialOrder = optionsBank ? Array.from(optionsBank.children).map(el => el.dataset.value || el.id) : [];
+
+        dragItems.forEach(item => {
+            item.addEventListener('dragstart', function(e) {
+                draggedItem = this; this.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/html', this.outerHTML);
+            });
+            item.addEventListener('dragend', function() { this.classList.remove('dragging'); draggedItem = null; });
+        });
+
+        const handleDropOnZone = (zone, e) => {
+            e.preventDefault(); zone.classList.remove('drop-hover'); if (!draggedItem) return;
+            const originalParent = draggedItem.parentElement;
+            const existingItem = zone.querySelector('.drag-item');
+            if (existingItem) { originalParent.appendChild(existingItem); }
+            else if (originalParent.classList.contains('summary-drop-zone')) { originalParent.classList.remove('filled'); }
+            zone.innerHTML = ''; zone.appendChild(draggedItem); zone.classList.add('filled');
+            const questionNumber = zone.dataset.qStart;
+            const questionButton = document.querySelector(`.subQuestion[data-ordernumber="${questionNumber}"]`);
+            if (questionButton) questionButton.classList.add('attempted');
+        };
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragenter', e => { e.preventDefault(); zone.classList.add('drop-hover'); });
+            zone.addEventListener('dragleave', () => zone.classList.remove('drop-hover'));
+            zone.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+            zone.addEventListener('drop', e => handleDropOnZone(zone, e));
+        });
+
+        const handleDropOnBank = (bank, e) => {
+            e.preventDefault(); bank.classList.remove('drop-hover'); if (!draggedItem) return;
+            const originalParent = draggedItem.parentElement;
+            if (originalParent.classList.contains('summary-drop-zone')) originalParent.classList.remove('filled');
+            if (initialOrder && initialOrder.length) {
+                const draggedValue = draggedItem.dataset.value || draggedItem.id;
+                const draggedIndex = initialOrder.indexOf(draggedValue);
+                let inserted = false;
+                for (let i = 0; i < bank.children.length; i++) {
+                    const childValue = bank.children[i].dataset.value || bank.children[i].id;
+                    const childIndex = initialOrder.indexOf(childValue);
+                    if (draggedIndex < childIndex) { bank.insertBefore(draggedItem, bank.children[i]); inserted = true; break; }
+                }
+                if (!inserted) bank.appendChild(draggedItem);
+            } else { bank.appendChild(draggedItem); }
+        };
+        if (optionsBank) {
+            optionsBank.addEventListener('dragenter', e => { e.preventDefault(); optionsBank.classList.add('drop-hover'); });
+            optionsBank.addEventListener('dragleave', () => optionsBank.classList.remove('drop-hover'));
+            optionsBank.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+            optionsBank.addEventListener('drop', e => handleDropOnBank(optionsBank, e));
+        }
+
+        // ===== Disable inputs =====
+        function disableAllInputs() {
+            document.querySelectorAll('input[type="radio"], select').forEach(input => { input.disabled = true; });
+            document.getElementById('deliver-button').disabled = true;
+            document.removeEventListener('mouseup', handleTextSelection);
+            document.querySelectorAll('.drag-item').forEach(item => { item.draggable = false; item.style.cursor = 'default'; });
+        }
+
+        // ===== Submission / Scoring =====
+        function calculateBandScore(score) {
+            if (score >= 13) return 9.0;
+            if (score >= 12) return 8.5;
+            if (score >= 11) return 8.0;
+            if (score >= 10) return 7.5;
+            if (score >= 9) return 7.0;
+            if (score >= 8) return 6.5;
+            if (score >= 7) return 6.0;
+            if (score >= 6) return 5.5;
+            if (score >= 5) return 5.0;
+            return 0.0;
+        }
+
+        function highlightAnswers(correctAnswers) {
+            // Highlight MCQ 27–32
+            for (let i = 27; i <= 32; i++) {
+                const selectedOption = userAnswers[i];
+                const correctOption = correctAnswers[i];
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(radio => {
+                    radio.classList.remove('correct', 'incorrect');
+                    const label = radio.nextElementSibling;
+                    const feedback = document.createElement('span');
+                    feedback.className = `dropdown-answer ${radio.value === correctOption ? 'correct' : 'incorrect'}`;
+                    feedback.textContent = radio.value === correctOption ? '✓ Correct' : '✗';
+                    if (!label.nextElementSibling || !label.nextElementSibling.classList.contains('dropdown-answer')) {
+                        label.parentNode.appendChild(feedback);
+                    }
+                    if (radio.checked) radio.classList.add(selectedOption === correctOption ? 'correct' : 'incorrect');
+                });
+            }
+            // Highlight YES/NO/NG 33–36
+            for (let i = 33; i <= 36; i++) {
+                const select = document.querySelector(`select[name="q${i}"]`);
+                const userAnswer = userAnswers[i];
+                const correctAnswer = correctAnswers[i];
+                select.classList.remove('correct', 'incorrect');
+                if (userAnswer && userAnswer !== 'Not answered') {
+                    select.classList.add(userAnswer === correctAnswer ? 'correct' : 'incorrect');
+                    const feedback = document.createElement('span');
+                    feedback.className = `dropdown-answer ${userAnswer === correctAnswer ? 'correct' : 'incorrect'}`;
+                    feedback.textContent = userAnswer === correctAnswer ? '✓ Correct' : `✗ Correct: ${correctAnswer}`;
+                    if (!select.nextElementSibling || !select.nextElementSibling.classList.contains('dropdown-answer')) {
+                        select.parentNode.appendChild(feedback);
+                    }
+                }
+            }
+            // Highlight Summary 37–40
+            for (let i = 37; i <= 40; i++) {
+                const dropZone = document.querySelector(`[data-q-start="${i}"]`);
+                const userAnswer = userAnswers[i];
+                const correctAnswer = correctAnswers[i];
+                if (!dropZone) continue;
+                dropZone.classList.remove('correct', 'incorrect');
+                if (userAnswer && userAnswer !== 'Not answered') {
+                    dropZone.classList.add(userAnswer === correctAnswer ? 'correct' : 'incorrect');
+                    const feedback = document.createElement('span');
+                    feedback.className = `summary-feedback ${userAnswer === correctAnswer ? 'correct' : 'incorrect'}`;
+                    feedback.textContent = userAnswer === correctAnswer ? '✓ Correct' : `✗ Correct: ${correctAnswer}`;
+                    const existing = dropZone.parentNode.querySelector('.summary-feedback');
+                    if (existing) existing.remove();
+                    dropZone.parentNode.appendChild(feedback);
+                }
+            }
+            document.getElementById('answerComparison').style.display = 'block';
+        }
+
+        function showSubmissionModal(title, message) {
+            const modal = document.getElementById('submissionModal');
+            document.getElementById('submissionTitle').textContent = title;
+            document.getElementById('submissionMessage').textContent = message;
+            // Time spent
+            const endTime = new Date();
+            const diff = endTime - startTime; const m = Math.floor(diff / 60000); const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById('timeSpent').textContent = `Time spent: ${m}m ${s}s`;
+
+            const answersList = document.getElementById('answersList');
+            answersList.innerHTML = '';
+            let score = 0; userAnswers = {};
+
+            // MCQ 27–32
+            for (let i = 27; i <= 32; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`)?.value || 'Not answered';
+                userAnswers[i] = selected; const correct = correctAnswers[i]; const ok = selected === correct; if (ok) score++;
+                const el = document.createElement('div'); el.className = `answer-item ${ok ? 'correct' : 'incorrect'}`;
+                el.innerHTML = `<div class="answer-text">Question ${i}: ${selected}</div><span class="${ok ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${correct})</span><span class="answer-status ${ok ? 'correct-status' : 'incorrect-status'}">${ok ? '✓' : '✗'}</span>`;
+                answersList.appendChild(el);
+            }
+            // YES/NO/NG 33–36
+            for (let i = 33; i <= 36; i++) {
+                const select = document.querySelector(`select[name="q${i}"]`);
+                const ans = select.value || 'Not answered'; userAnswers[i] = ans;
+                const corr = correctAnswers[i]; const ok = ans === corr; if (ok) score++;
+                const el = document.createElement('div'); el.className = `answer-item ${ok ? 'correct' : 'incorrect'}`;
+                el.innerHTML = `<div class="answer-text">Question ${i}: ${ans}</div><span class="${ok ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${corr})</span><span class="answer-status ${ok ? 'correct-status' : 'incorrect-status'}">${ok ? '✓' : '✗'}</span>`;
+                answersList.appendChild(el);
+            }
+            // Summary 37–40
+            for (let i = 37; i <= 40; i++) {
+                const dropZone = document.querySelector(`[data-q-start="${i}"]`);
+                const dragItem = dropZone ? dropZone.querySelector('.drag-item') : null;
+                const ans = dragItem ? dragItem.dataset.value : 'Not answered';
+                userAnswers[i] = ans; const corr = correctAnswers[i]; const ok = ans === corr; if (ok) score++;
+                const el = document.createElement('div'); el.className = `answer-item ${ok ? 'correct' : 'incorrect'}`;
+                el.innerHTML = `<div class="answer-text">Question ${i}: ${ans}</div><span class="${ok ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${corr})</span><span class="answer-status ${ok ? 'correct-status' : 'incorrect-status'}">${ok ? '✓' : '✗'}</span>`;
+                answersList.appendChild(el);
+            }
+
+            // Totals & band
+            document.getElementById('userScore').textContent = score;
+            document.getElementById('totalQuestions').textContent = '14';
+            const band = calculateBandScore(score); document.getElementById('bandScore').textContent = `Band: ${band.toFixed(1)}`;
+            let rating = 'Poor – Needs Improvement', cls = 'poor';
+            if (score >= 13) { rating = 'Excellent!'; cls = 'excellent'; }
+            else if (score >= 11) { rating = 'Very Good'; cls = 'very-good'; }
+            else if (score >= 9) { rating = 'Good'; cls = 'good'; }
+            else if (score >= 7) { rating = 'Fair'; cls = 'fair'; }
+            const pr = document.getElementById('performanceRating'); pr.textContent = rating; pr.className = `performance-rating ${cls}`;
+
+            if (testSubmitted) { highlightAnswers(correctAnswers); }
+            modal.style.display = 'flex'; resultsShown = true;
+            const submitBtn = document.getElementById('deliver-button');
+            submitBtn.innerHTML = '<i class="fas fa-eye"></i> Show My Results'; submitBtn.disabled = false;
+        }
+
+        document.getElementById('deliver-button').addEventListener('click', function() {
+            if (resultsShown) { document.getElementById('submissionModal').style.display = 'flex'; return; }
+            if (testSubmitted) return;
+            if (confirm("Are you sure you want to submit your test? You won't be able to make changes after submission.")) {
+                clearInterval(timerInterval); testSubmitted = true; disableAllInputs();
+                showSubmissionModal('Test Submitted', 'Thank you for completing the test.');
+            }
+        });
+        document.getElementById('closeSubmission').addEventListener('click', function() {
+            document.getElementById('submissionModal').style.display = 'none';
+            highlightAnswers(correctAnswers);
+        });
+
+        // ===== Settings modal handlers =====
+        const settingsButton = document.getElementById('settingsButton');
+        const settingsModal = document.getElementById('settingsModal');
+        const settingsClose = document.getElementById('settingsClose');
+        settingsButton.addEventListener('click', () => settingsModal.style.display = 'flex');
+        settingsClose.addEventListener('click', () => settingsModal.style.display = 'none');
+        window.addEventListener('click', (e) => {
+            if (e.target === settingsModal) settingsModal.style.display = 'none';
+            if (e.target === document.getElementById('submissionModal')) document.getElementById('submissionModal').style.display = 'none';
+        });
+
+        // ===== Resizable divider =====
+        const divider = document.getElementById('divider');
+        const passageContainer = document.getElementById('passage-container');
+        let isDragging = false, startX = 0, startWidth = 0;
+        divider.addEventListener('mousedown', (e) => {
+            isDragging = true; startX = e.clientX; startWidth = parseInt(getComputedStyle(passageContainer).width, 10);
+            document.body.style.cursor = 'col-resize';
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+            e.preventDefault();
+        });
+        function onMouseMove(e) {
+            if (!isDragging) return; const containerWidth = document.querySelector('.test-container').offsetWidth;
+            const newWidth = startWidth + e.clientX - startX; const min = containerWidth * 0.3; const max = containerWidth * 0.7;
+            if (newWidth >= min && newWidth <= max) passageContainer.style.width = `${newWidth}px`;
+        }
+        function onMouseUp() { isDragging = false; document.body.style.cursor = ''; document.removeEventListener('mousemove', onMouseMove); document.removeEventListener('mouseup', onMouseUp); }
+        divider.addEventListener('selectstart', (e) => { if (isDragging) e.preventDefault(); });
+
+        // ===== Navigator scroll mapping (updated ranges) =====
+        document.querySelectorAll('.subQuestion').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.subQuestion').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const n = parseInt(this.dataset.ordernumber, 10);
+                if (n >= 27 && n <= 32) document.querySelector('.question:nth-of-type(1)').scrollIntoView({ behavior: 'smooth' });
+                else if (n >= 33 && n <= 36) document.querySelector('.question:nth-of-type(2)').scrollIntoView({ behavior: 'smooth' });
+                else if (n >= 37 && n <= 40) document.querySelector('.question:nth-of-type(3)').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ===== Highlighting =====
+        const highlightToolbar = document.getElementById('highlightToolbar');
+        let selectedText = '', selectedRange = null, currentHighlightColor = null;
+        document.querySelectorAll('#passageContent, .questions-container').forEach(el => { el.style.userSelect = 'text'; el.style.webkitUserSelect = 'text'; });
+
+        function isTextInContent(selection) {
+            if (!selection.rangeCount) return false; const range = selection.getRangeAt(0);
+            const areas = document.querySelectorAll('#passageContent, .question-content');
+            return Array.from(areas).some(a => a.contains(range.commonAncestorContainer));
+        }
+        function handleTextSelection() {
+            const sel = window.getSelection(); selectedText = sel.toString().trim();
+            if (selectedText.length > 0 && isTextInContent(sel)) {
+                selectedRange = sel.getRangeAt(0);
+                const rect = selectedRange.getBoundingClientRect();
+                highlightToolbar.style.display = 'block';
+                highlightToolbar.style.top = `${rect.top + window.scrollY - 40}px`;
+                highlightToolbar.style.left = `${rect.left + window.scrollX + (rect.width / 2)}px`;
+            } else highlightToolbar.style.display = 'none';
+        }
+        document.addEventListener('mouseup', handleTextSelection);
+        document.addEventListener('mousedown', (e) => { if (!highlightToolbar.contains(e.target)) highlightToolbar.style.display = 'none'; });
+        document.querySelectorAll('.highlight-color').forEach(btn => btn.addEventListener('click', function() { currentHighlightColor = this.dataset.color; applyHighlight(); }));
+
+        function applyHighlight() {
+            if (selectedText.length > 0 && selectedRange) {
+                const has = checkForHighlightsInRange(selectedRange);
+                if (has) removeHighlightsInRange(selectedRange);
+                else if (currentHighlightColor) {
+                    const span = document.createElement('span'); span.className = `highlight ${currentHighlightColor}`; selectedRange.surroundContents(span);
+                }
+                window.getSelection().removeAllRanges(); highlightToolbar.style.display = 'none';
+            }
+        }
+        function checkForHighlightsInRange(range) {
+            const frag = range.cloneContents(); const temp = document.createElement('div'); temp.appendChild(frag); return temp.querySelector('.highlight') !== null;
+        }
+        function removeHighlightsInRange(range) {
+            const frag = range.cloneContents(); const temp = document.createElement('div'); temp.appendChild(frag);
+            const highlights = temp.querySelectorAll('.highlight'); if (highlights.length > 0) {
+                const newRange = range.cloneRange(); const fragment = newRange.extractContents(); const textFragment = document.createDocumentFragment();
+                extractTextNodes(fragment, textFragment); newRange.insertNode(textFragment);
+            }
+        }
+        function extractTextNodes(source, dest) {
+            const walker = document.createTreeWalker(source, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null, false);
+            let node; while (node = walker.nextNode()) {
+                if (node.nodeType === Node.TEXT_NODE) dest.appendChild(document.createTextNode(node.nodeValue));
+                else if (!node.classList.contains('highlight')) { const container = node.cloneNode(false); extractTextNodes(node, container); dest.appendChild(container); }
+            }
+        }
+        document.querySelector('.highlight-toolbar .remove').addEventListener('click', function() {
+            if (selectedText.length > 0 && selectedRange) { removeHighlightsInRange(selectedRange); window.getSelection().removeAllRanges(); highlightToolbar.style.display = 'none'; }
+        });
+
+        // Mark attempted on change
+        document.querySelectorAll('select, input[type="radio"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const qn = this.name.startsWith('q') ? parseInt(this.name.replace('q','')) : null;
+                if (!qn) return; const btn = document.querySelector(`.subQuestion[data-ordernumber="${qn}"]`);
+                if (btn && (this.value || this.checked)) btn.classList.add('attempted');
+            });
+        });
+    </script>
+
+    <script>
+        // Keep original order when dropping back to bank
+        document.addEventListener('DOMContentLoaded', function() {
+            const bank = document.getElementById('optionsBank');
+            if (bank) {
+                const order = Array.from(bank.children).map(el => el.id);
+                function restore() {
+                    const current = Array.from(bank.children);
+                    current.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
+                    current.forEach(el => bank.appendChild(el));
+                }
+                bank.addEventListener('drop', function() { setTimeout(restore, 0); });
+            }
+        });
+    </script>
+</body>
+</html>

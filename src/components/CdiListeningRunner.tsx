@@ -9,6 +9,7 @@ import {
   isListeningAnswerCorrect,
 } from '../data/listeningMocks';
 import { ListeningMockAttempt, ReadingMode } from '../types/ielts';
+import { resolveAssetUrl } from '../lib/standaloneDb';
 import {
   CONTRAST_THEMES,
   ContrastMode,
@@ -1235,7 +1236,7 @@ export function CdiListeningRunner({
                     <div className="space-y-1.5">
                       <img
                         key={`${section.id}-${imageReloadNonce}`}
-                        src={section.mapImageUrl}
+                        src={resolveAssetUrl(section.mapImageUrl)}
                         alt={section.mapImageAlt ?? 'IELTS Listening Map'}
                         referrerPolicy="no-referrer"
                         onError={() =>
@@ -1243,7 +1244,7 @@ export function CdiListeningRunner({
                         }
                         onClick={() =>
                           setZoomedImage({
-                            url: section.mapImageUrl!,
+                            url: resolveAssetUrl(section.mapImageUrl!),
                             alt: section.mapImageAlt ?? 'IELTS Listening Map',
                           })
                         }
